@@ -18,7 +18,7 @@
 <header class="nav" id="nav">
   <a class="brand" href="#top" aria-label="Midas home"><svg class="brand__mk" aria-hidden="true"><use href="#mk"/></svg><svg class="brand__wm" aria-hidden="true"><use href="#wm"/></svg></a>
   <nav class="nav__links" aria-label="Primary">
-    <a href="#story">Product</a><a href="#markets">Markets</a><a href="#quick">Quick markets</a><a href="#how">How it works</a>
+    <a href="#story">Product</a><a href="#markets">Markets</a><a href="#markets">Quick markets</a><a href="#how">How it works</a>
   </nav>
   <div class="nav__end">
     <span class="mono nav__net"><i></i>LitVM testnet</span>
@@ -29,7 +29,7 @@
 
 <div class="menu" id="menu" aria-hidden="true">
   <nav class="menu__links">
-    <a href="#story"><span class="mono">01</span>Product</a><a href="#markets"><span class="mono">02</span>Markets</a><a href="#quick"><span class="mono">03</span>Quick markets</a><a href="#how"><span class="mono">04</span>How it works</a>
+    <a href="#story"><span class="mono">01</span>Product</a><a href="#markets"><span class="mono">02</span>Markets</a><a href="#markets"><span class="mono">03</span>Quick markets</a><a href="#how"><span class="mono">04</span>How it works</a>
   </nav>
   <p class="menu__foot mono"><i></i>LitVM testnet</p>
 </div>
@@ -120,7 +120,7 @@
       <canvas class="mw__gl" id="mwBack" aria-hidden="true"></canvas>
       <div class="mw__t" id="mwT"><h2 class="mw__h" id="mwH">Everything <span>has a price.</span></h2><a class="tlink tlink--dark" href="#markets">View all 938 markets</a></div>
       <canvas class="mw__gl mw__gl--f" id="mwFront" aria-hidden="true"></canvas>
-      <div class="mw__end" id="mwEnd"></div>
+      <canvas class="mw__end" id="mwEnd" aria-label="Quick markets: Bitcoin up or down, next round countdown"></canvas>
     </div>
     <div class="m-fall">
     <header class="m-head"><h2 class="h2">Everything<br>has a price.</h2><a class="tlink tlink--dark" href="#markets">View all 938 markets</a></header>
@@ -192,64 +192,6 @@
     </div>
   </section>
 
-  <!-- 5 QUICK MARKETS: the dial -->
-  <section class="quick" id="quick">
-    <header class="quick__h">
-      <h2 class="h2">Up or down, decided in minutes.</h2>
-      <p class="lede">Call the next move on crypto, metals and oil, settled automatically on LitVM.</p>
-    </header>
-    <ul class="qlist" id="qlist"></ul>
-    <div class="quick__c">
-    <div class="dial" id="dial">
-      <svg viewBox="0 0 520 520" class="dial__svg" aria-hidden="true">
-        <defs>
-          <radialGradient id="dFace" cx=".5" cy=".42" r=".62"><stop offset="0" stop-color="#1d1913"/><stop offset=".7" stop-color="#100e0b"/><stop offset="1" stop-color="#0a0907"/></radialGradient>
-          <linearGradient id="dGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6e3ae"/><stop offset=".55" stop-color="#d6b062"/><stop offset="1" stop-color="#9c7636"/></linearGradient>
-          <linearGradient id="dArc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6e3ae"/><stop offset="1" stop-color="#b8903f"/></linearGradient>
-          <radialGradient id="dVig" cx=".5" cy=".5" r=".5"><stop offset=".72" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient>
-          <linearGradient id="dHi" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".075"/><stop offset=".45" stop-color="#fff" stop-opacity=".012"/><stop offset=".46" stop-color="#fff" stop-opacity="0"/></linearGradient>
-          <linearGradient id="dBev" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6e3ae" stop-opacity=".55"/><stop offset=".5" stop-color="#6e5322" stop-opacity=".25"/><stop offset="1" stop-color="#e2bf74" stop-opacity=".5"/></linearGradient>
-          <filter id="dGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>
-        </defs>
-        <circle class="dial__rim" cx="260" cy="260" r="255"/><circle class="dial__bev" cx="260" cy="260" r="247"/>
-        <g id="dNum" class="dial__num"></g>
-        <g id="ticks" class="dial__ticks"></g>
-        <circle class="dial__track" cx="260" cy="260" r="190"/>
-        <circle class="dial__arc" id="arc" cx="260" cy="260" r="190"/>
-        <circle class="dial__face" cx="260" cy="260" r="176"/>
-        <g id="dGuil" class="dial__guil"></g>
-        <circle cx="260" cy="260" r="176" fill="url(#dVig)"/>
-        <g id="dBat" class="dial__bat"></g>
-        <circle class="dial__ring" cx="260" cy="260" r="122"/>
-        <text class="dial__ta" id="dAsset" x="260" y="186" text-anchor="middle">Bitcoin · BTC</text>
-        <text class="dial__tp" id="dPrice" x="260" y="212" text-anchor="middle">$94,820.00</text>
-        <text class="dial__tl" x="260" y="384" text-anchor="middle">UNTIL CLOSE</text>
-        <g id="hRound" class="dial__hr"><path d="M260 106 L265.5 268 L260 284 L254.5 268 Z" fill="url(#dGold)"/><path d="M260 112 V262" stroke="rgba(255,244,214,.75)" stroke-width=".8"/></g>
-        <g id="hSec" class="dial__hs"><line x1="260" y1="296" x2="260" y2="92" /><circle cx="260" cy="306" r="6.5"/></g>
-        <circle cx="260" cy="260" r="8.5" fill="url(#dGold)"/><circle cx="260" cy="260" r="2.6" fill="#0b0a08"/>
-        <path class="dial__hi" d="M84 260 A176 176 0 0 1 436 260 Q260 196 84 260Z" fill="url(#dHi)"/>
-        <circle id="arcHead" class="dial__head" r="4" cx="260" cy="70"/>
-      </svg>
-      <div class="dial__time" id="dTime" aria-label="Time until close"></div>
-    </div>
-    <div class="ud" id="ud">
-      <button class="ud__b ud__b--up" type="button"><span class="ud__ic"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 15.5V4.5M5 9.5l5-5 5 5"/></svg></span><span class="ud__l">Up</span><span class="ud__r"><b id="dUp">52¢</b><small id="dUpX">Pays 1.92×</small></span></button>
-      <button class="ud__b ud__b--dn" type="button"><span class="ud__ic"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4.5v11M5 10.5l5 5 5-5"/></svg></span><span class="ud__l">Down</span><span class="ud__r"><b id="dDn">48¢</b><small id="dDnX">Pays 2.08×</small></span></button>
-    </div>
-    <div class="seg" id="seg"><button class="mono is-on" data-r="900">15 min</button><button class="mono" data-r="86400">24 hours</button><i></i></div>
-    </div>
-    <aside class="round">
-      <p class="mono round__k">This round</p>
-      <dl>
-        <div><dt class="mono">Pool</dt><dd id="rPool">$184,220</dd></div>
-        <div><dt class="mono">Players</dt><dd id="rPlay">1,284</dd></div>
-        <div><dt class="mono">Split</dt><dd><span class="round__split"><i style="--u:.52"></i></span><span class="mono round__su"><span>Up 52%</span><span>Down 48%</span></span></dd></div>
-      </dl>
-      <p class="mono round__k">Last 12 rounds</p>
-      <div class="round__hist" id="rHist" aria-label="Last 12 rounds"></div>
-    </aside>
-  </section>
-
   <!-- 6 HOW IT WORKS: three scenes -->
   <section class="how how--stone" id="how">
     <div class="how__pin" id="howPin">
@@ -313,7 +255,7 @@
       </form>
     </div>
     <nav class="foot__cols" aria-label="Footer">
-      <div><p class="mono">Product</p><a href="#markets">Markets</a><a href="#quick">Quick markets</a><a href="#how">How it works</a><a href="#top">Launch app</a></div>
+      <div><p class="mono">Product</p><a href="#markets">Markets</a><a href="#markets">Quick markets</a><a href="#how">How it works</a><a href="#top">Launch app</a></div>
       <div><p class="mono">Resources</p><a href="#top">Docs</a><a href="#top">FAQ</a><a href="#top">IQ.wiki</a><a href="#top">Brand kit</a></div>
       <div><p class="mono">Company</p><a href="#top">About</a><a href="#top">Careers</a><a href="#top">Press</a><a href="#top">Contact</a></div>
       <div><p class="mono">Community</p><a href="#top">X</a><a href="#top">Telegram</a><a href="#top">Discord</a></div>

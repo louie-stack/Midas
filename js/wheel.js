@@ -52,24 +52,60 @@ window.Wheel = (() => {
     lines.forEach((l, i) => x.fillText(l, P, oy - 150 - (lines.length - 1 - i) * 58));
     x.strokeStyle = 'rgba(255,236,196,.12)'; x.lineWidth = 2; x.strokeRect(1, 1, TW - 2, TH - 2);
   }
-  function drawFinal(cv) {
-    const x = cv.getContext('2d'), cx = TW / 2, cy = TH / 2;
-    x.fillStyle = '#070606'; x.fillRect(0, 0, TW, TH);
-    let g = x.createRadialGradient(cx, cy, 0, cx, cy, 420); g.addColorStop(0, 'rgba(226,191,116,.16)'); g.addColorStop(1, 'rgba(226,191,116,0)');
-    x.fillStyle = g; x.fillRect(0, 0, TW, TH);
-    const R = 236;
-    for (let i = 0; i < 120; i++) { const a = i / 120 * Math.PI * 2 - Math.PI / 2, big = i % 10 === 0, r1 = big ? R - 18 : R - 9;
-      x.strokeStyle = i < 86 ? (big ? 'rgba(246,227,174,.95)' : 'rgba(226,191,116,.7)') : (big ? 'rgba(236,226,206,.5)' : 'rgba(236,226,206,.18)');
-      x.lineWidth = big ? 2.4 : 1.4; x.beginPath(); x.moveTo(cx + Math.cos(a) * r1, cy + Math.sin(a) * r1); x.lineTo(cx + Math.cos(a) * R, cy + Math.sin(a) * R); x.stroke(); }
-    x.strokeStyle = 'rgba(236,226,206,.1)'; x.lineWidth = 1.5; x.beginPath(); x.arc(cx, cy, R + 22, 0, Math.PI * 2); x.stroke();
-    font(x, '400 19px "Spline Sans Mono"'); spaced(x, '', 4); x.textAlign = 'center'; x.fillStyle = '#e2bf74';
-    x.fillText('QUICK MARKETS', cx, cy - 70);
-    font(x, '500 70px Zodiak'); spaced(x, '', -1.2); x.fillStyle = '#efe8da'; x.fillText('Up or down', cx, cy + 14);
-    font(x, '300 34px "Spline Sans Mono"'); spaced(x, '', 1); x.fillStyle = 'rgba(236,226,206,.7)'; x.fillText('15:00', cx, cy + 76);
-    x.textAlign = 'left';
-    x.strokeStyle = 'rgba(255,236,196,.12)'; x.lineWidth = 2; x.strokeRect(1, 1, TW - 2, TH - 2);
+  /* the quick-market clock: one live round, drawn identically on the card and on the full screen */
+  const CL = { round: 900, t0: Date.now() - 214000, px: 94820.4, lastS: -1 };
+  const clockNow = () => { const now = Date.now(), el = ((now - CL.t0) / 1000) % CL.round, left = CL.round - el, s = Math.ceil(left);
+    if (s !== CL.lastS) { CL.lastS = s; CL.px *= 1 + (Math.random() - .5) * .0009; }
+    return { f: el / CL.round, txt: String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'), ms: now % 1000, px: CL.px }; };
+  const ease = t => 1 - Math.pow(1 - t, 3);
+  function drawClock(x, w, h, s, st, roll) {
+    const cx = w / 2, cy = h / 2, c = clockNow();
+    x.setTransform(1, 0, 0, 1, 0, 0);
+    x.fillStyle = '#070606'; x.fillRect(0, 0, w, h);
+    let g = x.createRadialGradient(cx, cy, 0, cx, cy, 460 * s); g.addColorStop(0, 'rgba(226,191,116,.15)'); g.addColorStop(1, 'rgba(226,191,116,0)');
+    x.fillStyle = g; x.fillRect(0, 0, w, h);
+    x.setTransform(s, 0, 0, s, cx, cy);
+    const R = 250, lit = c.f * 120;
+    for (let i = 0; i < 120; i++) { const a = i / 120 * Math.PI * 2 - Math.PI / 2, big = i % 10 === 0, r1 = big ? R - 20 : R - 10, on = i < lit;
+      x.strokeStyle = on ? (big ? 'rgba(246,227,174,.95)' : 'rgba(226,191,116,.72)') : (big ? 'rgba(236,226,206,.5)' : 'rgba(236,226,206,.17)');
+      x.lineWidth = big ? 2.4 : 1.4; x.beginPath(); x.moveTo(Math.cos(a) * r1, Math.sin(a) * r1); x.lineTo(Math.cos(a) * R, Math.sin(a) * R); x.stroke(); }
+    // progress arc and its glowing head ride just outside the ticks
+    const ha = c.f * Math.PI * 2 - Math.PI / 2, ag = x.createLinearGradient(-R, -R, R, R); ag.addColorStop(0, '#f6e3ae'); ag.addColorStop(1, '#b8903f');
+    x.strokeStyle = 'rgba(236,226,206,.08)'; x.lineWidth = 1.5; x.beginPath(); x.arc(0, 0, R + 14, 0, Math.PI * 2); x.stroke();
+    x.strokeStyle = ag; x.lineWidth = 2.2; x.lineCap = 'round'; x.beginPath(); x.arc(0, 0, R + 14, -Math.PI / 2, ha); x.stroke(); x.lineCap = 'butt';
+    x.save(); x.shadowColor = 'rgba(246,227,174,.9)'; x.shadowBlur = 14 * s; x.fillStyle = '#f6e3ae'; x.beginPath(); x.arc(Math.cos(ha) * (R + 14), Math.sin(ha) * (R + 14), 4.2, 0, Math.PI * 2); x.fill(); x.restore();
+    x.strokeStyle = 'rgba(236,226,206,.07)'; x.lineWidth = 1; x.beginPath(); x.arc(0, 0, R + 30, 0, Math.PI * 2); x.stroke();
+    // a seconds track: sixty points inside the ticks, the current one steps forward with a small overshoot, like a movement
+    const sec = 59 - (Number(c.txt.slice(-2)) % 60), k = c.ms < 220 ? (() => { const t = c.ms / 220, q = 1.9; return 1 + (q + 1) * Math.pow(t - 1, 3) + q * Math.pow(t - 1, 2); })() : 1;
+    for (let i = 0; i < 60; i++) { const a = i / 60 * Math.PI * 2 - Math.PI / 2; x.fillStyle = i % 5 === 0 ? 'rgba(236,226,206,.32)' : 'rgba(236,226,206,.14)';
+      x.beginPath(); x.arc(Math.cos(a) * (R - 36), Math.sin(a) * (R - 36), i % 5 === 0 ? 1.6 : 1, 0, Math.PI * 2); x.fill(); }
+    const sa = (sec - 1 + k) / 60 * Math.PI * 2 - Math.PI / 2;
+    x.save(); x.shadowColor = 'rgba(246,227,174,.8)'; x.shadowBlur = 10 * s; x.strokeStyle = '#ecd59a'; x.lineWidth = 2; x.lineCap = 'round';
+    x.beginPath(); x.moveTo(Math.cos(sa) * (R - 44), Math.sin(sa) * (R - 44)); x.lineTo(Math.cos(sa) * (R - 27), Math.sin(sa) * (R - 27)); x.stroke(); x.restore();
+    x.textAlign = 'center';
+    font(x, '400 18px "Spline Sans Mono"'); spaced(x, '', 4); x.fillStyle = '#e2bf74'; x.fillText('QUICK MARKETS · 15 MIN', 0, -104);
+    font(x, '500 72px Zodiak'); spaced(x, '', -1.4); x.fillStyle = '#efe8da'; x.fillText('Up or down', 0, -24);
+    // countdown: each digit rolls up when it changes
+    font(x, '300 46px "Spline Sans Mono"'); spaced(x, '', 0);
+    const now = performance.now(); if (roll.txt !== c.txt) { roll.prev = roll.txt || c.txt; roll.txt = c.txt; roll.t = now; }
+    const cw = x.measureText('0').width, tw = cw * c.txt.length, by = 42, lh = 52, kk = ease(Math.min(1, (now - roll.t) / 420));
+    x.save(); x.beginPath(); x.rect(-tw / 2 - 10, by - 44, tw + 20, 56); x.clip();
+    [...c.txt].forEach((ch, i) => { const px = -tw / 2 + cw * (i + .5), pv = roll.prev[i];
+      x.fillStyle = ch === ':' ? '#e2bf74' : '#efe8da';
+      if (pv !== undefined && pv !== ch && kk < 1) { x.globalAlpha = 1 - kk; x.fillText(pv, px, by - kk * lh); x.globalAlpha = kk; x.fillText(ch, px, by + (1 - kk) * lh); x.globalAlpha = 1; }
+      else x.fillText(ch, px, by); });
+    x.restore();
+    font(x, '400 15px "Spline Sans Mono"'); spaced(x, '', 3); x.fillStyle = 'rgba(236,226,206,.5)';
+    x.fillText('BITCOIN  ·  $' + c.px.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }), 0, 82);
+    // the two sides
+    const pw = 150, ph = 52, py = 112, u = 52;
+    [['Up', u, '159,192,140', -pw - 7], ['Down', 100 - u, '212,144,122', 7]].forEach(([l, v, col, ox]) => {
+      x.beginPath(); x.roundRect(ox, py, pw, ph, 16); x.fillStyle = `rgba(${col},.1)`; x.fill(); x.strokeStyle = `rgba(${col},.45)`; x.lineWidth = 1.5; x.stroke();
+      x.textAlign = 'left'; font(x, '500 24px Zodiak'); spaced(x, '', -.3); x.fillStyle = '#efe8da'; x.fillText(l, ox + 20, py + 34);
+      x.textAlign = 'right'; font(x, '300 24px "Spline Sans Mono"'); spaced(x, '', -1); x.fillStyle = `rgb(${col})`; x.fillText(v + '¢', ox + pw - 18, py + 34); });
+    x.textAlign = 'left'; x.setTransform(1, 0, 0, 1, 0, 0);
+    if (st) { x.strokeStyle = 'rgba(255,236,196,.12)'; x.lineWidth = 2; x.strokeRect(1, 1, w - 2, h - 2); }
   }
-
   /* ---------- GL ---------- */
   const VS = `#version 300 es
   in vec2 aP; uniform mat4 uProj; uniform vec3 uPos; uniform float uYaw, uBend, uCam; uniform vec2 uSize;
@@ -167,12 +203,14 @@ window.Wheel = (() => {
     const n = cards.length, GAP = .96, ROT0 = -2.3, ROT1 = (n - 2) * GAP + 2.75, LOCK = (n - 1) * GAP;
     const JY = [.06, -.1, .12, -.04, .1, -.12, .03, 0];
     const S = { p: 0, w: 1, h: 1, dpr: 1, cam: 3.4, R: 1.45, k: 1, flatX: .27, proj: null, dirty: true, t0: performance.now() };
-    const paint = c => { if (c.d.final) drawFinal(c.cv); else drawMarket(c.cv, c.d, c.img); upload(back, c.i, c.cv); upload(front, c.i, c.cv); };
+    const cardRoll = {}, endRoll = {};
+    const paint = c => { if (c.d.final) drawClock(c.cv.getContext('2d'), TW, TH, 1, true, cardRoll); else drawMarket(c.cv, c.d, c.img); upload(back, c.i, c.cv); upload(front, c.i, c.cv); };
     cards.forEach(c => { paint(c);
       if (c.d.src) { const im = new Image(); im.decoding = 'async'; im.onload = () => { c.img = im; paint(c); S.dirty = true; }; im.src = c.d.src; } });
     function resize(w, h) {
       S.w = w; S.h = h; S.dpr = Math.min(devicePixelRatio || 1, 1.5);
       [o.back, o.front].forEach(c => { c.width = Math.round(w * S.dpr); c.height = Math.round(h * S.dpr); });
+      o.end.width = Math.round(w * Math.min(devicePixelRatio || 1, 2)); o.end.height = Math.round(h * Math.min(devicePixelRatio || 1, 2));
       [back, front].forEach(G => G.gl.viewport(0, 0, G.gl.drawingBufferWidth, G.gl.drawingBufferHeight));
       road.size(w, h, Math.min(devicePixelRatio || 1, 2));
       const asp = w / h; S.proj = persp(FOV, asp, .05, 40);
@@ -189,11 +227,11 @@ window.Wheel = (() => {
           const lk = rot >= LOCK; if (lk) a = 0;
           const settle = ss(LOCK - .9, LOCK, rot); y = lerp(y, 0, settle); bend = lerp(.16, 0, Math.max(settle * .6, e));
           A = Math.max(A, lk ? 1 : 0);
-          if (e > 0) { const d = S.cam - R, vh = 2 * d * Math.tan(FOV / 2), fill = Math.max(vh * (S.w / S.h) / CW, vh / CH) * 1.06;
-            s = lerp(S.k, fill, e * e * (3 - 2 * e)); dark = ss(.25, .92, e); y = 0; }
+          if (e > 0) { const d = S.cam - R, vh = 2 * d * Math.tan(FOV / 2), fill = Math.max(vh * (S.w / S.h) / CW, vh / CH) * (S.w < S.h ? 1.04 : 1);
+            s = lerp(S.k, fill, e * e * (3 - 2 * e)); dark = S.w < S.h ? ss(.3, .9, e) : 0; y = lerp(y, 0, e); }
         }
         if (A <= .001 || p < .27) return;
-        out.push({ c, pos: [R * Math.sin(a), y, R * Math.cos(a)], yaw: a * .55, s, bend, A: A * ss(.27, .33, p), dark, shade: .74 + .26 * Math.cos(a), z: R * Math.cos(a) + (c.d.final ? .01 : 0) });
+        out.push({ c, fin: !!c.d.final && e > 0, pos: [R * Math.sin(a), y, R * Math.cos(a)], yaw: a * .55, s, bend, A: A * ss(.27, .33, p), dark, shade: .74 + .26 * Math.cos(a), z: R * Math.cos(a) + (c.d.final ? .01 : 0) });
       });
       return out.sort((a, b) => a.z - b.z);
     }
@@ -205,12 +243,16 @@ window.Wheel = (() => {
         gl.bindTexture(gl.TEXTURE_2D, G.tex[it.c.i]);
         gl.uniform3fv(U.uPos, it.pos); gl.uniform1f(U.uYaw, it.yaw); gl.uniform1f(U.uBend, it.bend);
         gl.uniform2f(U.uSize, CW * it.s, CH * it.s); gl.uniform1f(U.uR, .032 * Math.min(it.s, 1.4)); gl.uniform1f(U.uA, it.A);
-        gl.uniform1f(U.uDark, it.dark); gl.uniform1f(U.uShade, it.shade); gl.uniform1f(U.uSheen, -.4 + ((time * .05 + it.c.i * .37) % 1) * 2.2 + it.yaw * .4);
+        gl.uniform1f(U.uDark, it.dark); gl.uniform1f(U.uShade, it.shade); gl.uniform1f(U.uSheen, it.fin ? -9 : -.4 + ((time * .05 + it.c.i * .37) % 1) * 2.2 + it.yaw * .4);
         gl.drawElements(gl.TRIANGLES, G.n, gl.UNSIGNED_SHORT, 0);
       });
     }
+    const endCv = o.end, endX = endCv.getContext('2d'), fin = cards[n - 1];
     function render(time) {
       const p = S.p;
+      if (p > .4 && p < .97) paint(fin);                       // the card's clock ticks while it is on screen
+      if (p > .9) { const W = endCv.width, H = endCv.height, cover = Math.max(W / TW, H / TH);
+        drawClock(endX, W, H, S.w < S.h ? Math.min(cover, W / 600) : cover, false, endRoll); }
       road.draw(clamp(p / .31, 0, 1), S.flatX, S.w / S.h < 1);
       const list = p > .26 ? layout(time) : [];
       drawGL(back, -1, list, time); drawGL(front, 1, list, time);

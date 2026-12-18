@@ -91,8 +91,7 @@
     const sh = new SplitText('.story .h2', { type: 'words' }); const last = sh.words[sh.words.length - 1]; last.classList.add('gw');
     gsap.fromTo(sh.words, { opacity: .14 }, { opacity: 1, stagger: .12, ease: 'none', scrollTrigger: { trigger: '.story', start: 'top 75%', end: 'top 5%', scrub: true } });
     gsap.fromTo(last, { '--gw': 0 }, { '--gw': 1, ease: 'none', scrollTrigger: { trigger: '.story', start: 'top 20%', end: 'top -10%', scrub: true } });
-    gsap.from('.dial', { scale: .9, autoAlpha: 0, duration: 2, ease: 'expo.out', scrollTrigger: { trigger: '.dial', start: 'top 80%' } });
-    // the golden touch: veins of gold spread out from the fingertip as the section scrolls in
+        // the golden touch: veins of gold spread out from the fingertip as the section scrolls in
     const cta = $('.cta'); const IW = 2560, IH = 1440, TX = .345, TY = .735;
     const place = () => { const w = cta.clientWidth, h = cta.clientHeight, sc = Math.max(w / IW, h / IH), dw = IW * sc, dh = IH * sc;
       const ox = isM ? .38 : .40, oy = .70; const x = (w - dw) * ox + TX * dw, y = (h - dh) * oy + TY * dh;
@@ -113,7 +112,7 @@
       yes: b[0] || 'Yes ' + pct + '¢', no: b[1] || 'No ' + (100 - pct) + '¢' }; });
   cardData.push({ final: true });
   if (!reduce) fontsAll.then(() => {
-    try { wheel = Wheel.init({ back: $('#mwBack'), front: $('#mwFront'), road: $('#mwRoad'), cards: cardData }); } catch (e) { console.warn(e); }
+    try { wheel = Wheel.init({ back: $('#mwBack'), front: $('#mwFront'), road: $('#mwRoad'), end: $('#mwEnd'), cards: cardData }); } catch (e) { console.warn(e); }
     if (!wheel) { document.documentElement.classList.add('no-wheel'); ScrollTrigger.refresh(); return; }
     const size = () => wheel.resize(mw.clientWidth, mw.clientHeight); size(); addEventListener('resize', size);
     const lw = new SplitText('#mwLead', { type: 'words' }).words; lw.forEach(w => w.classList.add('w'));
@@ -131,13 +130,15 @@
       const b = S(.295, .30); bg.style.background = `rgb(${mix(c1, c2, b)})`; const fl = S(.215, .295); bg.style.setProperty('--lit', b >= 1 ? 0 : (fl * fl * 3.6).toFixed(3));
       const hv = S(.3, .37) * (1 - S(.72, .78));
       head.style.opacity = hv; head.style.filter = `blur(${((1 - S(.3, .37)) * 10).toFixed(1)}px)`; head.style.transform = `scale(${(.96 + .04 * S(.3, .37)).toFixed(4)})`;
-      endEl.style.opacity = S(.93, .965);
-      nav.classList.toggle('is-light', p > .28 && p < .93);
+      endEl.style.opacity = isM ? S(.9, .95) : S(.955, .962);
+      nav.classList.toggle('is-light', p > .28 && p < .9);
     };
     const loop = t => { if (!active) return; wheel.render(t / 1000); requestAnimationFrame(loop); };
     ScrollTrigger.create({ trigger: mw, start: 'top top', end: () => '+=' + Math.round(innerHeight * (isM ? 5 : 5.6)), pin: true, scrub: true,
       onUpdate: s => { prog = s.progress; apply(prog); },
-      onToggle: s => { if (s.isActive && !active) { active = true; requestAnimationFrame(loop); } else if (!s.isActive) { active = false; wheel.render(performance.now() / 1000); } } });
+    });
+    ScrollTrigger.create({ trigger: mw, start: 'top bottom', end: () => '+=' + Math.round(innerHeight * (isM ? 7 : 7.6)),
+      onToggle: s => { if (s.isActive && !active) { active = true; requestAnimationFrame(loop); } else if (!s.isActive) active = false; } });
     apply(0); wheel.render(0);
     ScrollTrigger.sort(); ScrollTrigger.refresh();
   });
@@ -190,70 +191,6 @@
     Object.assign(S, { chart: 1, pct: 95, yes: 1, amt: 250, chip: 1, toast: 0 }); render();
   }
   render();
-
-  /* ---------- quick markets: dial ---------- */
-  // a precision clock face: guilloche, a minute ring, a round hand and a second hand that ticks like a movement
-  const NS = 'http://www.w3.org/2000/svg', P = (r, a) => [260 + Math.cos(a) * r, 260 + Math.sin(a) * r];
-  const tg = $('#ticks'); let th = '';
-  for (let i = 0; i < 120; i++) { const a = i / 120 * Math.PI * 2 - Math.PI / 2, big = i % 10 === 0, mid = i % 2 === 0, r1 = big ? 198 : mid ? 203 : 206, r2 = 213;
-    const [x1, y1] = P(r1, a), [x2, y2] = P(r2, a); th += `<line ${big ? 'class="big"' : ''} x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}"/>`; }
-  tg.innerHTML = th; const ticks = $$('line', tg);
-  let nh = ''; for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2 - Math.PI / 2, [x, y] = P(234, a); nh += `<text x="${x.toFixed(1)}" y="${(y + 3.5).toFixed(1)}" text-anchor="middle">${String(i * 5).padStart(2, '0')}</text>`; }
-  $('#dNum').innerHTML = nh;
-  let gh = ''; for (let r = 10; r < 176; r += 3.4) gh += `<circle cx="260" cy="260" r="${r.toFixed(1)}"/>`;
-  for (let i = 0; i < 96; i++) { const a = i / 96 * Math.PI * 2, [x1, y1] = P(14, a), [x2, y2] = P(175, a); gh += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}"/>`; }
-  $('#dGuil').innerHTML = gh;
-  const arc = $('#arc'), C = 2 * Math.PI * 190; arc.style.strokeDasharray = C;
-  const hR = $('#hRound'), hS = $('#hSec'), head = $('#arcHead');
-  const Q = [{ n: 'Bitcoin', t: 'BTC', p: 94820, u: 52 }, { n: 'Litecoin', t: 'LTC', p: 112.4, u: 48 }, { n: 'Gold', t: 'XAU', p: 4312.6, u: 61 }, { n: 'Silver', t: 'XAG', p: 52.18, u: 45 }, { n: 'Oil', t: 'WTI', p: 68.4, u: 51 }];
-  const fmt = x => '$' + x.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-  Q.forEach(q => { q.o = q.p * (1 + (rnd() - .5) * .02); q.pool = Math.round(40000 + rnd() * 200000); q.pl = Math.round(q.pool / (120 + rnd() * 40)); q.h = Array.from({ length: 12 }, () => rnd() < .53); });
-  let sel = 0, round = 900, ts = Date.now() - 214000;
-  const ql = $('#qlist');
-  ql.innerHTML = Q.map((q, i) => `<li data-i="${i}"><b>${q.n}</b><span class="px"></span><span class="mono tk2">${q.t}</span><span class="ch"></span></li>`).join('');
-  const drawQ = () => {
-    $$('li', ql).forEach((li, i) => { const q = Q[i], ch = (q.p / q.o - 1) * 100; li.classList.toggle('is-on', i === sel);
-      $('.px', li).textContent = fmt(q.p); const c = $('.ch', li); c.textContent = (ch >= 0 ? '▲ +' : '▼ ') + ch.toFixed(2) + '%'; c.className = 'ch ' + (ch >= 0 ? 'up' : 'dn'); });
-    const q = Q[sel]; $('#rPool').textContent = '$' + q.pool.toLocaleString('en-US'); $('#rPlay').textContent = q.pl.toLocaleString('en-US'); $('.round__split i').style.setProperty('--u', q.u / 100); $('.round__su').innerHTML = `<span>Up ${q.u}%</span><span>Down ${100 - q.u}%</span>`;
-    $('#rHist').innerHTML = q.h.map(u => `<i class="${u ? '' : 'd'}" title="${u ? 'Up' : 'Down'}"></i>`).join('');
-    $('#dAsset').textContent = q.n + ' · ' + q.t; $('#dPrice').textContent = fmt(q.p); $('#dUp').textContent = q.u + '¢'; $('#dDn').textContent = (100 - q.u) + '¢'; $('#dUpX').textContent = 'Pays ' + (100 / q.u).toFixed(2) + '×'; $('#dDnX').textContent = 'Pays ' + (100 / (100 - q.u)).toFixed(2) + '×';
-  };
-  const settle = x => { const c = 1.9; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };   // a tick with a small overshoot
-  const clock = () => {
-    const now = Date.now(), el = ((now - ts) / 1000) % round, left = round - el, f = el / round;
-    const s = Math.ceil(left), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), ss = s % 60;
-    const t = (h ? h + ':' + String(m).padStart(2, '0') : String(m).padStart(2, '0')) + ':' + String(ss).padStart(2, '0');
-    if (t !== lastT) { lastT = t; roll(t); }
-    arc.style.strokeDashoffset = C * (1 - f);
-    const ha = f * Math.PI * 2 - Math.PI / 2; head.setAttribute('cx', (260 + Math.cos(ha) * 190).toFixed(2)); head.setAttribute('cy', (260 + Math.sin(ha) * 190).toFixed(2));
-    hR.setAttribute('transform', `rotate(${(f * 360).toFixed(3)} 260 260)`);
-    const sec = Math.floor(now / 1000), fr = (now % 1000) / 1000, step = fr < .22 ? settle(fr / .22) : 1;
-    hS.setAttribute('transform', `rotate(${(((sec - 1 + step) % 60) * 6).toFixed(3)} 260 260)`);
-    const lit = Math.round(f * 120); ticks.forEach((tk, i) => tk.classList.toggle('lit', i < lit));
-  };
-  // rolling digits: each place is a strip of numerals that turns, like the wheels of a counter
-  const dTime = $('#dTime'); let lastT = '', cells = [];
-  const strip = '<span>' + Array.from({ length: 20 }, (_, i) => `<i>${9 - i % 10}</i>`).join('') + '</span>';
-  const roll = t => {
-    if (cells.length !== t.length) { dTime.innerHTML = [...t].map(ch => ch === ':' ? '<b class="dc">:</b>' : `<b class="dg">${strip}</b>`).join(''); cells = [...dTime.children].map(el => ({ el, s: el.firstChild, i: -1 })); }
-    [...t].forEach((ch, k) => { const c = cells[k]; if (ch === ':') return; const ni = 9 - (+ch);
-      if (c.i === ni) return;
-      if (c.i < 0) { c.s.classList.add('snap'); c.s.style.transform = `translateY(${-ni}em)`; c.s.offsetHeight; c.s.classList.remove('snap'); c.i = ni; return; }
-      if (ni > c.i) { c.s.style.transform = `translateY(${-ni}em)`; c.i = ni; }
-      else { const to = ni + 10; c.s.style.transform = `translateY(${-to}em)`; c.i = ni;
-        clearTimeout(c.tm); c.tm = setTimeout(() => { c.s.classList.add('snap'); c.s.style.transform = `translateY(${-ni}em)`; c.s.offsetHeight; c.s.classList.remove('snap'); }, 800); } });
-  };
-  // applied gold batons at the hours
-  let bat = ''; for (let i = 0; i < 12; i++) { const big = i % 3 === 0; bat += `<rect x="${260 - (big ? 2.6 : 1.6)}" y="${260 - 170}" width="${big ? 5.2 : 3.2}" height="${big ? 22 : 14}" rx="1" transform="rotate(${i * 30} 260 260)"/>`; }
-  $('#dBat').innerHTML = bat;
-  $$('.ud__b').forEach(b => b.addEventListener('click', () => { const on = !b.classList.contains('is-on'); $$('.ud__b').forEach(x => x.classList.remove('is-on')); b.classList.toggle('is-on', on); }));
-  const clockLoop = () => { clock(); requestAnimationFrame(clockLoop); }; clockLoop();
-  drawQ();
-  $$('li', ql).forEach(li => li.addEventListener('click', () => { sel = +li.dataset.i; drawQ(); gsap.fromTo('#dAsset, #dPrice', { autoAlpha: 0, y: 5 }, { autoAlpha: 1, y: 0, duration: .6, ease: 'expo.out' }); }));
-  setInterval(() => { if (document.hidden) return; const q = Q[Math.floor(Math.random() * Q.length)]; const o = q.p; q.p *= 1 + (Math.random() - .5) * .002; drawQ();
-    if (Q[sel] === q) { const p = $('#dPrice'); p.style.fill = q.p > o ? 'var(--yes)' : 'var(--no)'; setTimeout(() => { p.style.fill = ''; }, 600); } }, 1000);
-  setInterval(() => { if (!document.hidden && !ql.matches(':hover')) { sel = (sel + 1) % Q.length; drawQ(); gsap.fromTo('#dAsset, #dPrice', { autoAlpha: 0, y: 6 }, { autoAlpha: 1, y: 0, duration: .6 }); } }, 4500);
-  $$('#seg button').forEach((b, i) => b.addEventListener('click', () => { $$('#seg button').forEach(x => x.classList.toggle('is-on', x === b)); $('#seg').classList.toggle('is-b', i === 1); round = +b.dataset.r; ts = Date.now() - (i ? 47000000 : 214000) % (round * 1000); }));
 
   /* ---------- how it works: scenes ---------- */
   if (!isM && !reduce) {
