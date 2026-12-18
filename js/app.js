@@ -244,12 +244,6 @@
   $$('.sc__n, .mk__odds b, .tk__amt b, .t__row b').forEach(tightPunct);
   if (!reduce) { gsap.set('.sc__n', { autoAlpha: 0, y: 24 }); ScrollTrigger.create({ trigger: '.sgrid', start: 'top 82%', once: true, onEnter: () => gsap.to('.sc__n', { autoAlpha: 1, y: 0, duration: 1.2, stagger: .1, ease: 'expo.out' }) }); }
 
-  /* ---------- footer: liquid marble that turns to gold under the cursor ---------- */
-  const foot = $('.foot'); let marble = null;
-  try { marble = Marble.attach(foot, $('#footFx')); } catch (e) { console.warn(e); }
-  if (marble) ScrollTrigger.create({ trigger: foot, start: 'top bottom', end: 'bottom top', onToggle: s => s.isActive ? marble.start() : marble.stop(), onRefresh: () => marble.size() });
-  else $('#footFx').remove();
-
   /* ---------- footer: a live block height ---------- */
   let blk = 1284551; setInterval(() => { if (document.hidden) return; blk += 1; $('#blk').textContent = blk.toLocaleString('en-US'); }, 2400);
 

@@ -497,8 +497,3 @@ body::after { content: ''; position: fixed; inset: 0; z-index: 80; pointer-event
 .app .dimmable { transition: opacity .9s var(--ease), filter .9s var(--ease); }
 .app.is-spot .dimmable { opacity: .22; filter: saturate(.6); }
 .app.is-spot .dimmable.lit { opacity: 1; filter: none; }
-
-/* footer: liquid marble */
-.foot { overflow: hidden; isolation: isolate; }
-.foot__fx { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
-.foot::before { content: ''; position: absolute; inset: 0 0 auto; height: 120px; z-index: -1; background: linear-gradient(#050404, transparent); pointer-events: none; }
