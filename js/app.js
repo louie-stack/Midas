@@ -166,6 +166,11 @@
     $('#tkBtn').textContent = S.toast > .5 ? 'Position open' : 'Buy Yes';
     gsap.set('#toast', { autoAlpha: S.toast, y: (1 - S.toast) * -10 });
   };
+  // spotlight: the part of the app that matches the step stays lit, the rest of the screen settles back
+  const GROUPS = [['.mk__q', '.mk__odds', '.chart'], ['.tk__side'], ['.tk__amt', '.tk__chips'], ['.tk__rows', '.tk__btn', '.toast']];
+  const DIMS = ['.app__bar', '.mk__crumb', '.mk__q', '.mk__meta', '.mk__odds', '.chart', '.tk__side', '.tk__amt', '.tk__chips', '.tk__rows', '.tk__btn'].map(s => $(s, app));
+  DIMS.forEach(el => el.classList.add('dimmable'));
+  const spot = i => { app.classList.add('is-spot'); DIMS.forEach(el => el.classList.remove('lit')); GROUPS[i].forEach(s => { const el = $(s, app); el && el.classList.add('lit'); }); };
   const focusOn = (sel, pad = 10) => {
     const t = $(sel), a = app.getBoundingClientRect(), r = t.getBoundingClientRect();
     gsap.to(focus, { x: r.left - a.left - pad, y: r.top - a.top - pad, width: r.width + pad * 2, height: r.height + pad * 2, autoAlpha: 1, duration: .9, ease: 'expo.inOut' });
@@ -175,7 +180,7 @@
   const setStep = i => {
     if (i === cur) return; cur = i;
     $$('#steps li').forEach((li, j) => li.classList.toggle('is-on', j === i));
-    focusOn(targets[i], i === 0 ? 12 : 8);
+    spot(i);
   };
   if (!isM && !reduce) {
     const tl = gsap.timeline({ defaults: { ease: 'none' }, onUpdate: render });
@@ -185,7 +190,9 @@
       .to(S, { toast: 1, duration: .25 }, 2.9)
       .to({}, { duration: .5 });
     ScrollTrigger.create({ trigger: '#storyPin', start: 'top top', end: '+=230%', pin: true, scrub: .6, animation: tl,
-      onUpdate: s => { $('#sprog').style.transform = `scaleX(${s.progress})`; const p = s.progress; setStep(p < .3 ? 0 : p < .46 ? 1 : p < .76 ? 2 : 3); } });
+      onUpdate: s => { const p = s.progress, B = [0, .3, .46, .76, 1];
+        $$('#steps li').forEach((li, k) => li.style.setProperty('--f', Math.min(1, Math.max(0, (p - B[k]) / (B[k + 1] - B[k]))).toFixed(3)));
+        setStep(p < .3 ? 0 : p < .46 ? 1 : p < .76 ? 2 : 3); } });
     setStep(0);
   } else {
     Object.assign(S, { chart: 1, pct: 95, yes: 1, amt: 250, chip: 1, toast: 0 }); render();
@@ -236,6 +243,12 @@
   const tightPunct = el => { el.innerHTML = el.innerHTML.replace(/([,.])(?=\d)/g, '<span class="pn">$1</span>'); };
   $$('.sc__n, .mk__odds b, .tk__amt b, .t__row b').forEach(tightPunct);
   if (!reduce) { gsap.set('.sc__n', { autoAlpha: 0, y: 24 }); ScrollTrigger.create({ trigger: '.sgrid', start: 'top 82%', once: true, onEnter: () => gsap.to('.sc__n', { autoAlpha: 1, y: 0, duration: 1.2, stagger: .1, ease: 'expo.out' }) }); }
+
+  /* ---------- footer: liquid marble that turns to gold under the cursor ---------- */
+  const foot = $('.foot'); let marble = null;
+  try { marble = Marble.attach(foot, $('#footFx')); } catch (e) { console.warn(e); }
+  if (marble) ScrollTrigger.create({ trigger: foot, start: 'top bottom', end: 'bottom top', onToggle: s => s.isActive ? marble.start() : marble.stop(), onRefresh: () => marble.size() });
+  else $('#footFx').remove();
 
   /* ---------- footer: a live block height ---------- */
   let blk = 1284551; setInterval(() => { if (document.hidden) return; blk += 1; $('#blk').textContent = blk.toLocaleString('en-US'); }, 2400);
