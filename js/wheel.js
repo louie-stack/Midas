@@ -82,27 +82,18 @@ window.Wheel = (() => {
     const sa = (sec - 1 + k) / 60 * Math.PI * 2 - Math.PI / 2;
     x.save(); x.shadowColor = 'rgba(246,227,174,.8)'; x.shadowBlur = 10 * s; x.strokeStyle = '#ecd59a'; x.lineWidth = 2; x.lineCap = 'round';
     x.beginPath(); x.moveTo(Math.cos(sa) * (R - 44), Math.sin(sa) * (R - 44)); x.lineTo(Math.cos(sa) * (R - 27), Math.sin(sa) * (R - 27)); x.stroke(); x.restore();
+    // type as it was on the original card: label, title, and the countdown quietly beneath (now live, digits roll)
     x.textAlign = 'center';
-    font(x, '400 18px "Spline Sans Mono"'); spaced(x, '', 4); x.fillStyle = '#e2bf74'; x.fillText('QUICK MARKETS · 15 MIN', 0, -104);
-    font(x, '500 72px Zodiak'); spaced(x, '', -1.4); x.fillStyle = '#efe8da'; x.fillText('Up or down', 0, -24);
-    // countdown: each digit rolls up when it changes
-    font(x, '300 46px "Spline Sans Mono"'); spaced(x, '', 0);
+    font(x, '400 19px "Spline Sans Mono"'); spaced(x, '', 4); x.fillStyle = '#e2bf74'; x.fillText('QUICK MARKETS', 0, -70);
+    font(x, '500 70px Zodiak'); spaced(x, '', -1.2); x.fillStyle = '#efe8da'; x.fillText('Up or down', 0, 14);
+    font(x, '300 34px "Spline Sans Mono"'); spaced(x, '', 1);
     const now = performance.now(); if (roll.txt !== c.txt) { roll.prev = roll.txt || c.txt; roll.txt = c.txt; roll.t = now; }
-    const cw = x.measureText('0').width, tw = cw * c.txt.length, by = 42, lh = 52, kk = ease(Math.min(1, (now - roll.t) / 420));
-    x.save(); x.beginPath(); x.rect(-tw / 2 - 10, by - 44, tw + 20, 56); x.clip();
+    const cw = x.measureText('0').width + 1, tw = cw * c.txt.length, by = 76, lh = 40, kk = ease(Math.min(1, (now - roll.t) / 420));
+    x.save(); x.beginPath(); x.rect(-tw / 2 - 10, by - 32, tw + 20, 42); x.clip(); x.fillStyle = 'rgba(236,226,206,.7)';
     [...c.txt].forEach((ch, i) => { const px = -tw / 2 + cw * (i + .5), pv = roll.prev[i];
-      x.fillStyle = ch === ':' ? '#e2bf74' : '#efe8da';
       if (pv !== undefined && pv !== ch && kk < 1) { x.globalAlpha = 1 - kk; x.fillText(pv, px, by - kk * lh); x.globalAlpha = kk; x.fillText(ch, px, by + (1 - kk) * lh); x.globalAlpha = 1; }
       else x.fillText(ch, px, by); });
     x.restore();
-    font(x, '400 15px "Spline Sans Mono"'); spaced(x, '', 3); x.fillStyle = 'rgba(236,226,206,.5)';
-    x.fillText('BITCOIN  ·  $' + c.px.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }), 0, 82);
-    // the two sides
-    const pw = 150, ph = 52, py = 112, u = 52;
-    [['Up', u, '159,192,140', -pw - 7], ['Down', 100 - u, '212,144,122', 7]].forEach(([l, v, col, ox]) => {
-      x.beginPath(); x.roundRect(ox, py, pw, ph, 16); x.fillStyle = `rgba(${col},.1)`; x.fill(); x.strokeStyle = `rgba(${col},.45)`; x.lineWidth = 1.5; x.stroke();
-      x.textAlign = 'left'; font(x, '500 24px Zodiak'); spaced(x, '', -.3); x.fillStyle = '#efe8da'; x.fillText(l, ox + 20, py + 34);
-      x.textAlign = 'right'; font(x, '300 24px "Spline Sans Mono"'); spaced(x, '', -1); x.fillStyle = `rgb(${col})`; x.fillText(v + '¢', ox + pw - 18, py + 34); });
     x.textAlign = 'left'; x.setTransform(1, 0, 0, 1, 0, 0);
     if (st) { x.strokeStyle = 'rgba(255,236,196,.12)'; x.lineWidth = 2; x.strokeRect(1, 1, w - 2, h - 2); }
   }
