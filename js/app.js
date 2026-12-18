@@ -83,12 +83,14 @@
 
   /* ---------- reveals ---------- */
   if (!reduce) {
-    $$('.h2').forEach(h => { const s = new SplitText(h, { type: 'lines', mask: 'lines' });
+    $$('.h2').filter(h => !h.closest('.story')).forEach(h => { const s = new SplitText(h, { type: 'lines', mask: 'lines' });
       gsap.from(s.lines, { yPercent: 105, duration: 1.3, ease: 'expo.out', stagger: .08, scrollTrigger: { trigger: h, start: 'top 86%' } }); });
-    $$('.lede, .seg, .chips, .m-head .tlink, .qlist li, .foot__id, .foot__cols div, .foot__bot').forEach(el =>
+    $$('.lede, .seg, .m-head .tlink, .qlist li, .foot__id, .foot__cols div, .foot__bot').forEach(el =>
       gsap.from(el, { autoAlpha: 0, y: 22, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 92%' } }));
-    gsap.set('.t', { y: 70, autoAlpha: 0, transition: 'none' });
-    ScrollTrigger.create({ trigger: '.bento', start: 'top 85%', once: true, onEnter: () => gsap.to('.t', { y: 0, autoAlpha: 1, duration: 1.3, stagger: { each: .08, from: 'start' }, ease: 'expo.out', clearProps: 'all' }) });
+    // story headline: each word lights as the section arrives, and "believe." turns to gold
+    const sh = new SplitText('.story .h2', { type: 'words' }); const last = sh.words[sh.words.length - 1]; last.classList.add('gw');
+    gsap.fromTo(sh.words, { opacity: .14 }, { opacity: 1, stagger: .12, ease: 'none', scrollTrigger: { trigger: '.story', start: 'top 75%', end: 'top 5%', scrub: true } });
+    gsap.fromTo(last, { '--gw': 0 }, { '--gw': 1, ease: 'none', scrollTrigger: { trigger: '.story', start: 'top 20%', end: 'top -10%', scrub: true } });
     gsap.from('.dial', { scale: .9, autoAlpha: 0, duration: 2, ease: 'expo.out', scrollTrigger: { trigger: '.dial', start: 'top 80%' } });
     // the golden touch: veins of gold spread out from the fingertip as the section scrolls in
     const cta = $('.cta'); const IW = 2560, IH = 1440, TX = .345, TY = .735;
@@ -102,11 +104,44 @@
     const ct = new SplitText('.cta__t', { type: 'words' });
     gsap.from(ct.words, { autoAlpha: .12, duration: .6, stagger: .08, ease: 'none', scrollTrigger: { trigger: '.cta', start: 'top 60%', end: 'top 10%', scrub: true } });
   }
-  ScrollTrigger.create({ trigger: '.bento', start: 'top 80%', once: true, onEnter: () => $$('.t').forEach(c => c.classList.add('in')) });
-  $$('#chips button').forEach(b => b.addEventListener('click', () => {
-    $$('#chips button').forEach(x => x.classList.toggle('is-on', x === b));
-    $$('.t').forEach(c => c.classList.toggle('is-dim', b.textContent !== 'All' && c.dataset.c !== b.textContent));
-  }));
+  $$('.t').forEach(c => c.classList.add('in'));
+
+  /* ---------- markets: road, wheel, handoff ---------- */
+  const mw = $('#mw'); let wheel = null;
+  const cardData = $$('.bento .t').map(t => { const b = $$('.t__btns .btn__t', t).map(x => x.textContent), pct = parseInt($('.t__row b', t).textContent);
+    return { src: $('.t__img', t).getAttribute('src'), cat: $('.t__cat span', t).textContent, vol: $$('.t__cat span', t)[1].textContent, q: $('h3', t).textContent, pct,
+      yes: b[0] || 'Yes ' + pct + '¢', no: b[1] || 'No ' + (100 - pct) + '¢' }; });
+  cardData.push({ final: true });
+  if (!reduce) fontsAll.then(() => {
+    try { wheel = Wheel.init({ back: $('#mwBack'), front: $('#mwFront'), road: $('#mwRoad'), cards: cardData }); } catch (e) { console.warn(e); }
+    if (!wheel) { document.documentElement.classList.add('no-wheel'); ScrollTrigger.refresh(); return; }
+    const size = () => wheel.resize(mw.clientWidth, mw.clientHeight); size(); addEventListener('resize', size);
+    const lw = new SplitText('#mwLead', { type: 'words' }).words; lw.forEach(w => w.classList.add('w'));
+    const gold = $('#mwLead em'), bg = $('#mwBg'), head = $('#mwT'), endEl = $('#mwEnd');
+    const c1 = [11, 10, 9], c2 = [235, 228, 214];
+    const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
+    let active = false, prog = 0;
+    const apply = p => {
+      const S = (a, b) => { const t = Math.min(1, Math.max(0, (p - a) / (b - a))); return t * t * (3 - 2 * t); };
+      wheel.progress = p;
+      const lit = (p / .31 - .05) / .38; lw.forEach((w, i) => { w.style.opacity = (.16 + .84 * Math.min(1, Math.max(0, lit * lw.length - i))).toFixed(3); });
+      gold.style.color = `color-mix(in srgb, var(--g2) ${Math.round(S(.13, .17) * 100)}%, currentColor)`;
+      $('#mwLead').style.opacity = 1 - S(.16, .22);
+      $('#mwLead').style.transform = (isM ? '' : 'translateY(-50%) ') + `translateY(${-S(.16, .22) * 30}px)`;
+      const b = S(.295, .30); bg.style.background = `rgb(${mix(c1, c2, b)})`; const fl = S(.215, .295); bg.style.setProperty('--lit', b >= 1 ? 0 : (fl * fl * 3.6).toFixed(3));
+      const hv = S(.3, .37) * (1 - S(.72, .78));
+      head.style.opacity = hv; head.style.filter = `blur(${((1 - S(.3, .37)) * 10).toFixed(1)}px)`; head.style.transform = `scale(${(.96 + .04 * S(.3, .37)).toFixed(4)})`;
+      endEl.style.opacity = S(.93, .965);
+      nav.classList.toggle('is-light', p > .28 && p < .93);
+    };
+    const loop = t => { if (!active) return; wheel.render(t / 1000); requestAnimationFrame(loop); };
+    ScrollTrigger.create({ trigger: mw, start: 'top top', end: () => '+=' + Math.round(innerHeight * (isM ? 5 : 5.6)), pin: true, scrub: true,
+      onUpdate: s => { prog = s.progress; apply(prog); },
+      onToggle: s => { if (s.isActive && !active) { active = true; requestAnimationFrame(loop); } else if (!s.isActive) { active = false; wheel.render(performance.now() / 1000); } } });
+    apply(0); wheel.render(0);
+    ScrollTrigger.sort(); ScrollTrigger.refresh();
+  });
+  else document.documentElement.classList.add('no-wheel');
 
   /* ---------- product story ---------- */
   const pts = []; let v = .58;
@@ -181,14 +216,14 @@
       $('.px', li).textContent = fmt(q.p); const c = $('.ch', li); c.textContent = (ch >= 0 ? '▲ +' : '▼ ') + ch.toFixed(2) + '%'; c.className = 'ch ' + (ch >= 0 ? 'up' : 'dn'); });
     const q = Q[sel]; $('#rPool').textContent = '$' + q.pool.toLocaleString('en-US'); $('#rPlay').textContent = q.pl.toLocaleString('en-US'); $('.round__split i').style.setProperty('--u', q.u / 100); $('.round__su').innerHTML = `<span>Up ${q.u}%</span><span>Down ${100 - q.u}%</span>`;
     $('#rHist').innerHTML = q.h.map(u => `<i class="${u ? '' : 'd'}" title="${u ? 'Up' : 'Down'}"></i>`).join('');
-    $('#dAsset').textContent = q.n + ' · ' + q.t; $('#dPrice').textContent = fmt(q.p); $('#dUp').textContent = 'Up ' + q.u + '¢'; $('#dDn').textContent = 'Down ' + (100 - q.u) + '¢';
+    $('#dAsset').textContent = q.n + ' · ' + q.t; $('#dPrice').textContent = fmt(q.p); $('#dUp').textContent = q.u + '¢'; $('#dDn').textContent = (100 - q.u) + '¢'; $('#dUpX').textContent = 'Pays ' + (100 / q.u).toFixed(2) + '×'; $('#dDnX').textContent = 'Pays ' + (100 / (100 - q.u)).toFixed(2) + '×';
   };
   const settle = x => { const c = 1.9; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };   // a tick with a small overshoot
   const clock = () => {
     const now = Date.now(), el = ((now - ts) / 1000) % round, left = round - el, f = el / round;
     const s = Math.ceil(left), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), ss = s % 60;
     const t = (h ? h + ':' + String(m).padStart(2, '0') : String(m).padStart(2, '0')) + ':' + String(ss).padStart(2, '0');
-    if (dTime.textContent !== t) dTime.textContent = t;
+    if (t !== lastT) { lastT = t; roll(t); }
     arc.style.strokeDashoffset = C * (1 - f);
     const ha = f * Math.PI * 2 - Math.PI / 2; head.setAttribute('cx', (260 + Math.cos(ha) * 190).toFixed(2)); head.setAttribute('cy', (260 + Math.sin(ha) * 190).toFixed(2));
     hR.setAttribute('transform', `rotate(${(f * 360).toFixed(3)} 260 260)`);
@@ -196,7 +231,22 @@
     hS.setAttribute('transform', `rotate(${(((sec - 1 + step) % 60) * 6).toFixed(3)} 260 260)`);
     const lit = Math.round(f * 120); ticks.forEach((tk, i) => tk.classList.toggle('lit', i < lit));
   };
-  const dTime = $('#dTime');
+  // rolling digits: each place is a strip of numerals that turns, like the wheels of a counter
+  const dTime = $('#dTime'); let lastT = '', cells = [];
+  const strip = '<span>' + Array.from({ length: 20 }, (_, i) => `<i>${9 - i % 10}</i>`).join('') + '</span>';
+  const roll = t => {
+    if (cells.length !== t.length) { dTime.innerHTML = [...t].map(ch => ch === ':' ? '<b class="dc">:</b>' : `<b class="dg">${strip}</b>`).join(''); cells = [...dTime.children].map(el => ({ el, s: el.firstChild, i: -1 })); }
+    [...t].forEach((ch, k) => { const c = cells[k]; if (ch === ':') return; const ni = 9 - (+ch);
+      if (c.i === ni) return;
+      if (c.i < 0) { c.s.classList.add('snap'); c.s.style.transform = `translateY(${-ni}em)`; c.s.offsetHeight; c.s.classList.remove('snap'); c.i = ni; return; }
+      if (ni > c.i) { c.s.style.transform = `translateY(${-ni}em)`; c.i = ni; }
+      else { const to = ni + 10; c.s.style.transform = `translateY(${-to}em)`; c.i = ni;
+        clearTimeout(c.tm); c.tm = setTimeout(() => { c.s.classList.add('snap'); c.s.style.transform = `translateY(${-ni}em)`; c.s.offsetHeight; c.s.classList.remove('snap'); }, 800); } });
+  };
+  // applied gold batons at the hours
+  let bat = ''; for (let i = 0; i < 12; i++) { const big = i % 3 === 0; bat += `<rect x="${260 - (big ? 2.6 : 1.6)}" y="${260 - 170}" width="${big ? 5.2 : 3.2}" height="${big ? 22 : 14}" rx="1" transform="rotate(${i * 30} 260 260)"/>`; }
+  $('#dBat').innerHTML = bat;
+  $$('.ud__b').forEach(b => b.addEventListener('click', () => { const on = !b.classList.contains('is-on'); $$('.ud__b').forEach(x => x.classList.remove('is-on')); b.classList.toggle('is-on', on); }));
   const clockLoop = () => { clock(); requestAnimationFrame(clockLoop); }; clockLoop();
   drawQ();
   $$('li', ql).forEach(li => li.addEventListener('click', () => { sel = +li.dataset.i; drawQ(); gsap.fromTo('#dAsset, #dPrice', { autoAlpha: 0, y: 5 }, { autoAlpha: 1, y: 0, duration: .6, ease: 'expo.out' }); }));
@@ -263,7 +313,7 @@
   const onS = y => { nav.classList.toggle('is-solid', y > 40); if (y > 500 && y > ly + 4) nav.classList.add('is-hidden'); else if (y < ly - 4 || y < 500) nav.classList.remove('is-hidden'); ly = y; };
   lenis ? lenis.on('scroll', e => onS(e.scroll)) : addEventListener('scroll', () => onS(scrollY), { passive: true });
   ScrollTrigger.create({ trigger: '.how--stone', start: 'top 40px', end: () => 'bottom ' + (40 + (isM ? 24 : 40)) + 'px', toggleClass: { targets: nav, className: 'is-light' } });
-  ScrollTrigger.create({ trigger: '.markets', start: 'top 40px', end: () => 'bottom ' + (40 + (isM ? 24 : 40)) + 'px', toggleClass: { targets: nav, className: 'is-light' } });
+  if (document.documentElement.classList.contains('no-wheel') || reduce) ScrollTrigger.create({ trigger: '.markets', start: 'top 40px', end: () => 'bottom ' + (40 + (isM ? 24 : 40)) + 'px', toggleClass: { targets: nav, className: 'is-light' } });
 
   ScrollTrigger.sort(); ScrollTrigger.refresh();
   // phone menu
