@@ -22,7 +22,7 @@ window.Wheel = (() => {
       x.fillStyle = 'rgba(226,191,116,.1)'; x.fill(); x.strokeStyle = g; }
     else { x.fillStyle = 'rgba(255,255,255,.04)'; x.fill(); x.strokeStyle = 'rgba(236,226,206,.28)'; }
     x.lineWidth = 2; x.stroke();
-    font(x, '500 25px Switzer'); spaced(x, '', 0); x.fillStyle = gold ? '#f6e3ae' : '#efe8da'; x.textAlign = 'center'; x.textBaseline = 'middle';
+    font(x, '500 25px Supreme'); spaced(x, '', 0); x.fillStyle = gold ? '#f6e3ae' : '#efe8da'; x.textAlign = 'center'; x.textBaseline = 'middle';
     x.fillText(label, px + w / 2, py + h / 2 + 1); x.textAlign = 'left'; x.textBaseline = 'alphabetic';
   }
   function drawMarket(cv, d, img) {
@@ -33,21 +33,21 @@ window.Wheel = (() => {
     let g = x.createLinearGradient(0, 0, 0, TH);
     g.addColorStop(0, 'rgba(8,6,3,.55)'); g.addColorStop(.2, 'rgba(8,6,3,.08)'); g.addColorStop(.45, 'rgba(8,6,3,.25)'); g.addColorStop(.72, 'rgba(8,6,3,.82)'); g.addColorStop(1, 'rgba(8,6,3,.96)');
     x.fillStyle = g; x.fillRect(0, 0, TW, TH);
-    font(x, '400 21px "Spline Sans Mono"'); spaced(x, '', 3.4);
+    font(x, '400 21px "Geist Mono"'); spaced(x, '', 3.4);
     x.fillStyle = '#e2bf74'; x.fillText(d.cat.toUpperCase(), P, P + 16);
     x.fillStyle = 'rgba(236,228,212,.62)'; x.textAlign = 'right'; x.fillText(d.vol.toUpperCase(), TW - P, P + 16); x.textAlign = 'left';
     // odds and buttons along the bottom, the question above them
     const by = TH - P - 4;
     x.fillStyle = 'rgba(212,144,122,.4)'; x.fillRect(P, by, TW - P * 2, 3);
     x.fillStyle = '#9fc08c'; x.fillRect(P, by, (TW - P * 2) * d.pct / 100, 3);
-    font(x, '300 128px "Spline Sans Mono"'); spaced(x, '', -6);
+    font(x, '300 128px "Geist Mono"'); spaced(x, '', -6);
     x.fillStyle = '#efe8da'; const oy = by - 34; x.fillText(String(d.pct), P - 4, oy);
     const ow = x.measureText(String(d.pct)).width;
-    font(x, '300 48px "Spline Sans Mono"'); spaced(x, '', 0); x.fillStyle = '#e2bf74'; x.fillText('%', P + ow + 6, oy - 62);
+    font(x, '300 48px "Geist Mono"'); spaced(x, '', 0); x.fillStyle = '#e2bf74'; x.fillText('%', P + ow + 6, oy - 62);
     const pw = 176, ph = 62, py = oy - ph + 6;
     pill(x, TW - P - pw, py, pw, ph, d.no, false);
     pill(x, TW - P - pw * 2 - 14, py, pw, ph, d.yes, true);
-    font(x, '500 50px Zodiak'); spaced(x, '', -.6);
+    font(x, '500 50px "Clash Display"'); spaced(x, '', -.6);
     const lines = wrap(x, d.q, 660); x.fillStyle = '#efe8da';
     lines.forEach((l, i) => x.fillText(l, P, oy - 150 - (lines.length - 1 - i) * 58));
     x.strokeStyle = 'rgba(255,236,196,.12)'; x.lineWidth = 2; x.strokeRect(1, 1, TW - 2, TH - 2);
@@ -85,7 +85,7 @@ window.Wheel = (() => {
     // type as it was on the original card: label, title, and the countdown quietly beneath (now live, digits roll)
     x.textAlign = 'center';
     // the clock closes the scroll with an invitation; the live markets follow straight after
-    font(x, '500 72px Zodiak'); spaced(x, '', -1.2); x.fillStyle = '#efe8da';
+    font(x, '500 72px "Clash Display"'); spaced(x, '', -1.2); x.fillStyle = '#efe8da';
     x.fillText('Ready to', 0, -12); x.fillStyle = '#e8c98a'; x.fillText('Predict?', 0, 62);
     x.textAlign = 'left'; x.setTransform(1, 0, 0, 1, 0, 0);
     if (st) { const lw = 2 * w / 1024; x.strokeStyle = 'rgba(255,236,196,.12)'; x.lineWidth = lw; x.strokeRect(lw / 2, lw / 2, w - lw, h - lw); }

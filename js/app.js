@@ -56,7 +56,7 @@
      in hand, then the whole hero (image, light, MIDAS, type, nav) arrives in one fade. ---------- */
   const HERO = ['.nav', '.hero__bl', '#heroGL'];
   gsap.set(HERO, { autoAlpha: 0 });
-  const fontsAll = document.fonts.ready.then(() => Promise.all(['500 100px "Clash Display"', '400 40px "Zodiak"', '400 16px "Switzer"', '500 16px "Switzer"', '300 20px "Spline Sans Mono"', '400 11px "Spline Sans Mono"']
+  const fontsAll = document.fonts.ready.then(() => Promise.all(['500 100px "Clash Display"', '400 40px "Clash Display"', '400 16px "Supreme"', '500 16px "Supreme"', '300 20px "Geist Mono"', '400 11px "Geist Mono"']
     .map(f => document.fonts.load(f).catch(() => {}))));
   const imgIn = new Promise(r => { if (!dec || dec.ready) r(); else dec.onready = r; });
   let shown = false;

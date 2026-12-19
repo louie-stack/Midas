@@ -37,17 +37,72 @@ window.UI = (() => {
   let glDefs = false;
   const glInit = () => { if (glDefs || !document.body) return; glDefs = true;
     document.body.insertAdjacentHTML('beforeend', '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="glg" gradientUnits="userSpaceOnUse" x1="4" y1="3" x2="20" y2="21"><stop offset="0" stop-color="#f8e7b6"/><stop offset=".55" stop-color="#e2bf74"/><stop offset="1" stop-color="#a8823f"/></linearGradient></defs></svg>'); };
-  const glyph = m => {
-    glInit();
-    const q = (m.q || '').toLowerCase();
-    if (m.icon && G[m.icon]) return `<span class="gl" aria-hidden="true"><svg viewBox="0 0 24 24">${G[m.icon]}</svg></span>`;
-    const tick = m.ticker || (/litecoin|\bltc\b|litvm/.test(q) ? 'LTC' : /bitcoin|\bbtc\b|satoshi/.test(q) ? 'BTC' : /ethereum|\beth\b/.test(q) ? 'ETH' : /solana|\bsol\b/.test(q) ? 'SOL' : /\bnear\b/.test(q) ? 'NEAR' : '');
-    if (TICON[tick]) return `<span class="gl${TICON[tick][1]}" aria-hidden="true" title="${tick}"><svg viewBox="0 0 24 24">${G[TICON[tick][0]]}</svg></span>`;
-    if (tick) return `<span class="gl gl--t" aria-hidden="true" title="${tick}">${SYM[tick] || tick.charAt(0)}</span>`;
-    const k = /defi|tvl/.test(q) ? 'layers' : /oil|crude/.test(q) ? 'drop' : /champions league|ballon|football|uefa|vs\./.test(q) ? 'ball'
-      : ({ Crypto: 'coins', Sports: 'laurel', Political: 'column', Technology: 'gear', Economy: 'scales', Culture: 'lyre', News: 'globe' })[m.cat] || 'coins';
-    return `<span class="gl" aria-hidden="true"><svg viewBox="0 0 24 24">${G[k]}</svg></span>`;
+  /* ---------- subject art: each market's subject, decoded into an ordered-dither pixel field ----------
+     the Greek/gold imagery of the brand, rendered the way a terminal would see it. one palette per category. */
+  const ACC = { Crypto: [232, 194, 122], Sports: [95, 220, 184], Political: [142, 166, 255], Technology: [185, 140, 255], Economy: [255, 174, 87], Culture: [255, 151, 184], News: [142, 166, 255], ag: [206, 212, 222] };
+  const SRC = { ltc: [.5, .5], chip: [.5, .45], ballot: [.5, .45], columns: [.5, .35], stadium: [.5, .5], oil: [.5, .45], vault: [.5, .4], scales: [.42, .55], coinhand: [.55, .55], coins: [.5, .55], touch: [.4, .45], statue: [.48, .4], statue_w: [.5, .5], };
+  const subj = m => {
+    const q = (m.q || '').toLowerCase(), t = m.ticker || '';
+    if (t === 'BTC') return 'c:\u20bf'; if (t === 'LTC') return 'ltc'; if (t === 'XAU' || t === 'XAG') return 'vault'; if (t === 'WTI') return 'oil';
+    if (t) return 'c:' + (SYM[t] || t.charAt(0));
+    if (/satoshi/.test(q)) return 'statue';
+    if (/litecoin|\bltc\b|litvm/.test(q)) return 'ltc';
+    if (/which coin|altcoin/.test(q)) return 'coins';
+    if (/ethereum/.test(q)) return 'c:\u039e'; if (/solana/.test(q)) return 'c:S'; if (/\bnear\b/.test(q)) return 'c:N';
+    if (/bitcoin|\bbtc\b/.test(q)) return 'c:\u20bf';
+    if (/market cap/.test(q)) return 'coins';
+    if (/defi|tvl/.test(q)) return 'vault';
+    if (/\bai\b|gpt|agi|lmarena|playstation|model/.test(q)) return 'chip';
+    if (/oil|crude/.test(q)) return 'oil';
+    if (/parthenon|museum|nato|ukraine/.test(q)) return 'columns';
+    if (/war|china|fighter|india|pakistan/.test(q)) return 'scales';
+    return ({ Sports: 'stadium', Political: 'ballot', Technology: 'chip', Economy: 'scales', Culture: 'columns' })[m.cat] || 'coinhand';
   };
+  const glyph = (m, o = {}) => {
+    const s = o.src || subj(m), cat = m.ticker === 'XAG' ? 'ag' : m.ticker ? 'Crypto' : (m.cat || 'Crypto');
+    return `<span class="gl px${o.cls ? ' ' + o.cls : ''}" aria-hidden="true"><canvas data-px="${esc(s)}" data-pc="${cat}" data-ps="${esc(m.id || m.ticker || m.q || s)}"${o.dot ? ' data-pd="1"' : ''}></canvas></span>`;
+  };
+  const PXI = {}, BAY = [0, 32, 8, 40, 2, 34, 10, 42, 48, 16, 56, 24, 50, 18, 58, 26, 12, 44, 4, 36, 14, 46, 6, 38, 60, 28, 52, 20, 62, 30, 54, 22, 3, 35, 11, 43, 1, 33, 9, 41, 51, 19, 59, 27, 49, 17, 57, 25, 15, 47, 7, 39, 13, 45, 5, 37, 63, 31, 55, 23, 61, 29, 53, 21];
+  const coinSrc = sym => { const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d');
+    x.fillStyle = '#000'; x.fillRect(0, 0, 256, 256);
+    let g = x.createRadialGradient(96, 80, 10, 128, 128, 120); g.addColorStop(0, '#d8d8d8'); g.addColorStop(.6, '#6a6a6a'); g.addColorStop(1, '#262626');
+    x.beginPath(); x.arc(128, 128, 104, 0, 7); x.fillStyle = g; x.fill();
+    x.lineWidth = 7; x.strokeStyle = '#1c1c1c'; x.beginPath(); x.arc(128, 128, 86, 0, 7); x.stroke();
+    x.lineWidth = 2; x.strokeStyle = '#bdbdbd'; x.beginPath(); x.arc(128, 128, 80, 0, 7); x.stroke();
+    x.font = '600 112px "Geist Mono", ui-monospace, monospace'; x.textAlign = 'center'; x.textBaseline = 'middle';
+    x.fillStyle = '#141414'; x.fillText(sym, 132, 136); x.fillStyle = '#f2f2f2'; x.fillText(sym, 127, 130);
+    return c; };
+  const pxSrc = k => PXI[k] || (PXI[k] = new Promise(res => {
+    if (k.startsWith('c:')) return (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => res(coinSrc(k.slice(2))));
+    const im = new Image(); im.decoding = 'async'; im.onload = () => res(im); im.onerror = () => res(null); im.src = 'img/px/' + k + '.webp'; }));
+  const pxPaint = async cv => {
+    cv.dataset.pxd = '1';
+    const k = cv.dataset.px, src = await pxSrc(k); if (!src) return;
+    const r = cv.getBoundingClientRect(), W = Math.max(8, r.width), H = Math.max(8, r.height), dpr = Math.min(2, devicePixelRatio || 1);
+    const dot = !!cv.dataset.pd, cell = Math.max(2, Math.round((+cv.dataset.pcell || (dot ? Math.max(3, W / 90) : W < 80 ? 1.5 : W / 70)) * dpr));
+    const cw = Math.ceil(W * dpr / cell), ch = Math.ceil(H * dpr / cell);
+    const rnd = rng(cv.dataset.ps), [fx, fy] = SRC[k] || [.5, .5], z = +cv.dataset.pz || (k.startsWith('c:') ? 1 : 1 + rnd() * .3);
+    const sw = src.width, sh = src.height, s = Math.max(cw / sw, ch / sh) * z, vw = cw / s, vh = ch / s;
+    const sx = Math.max(0, Math.min(sw - vw, sw * (fx + (cv.dataset.pz ? 0 : (rnd() - .5) * .12)) - vw / 2)), sy = Math.max(0, Math.min(sh - vh, sh * (fy + (cv.dataset.pz ? 0 : (rnd() - .5) * .12)) - vh / 2));
+    const o = document.createElement('canvas'); o.width = cw; o.height = ch; const ox = o.getContext('2d', { willReadFrequently: true });
+    ox.imageSmoothingQuality = 'high'; ox.drawImage(src, sx, sy, vw, vh, 0, 0, cw, ch);
+    const d = ox.getImageData(0, 0, cw, ch).data, L = new Float32Array(cw * ch), hist = new Uint32Array(256);
+    for (let i = 0; i < L.length; i++) { const v = d[i * 4] * .3 + d[i * 4 + 1] * .59 + d[i * 4 + 2] * .11; L[i] = v; hist[v | 0]++; }
+    let lo = 0, hi = 255, acc = 0; for (let i = 0; i < 256; i++) { acc += hist[i]; if (acc < L.length * .03) lo = i; if (acc < L.length * .995) hi = i; }
+    hi = Math.max(hi, lo + 40);
+    const a = ACC[cv.dataset.pc] || ACC.Crypto, mix = (t, w) => `rgb(${a.map(c => Math.round(c * t + 255 * w)).join(',')})`;
+    const PAL = [null, mix(.2, 0), mix(.42, 0), mix(.72, 0), mix(.82, .14), mix(.55, .45)], N = PAL.length - 1;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); const x = cv.getContext('2d'); x.clearRect(0, 0, cv.width, cv.height);
+    const gap = dot ? Math.max(1, Math.round(cell * .28)) : 0;
+    for (let j = 0; j < ch; j++) for (let i = 0; i < cw; i++) {
+      let v = (L[j * cw + i] - lo) / (hi - lo); v = Math.max(0, Math.min(1, v)); v = Math.pow(v, 1.15);
+      const lv = Math.min(N, Math.floor(v * N + BAY[(j & 7) * 8 + (i & 7)] / 64)); if (!lv) continue;
+      x.fillStyle = PAL[lv]; x.fillRect(i * cell, j * cell, cell - gap, cell - gap);
+    }
+  };
+  const pxIO = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { pxIO.unobserve(e.target); pxPaint(e.target); } }), { rootMargin: '200px' }) : null;
+  const pxScan = (root = document) => $$('canvas[data-px]:not([data-pxo])', root).forEach(cv => { cv.dataset.pxo = '1'; (!pxIO || (cv.clientWidth && cv.clientWidth < 120)) ? pxPaint(cv) : pxIO.observe(cv); });
+  new MutationObserver(() => { cancelAnimationFrame(pxScan.r); pxScan.r = requestAnimationFrame(() => pxScan()); }).observe(document.documentElement, { childList: true, subtree: true });
   const pctHtml = p => fmtOdds(p).replace(/[%\u00a2]/, s => '<small>' + s + '</small>');
 
   /* ---------- prediction card: a living instrument, not a tile ----------
@@ -81,40 +136,47 @@ window.UI = (() => {
     const amt = AMTS[(h >>> 9) % AMTS.length];
     return `<span class="pm__tr${k === 1 && sides.length === 2 ? ' is-no' : ''}" data-tr data-sides="${esc(sides.join('|'))}" data-w="${w ? w.join('|') : ''}" data-t="${(Date.now() / 1000 - t0).toFixed(0)}"><i></i><b>${esc(sides[k])}</b><span data-amt>$${amt.toLocaleString('en-US')}</span><span class="pm__sep">\u00b7</span><span data-ago>${tago(t0)}</span></span>`; };
   const pbtn = (k, href, lab, v, alt) => `<a class="pm__b pm__b--${k}" href="${href}"><span class="pm__bl"><i>${lab}</i><i>${alt || '$100 \u2192 $' + Math.round(10000 / Math.max(1, v)).toLocaleString('en-US')}</i></span><b${k === 'y' && alt ? ' data-up' : k === 'n' && alt ? ' data-dn' : ''}>${v == null ? '--' : cents(v)}</b></a>`;
-  const sparkSvg = pts => { const sp = spark(pts, 200, 56), ex = parseFloat(sp.end[0]), ey = parseFloat(sp.end[1]);
-    return `<div class="pm__sp"><svg viewBox="0 0 200 56" preserveAspectRatio="none" aria-hidden="true"><path class="pm__sa" d="${sp.area}"/><path class="pm__sl" d="${sp.line}"/></svg><i class="pm__dot" style="left:${(ex / 2).toFixed(2)}%;top:${(ey / 56 * 100).toFixed(2)}%"></i></div>`; };
+  const sparkSvg = (pts, dir) => { const sp = spark(pts, 200, 56), ex = parseFloat(sp.end[0]), ey = parseFloat(sp.end[1]), c = dir == null ? '' : dir ? ' is-up' : ' is-dn';
+    return `<div class="pm__sp${c}"><svg viewBox="0 0 200 56" preserveAspectRatio="none" aria-hidden="true"><path class="pm__sa" d="${sp.area}"/><path class="pm__sl" d="${sp.line}"/></svg><i class="pm__dot" style="left:${(ex / 2).toFixed(2)}%;top:${(ey / 56 * 100).toFixed(2)}%"></i></div>`; };
   const pmTop = (gl, cat, extra, end, id) => `<div class="pm__top">${gl}<span class="pm__cat">${cat}</span>${extra || ''}<span class="pm__end">${end}</span>${bm(id)}</div>`;
   const BOOST = '<span class="pm__boost"><svg viewBox="0 0 12 12"><path d="M6 .8l1.3 3.9L11.2 6 7.3 7.3 6 11.2 4.7 7.3.8 6l3.9-1.3z"/></svg>2\u00d7 points</span>';
+  /* header: subject art, a terminal meta line, the question; right slot holds the chance gauge */
+  const pmHd = (gl, meta, q, right) => `<div class="pm__hd">${gl}<div class="pm__ht"><span class="pm__meta">${meta}</span><h3 class="pm__q">${q}</h3></div>${right || ''}</div>`;
+  const gauge = p => { const v = Math.max(0, Math.min(100, p)), up = v >= 50;
+    return `<span class="pm__g ${up ? 'is-up' : 'is-dn'}" aria-label="${Math.round(v)}% chance"><svg viewBox="0 0 60 34" aria-hidden="true"><path class="pm__gt" d="M5 31a25 25 0 0 1 50 0"/><path class="pm__gv" d="M5 31a25 25 0 0 1 50 0" pathLength="100" style="stroke-dasharray:${v.toFixed(1)} 100"/></svg><b>${S.set.odds === 'cents' ? Math.round(v) + '\u00a2' : Math.round(v) + '%'}</b><small>chance</small></span>`; };
+  const OC = ['#e8c27a', '#8ea6ff', '#ff97b8', '#5fdcb8'];
+  const catMeta = (m, extra) => `<i class="pm__cd" style="--ac:${(ACC[m.cat] || ACC.Crypto).join(',')}"></i>${esc(m.cat)}${m.boosted ? '<em class="pm__bst">2\u00d7 pts</em>' : ''}${extra || ''}`;
 
   const card = (m, o = {}) => {
     pmInit();
     const p = M.yesPct(m), multi = m.type === 'multi', url = 'market.html?m=' + m.id, live = new Date(m.end) > Date.now();
-    const top = pmTop(glyph(m), esc(m.cat), m.boosted ? BOOST : '', live ? `<b data-left="${m.end}">${M.leftTxt(m.end)}</b>` : 'Closed', m.id);
-    let body, tr;
+    const end = live ? `<span class="pm__end"><b data-left="${m.end}">${M.leftTxt(m.end)}</b></span>` : '<span class="pm__end">Closed</span>';
+    let body, tr, hd;
     if (multi) {
       const os = m.outcomes.slice(0, 3), more = m.outcomes.length - os.length;
-      body = `<div class="pm__mo">${os.map(([n, v], i) => `<a class="pm__o${i ? '' : ' is-lead'}" href="${url}&o=${i}"><span class="pm__on">${esc(n)}</span><span class="pm__ob"><i style="--p:${(v / 100).toFixed(3)}"></i></span><span class="pm__op">${pctHtml(v)}</span></a>`).join('')}</div>`;
+      hd = pmHd(glyph(m), catMeta(m, ` <span class="pm__n">${m.outcomes.length} outcomes</span>`), esc(m.q));
+      body = `<div class="pm__mo">${os.map(([n, v], i) => `<a class="pm__o${i ? '' : ' is-lead'}" href="${url}&o=${i}" style="--oc:${OC[i]}"><span class="pm__on">${esc(n)}</span><span class="pm__ob"><i style="--p:${(v / 100).toFixed(3)}"></i></span><span class="pm__op">${pctHtml(v)}</span></a>`).join('')}</div>`;
       tr = trade(m.id, os.map(x => x[0]), os.map(x => x[1]));
-      if (more > 0) tr = `<span class="pm__more">+${more} more</span>` + tr;
+      if (more > 0) tr = `<span class="pm__more">+${more}</span>` + tr;
     } else {
       const up = (m.d24 || 0) >= 0;
-      body = `<div class="pm__mid"><div class="pm__k"><span class="pm__p">${pctHtml(p)}</span><span class="pm__ks">${S.set.odds === 'cents' ? 'per Yes share' : 'chance'}${m.d24 ? `<em class="${up ? 'up' : 'dn'}">${up ? '\u25b2' : '\u25bc'} ${Math.abs(m.d24).toFixed(1)}</em>` : ''}</span></div>${sparkSvg(series(m.id + '1W', p, 48))}</div>
+      hd = pmHd(glyph(m), catMeta(m), esc(m.q), gauge(p));
+      body = `<div class="pm__mid">${sparkSvg(series(m.id + '1W', p, 48), up)}<span class="pm__d ${up ? 'up' : 'dn'}">${m.d24 ? (up ? '\u25b2 ' : '\u25bc ') + Math.abs(m.d24).toFixed(1) + ' 24h' : '7d'}</span></div>
         <div class="pm__btns">${pbtn('y', url + '&side=yes', 'Yes', p)}${pbtn('n', url + '&side=no', 'No', 100 - p)}</div>`;
       tr = trade(m.id, ['Yes', 'No'], [p, 100 - p]);
     }
-    return `<article class="pm${multi ? ' pm--multi' : ''}" data-id="${m.id}"><a class="pm__lnk" href="${url}" aria-label="${esc(m.q)}"></a>${top}<h3 class="pm__q">${esc(m.q)}</h3>${body}<div class="pm__foot"><span class="pm__vol">${M.money(m.vol)} vol</span>${tr}</div></article>`;
+    return `<article class="pm pm--v4${multi ? ' pm--multi' : ''}" data-id="${m.id}"><a class="pm__lnk" href="${url}" aria-label="${esc(m.q)}"></a>${hd}${body}<div class="pm__foot"><span class="pm__vol">${M.money(m.vol)} vol</span>${end}${tr}${bm(m.id)}</div></article>`;
   };
 
   /* quick round card: same anatomy as a market card, live price against the price to beat */
   const fmtPx = (a, v) => '$' + v.toLocaleString('en-US', { minimumFractionDigits: a.dp, maximumFractionDigits: a.dp });
   const qcard = q => { pmInit(); const a = M.asset(q.asset), url = 'market.html?m=' + q.id;
-    return `<article class="pm pm--q" data-q="${q.id}"><a class="pm__lnk" href="${url}" aria-label="${a.name} up or down, ${q.frameName}"></a>
-      ${pmTop(glyph({ ticker: a.sym }), q.frameName + ' round', '', '<i class="pm__live"></i><b data-cd>--:--</b>', q.id)}
-      <h3 class="pm__q">${a.name} up or down<span>A new round every ${q.frameName === 'Daily' ? 'day' : q.frameName}. Beat the opening price to win.</span></h3>
+    return `<article class="pm pm--v4 pm--q" data-q="${q.id}"><a class="pm__lnk" href="${url}" aria-label="${a.name} up or down, ${q.frameName}"></a>
+      ${pmHd(glyph({ ticker: a.sym }), `<i class="pm__live"></i>${q.frameName} round<span class="pm__end"><b data-cd>--:--</b></span>`, `${a.name} up or down`)}
       <div class="pm__mid"><div class="pm__k"><span class="pm__p pm__p--px" data-now>--</span><span class="pm__ks" data-qs>&nbsp;</span></div>
         <div class="pm__sp pm__sp--q"><svg viewBox="0 0 200 56" preserveAspectRatio="none" aria-hidden="true"><path class="pm__sa" data-qa/><path class="pm__beat" data-qb/><path class="pm__sl" data-ql/></svg><i class="pm__dot" data-qd></i></div></div>
       <div class="pm__btns">${pbtn('y', url + '&side=up', 'Up', null, 'Closes higher')}${pbtn('n', url + '&side=down', 'Down', null, 'Closes lower')}</div>
-      <div class="pm__foot"><span class="pm__vol">${M.money(q.vol)} vol</span>${trade(q.id, ['Up', 'Down'])}</div>
+      <div class="pm__foot"><span class="pm__vol">${M.money(q.vol)} vol</span>${trade(q.id, ['Up', 'Down'])}${bm(q.id)}</div>
     </article>`; };
   const qtick = (root = document) => { const now = Date.now() / 1000;
     $$('[data-q]', root).forEach(el => { const q = M.quick.find(x => x.id === el.dataset.q); if (!q) return; const a = M.asset(q.asset), rd = M.round(q.secs, now, q.off);
@@ -145,15 +207,14 @@ window.UI = (() => {
     const d = 'M' + P.map(p => p.join(' ')).join(' L'); return { line: d, area: d + ` L${w} ${h} L0 ${h}Z`, end: P[n - 1] }; };
   const fcard = m => { pmInit();
     const p = M.yesPct(m), url = 'market.html?m=' + m.id, up = (m.d24 || 0) >= 0;
-    return `<article class="pm pm--f" data-id="${m.id}"><a class="pm__lnk" href="${url}" aria-label="${esc(m.q)}"></a>
+    return `<article class="pm pm--v4 pm--f" data-id="${m.id}"><a class="pm__lnk" href="${url}" aria-label="${esc(m.q)}"></a>
       <div class="pm--f__l">
-        ${pmTop(glyph(m), esc(m.cat), BOOST, `<b data-left="${m.end}">${M.leftTxt(m.end)}</b>`, m.id)}
-        <h3 class="pm__q">${esc(m.q)}</h3>
+        ${pmHd(glyph(m), catMeta(m, `<span class="pm__end"><b data-left="${m.end}">${M.leftTxt(m.end)}</b></span>`), esc(m.q))}
         <div class="pm__k"><span class="pm__p">${pctHtml(p)}</span><span class="pm__ks">${S.set.odds === 'cents' ? 'per Yes share' : 'chance'}${m.d24 ? `<em class="${up ? 'up' : 'dn'}">${up ? '\u25b2' : '\u25bc'} ${Math.abs(m.d24).toFixed(1)} this week</em>` : ''}</span></div>
         <div class="pm__btns">${pbtn('y', url + '&side=yes', 'Yes', p)}${pbtn('n', url + '&side=no', 'No', 100 - p)}</div>
       </div>
-      <div class="pm--f__r">${sparkSvg(series(m.id + '1W', p, 72))}<p class="pm--f__x"><span>7 days ago</span><span>Now</span></p></div>
-      <div class="pm__foot"><span class="pm__vol">${M.money(m.vol)} vol</span>${trade(m.id, ['Yes', 'No'], [p, 100 - p])}</div>
+      <div class="pm--f__r">${sparkSvg(series(m.id + '1W', p, 72), up)}<p class="pm--f__x"><span>7 days ago</span><span>Now</span></p></div>
+      <div class="pm__foot"><span class="pm__vol">${M.money(m.vol)} vol</span>${trade(m.id, ['Yes', 'No'], [p, 100 - p])}${bm(m.id)}</div>
     </article>`; };
 
 
@@ -205,7 +266,7 @@ window.UI = (() => {
     const paths = lines.map(L => { const d = L.pts.map((v, i) => (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Yv(v).toFixed(1)).join(' ');
       return (L.fill ? `<path d="${d} L${X(n - 1)} ${H - PB} L0 ${H - PB}Z" fill="url(#chf)" opacity=".9"/>` : '') + `<path class="ch__ln" d="${d}" stroke="${L.color}" ${L.dash ? 'stroke-dasharray="4 5"' : ''}/>` +
         `<circle cx="${X(n - 1)}" cy="${Yv(L.pts[n - 1])}" r="4" fill="${L.color}"/>`; }).join('');
-    wrap.innerHTML = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><defs><linearGradient id="chf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2bf74" stop-opacity=".18"/><stop offset="1" stop-color="#e2bf74" stop-opacity="0"/></linearGradient></defs>${g}${o.extra || ''}${paths}</svg>${ax}<i class="ch__hv"></i><div class="ch__tip"></div>`;
+    wrap.innerHTML = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><defs><linearGradient id="chf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${lines[0].color}" stop-opacity=".16"/><stop offset="1" stop-color="${lines[0].color}" stop-opacity="0"/></linearGradient></defs>${g}${o.extra || ''}${paths}</svg>${ax}<i class="ch__hv"></i><div class="ch__tip"></div>`;
     // keep dots round: svg is stretched, so redraw circles as html would be heavier; use vector-effect on lines and accept slight oval at extremes
     const hv = $('.ch__hv', wrap), tip = $('.ch__tip', wrap);
     wrap.onpointermove = e => { const r = wrap.getBoundingClientRect(); const fx = Math.max(0, Math.min(1, (e.clientX - r.left) / (r.width * (W - PR) / W))); const i = Math.round(fx * (n - 1));
@@ -240,5 +301,5 @@ window.UI = (() => {
     if (el.dataset.tight === el.textContent) return; el.innerHTML = el.innerHTML.replace(/([,.])(?=\d)/g, '<span class="pn">$1</span>'); el.dataset.tight = el.textContent; });
   new MutationObserver(() => { cancelAnimationFrame(tight.r); tight.r = requestAnimationFrame(() => tight()); }).observe(document.body, { childList: true, subtree: true, characterData: true });
 
-  return { pmInit, trade, hsh, lock, fcard, spark, qcard, qtick, fmtPx, glyph, pctHtml, axes, tight, esc, ICON, btn, tokChip, bm, card, statusPill, cents, rng, series, chart, sel, tabs, reveal, nameAv, ago };
+  return { gauge, OC, ACC, pmHd, pxScan, subj, pmInit, trade, hsh, lock, fcard, spark, qcard, qtick, fmtPx, glyph, pctHtml, axes, tight, esc, ICON, btn, tokChip, bm, card, statusPill, cents, rng, series, chart, sel, tabs, reveal, nameAv, ago };
 })();

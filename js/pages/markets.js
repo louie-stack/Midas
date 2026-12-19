@@ -8,7 +8,7 @@
 
   /* ---------- featured carousel ---------- */
   const FEAT = ['us-nato-withdrawal', 'the-odds-of-satoshi-nakamoto-returning-this-year', 'ltc-100-2026', 'which-coin-posts-the-highest-gains-in-q4-2026', 'lmarena-top-ai', 'crypto-cap-2-5t'].map(byId).filter(Boolean);
-  const LC = ['#e8c98a', '#d9d1c1', '#8f877a', '#6d665c'];
+  const LC = UI.OC;
   const RANGES = [['1D', 48], ['1W', 84], ['1M', 120], ['All', 160]];
   const W = 640, H = 240;
   const fx = { i: 0, rng: 1, amt: 100, side: 0, t: null };
@@ -16,7 +16,8 @@
   function chart(m, rk) {
     const [lab, n] = RANGES[rk], multi = m.type === 'multi';
     const lines = multi ? m.outcomes.slice(0, 3).map(([name, v], i) => ({ name, v, c: LC[i], pts: UI.series(m.id + lab + i, v, n) }))
-      : [{ name: 'Yes', v: M.yesPct(m), c: LC[0], pts: UI.series(m.id + lab, M.yesPct(m), n) }];
+      : [{ name: 'Yes', v: M.yesPct(m), c: (m.d24 || 0) >= 0 ? '#6ee39a' : '#ff7a68', pts: UI.series(m.id + lab, M.yesPct(m), n) }];
+    const ac = lines[0].c;
     const X = i => (i / (n - 1) * W).toFixed(1), Y = v => (H - Math.max(0, Math.min(100, v)) / 100 * H).toFixed(1);
     const paths = lines.map((l, k) => { const d = 'M' + l.pts.map((v, i) => X(i) + ' ' + Y(v)).join(' L');
       return (k === 0 ? `<path class="fx__a" d="${d} L${W} ${H} L0 ${H}Z" fill="url(#fxg)"/>` : '') + `<path class="fx__ln" d="${d}" stroke="${l.c}"/>`; }).join('');
@@ -27,13 +28,21 @@
     const now = Date.now(), span = { '1D': 864e5, '1W': 6048e5, '1M': 2592e6, 'All': now - new Date(m.start) }[lab];
     const fmt = t => lab === '1D' ? new Date(t).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }) : new Date(t).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
     const xs = [0, 1, 2, 3].map(k => `<span>${fmt(now - span + span * k / 3)}</span>`).join('');
-    return `<div class="fx__ch"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="fxg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2bf74" stop-opacity=".2"/><stop offset="1" stop-color="#e2bf74" stop-opacity="0"/></linearGradient></defs><g class="fx__grid"><path d="M0 .5H${W}M0 ${H * .25}H${W}M0 ${H * .5}H${W}M0 ${H * .75}H${W}"/></g>${paths}</svg>
+    return `<div class="fx__ch"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="fxg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${ac}" stop-opacity=".16"/><stop offset="1" stop-color="${ac}" stop-opacity="0"/></linearGradient></defs><g class="fx__grid"><path d="M0 .5H${W}M0 ${H * .25}H${W}M0 ${H * .5}H${W}M0 ${H * .75}H${W}"/></g>${paths}</svg>
       <div class="fx__y"><span>100%</span><span>75%</span><span>50%</span><span>25%</span><span>0%</span></div>${dots}${tags}</div><div class="fx__x">${xs}</div>`;
   }
+  const FN = ['delphi', 'hoplite', 'oracle.ltc', 'goldfinger', 'pitchside', 'statecraft', 'silverstack', 'seand', 'cryptojeff', 'gfworld', 'alex24b34', 'lester'];
+  const flowRow = (m, k, fresh) => { const r = UI.rng(m.id + 'f' + k + (fresh || '')), p = M.yesPct(m); r(); r(); const y = r() < p / 100, px = Math.round(y ? p : 100 - p) + (r() < .3 ? (r() < .5 ? -1 : 1) : 0);
+    return `<p class="fx__fr${fresh ? ' is-new' : ''}"><span><i class="${y ? 'y' : 'n'}"></i>${FN[Math.floor(r() * FN.length)]} <b class="${y ? 'up' : 'dn'}">${y ? 'YES' : 'NO'}</b></span><span>${px}\u00a2</span><span>$${[25, 50, 100, 200, 250, 500, 1000, 2500][Math.floor(r() * 8)].toLocaleString('en-US')}</span><span data-fa="${fresh ? 0 : 4 + k * 9 + Math.floor(r() * 7)}">${fresh ? 0 : 4 + k * 9}s</span></p>`; };
+  let flowN = 0;
+  setInterval(() => { if (document.hidden) return; const f = $('[data-flow]'); if (!f) return;
+    $$('[data-fa]', f).forEach(e => { e.dataset.fa = +e.dataset.fa + 1; e.textContent = e.dataset.fa + 's'; });
+    if (Math.random() < .42) { const m = FEAT[fx.i]; $('.fx__fh', f).insertAdjacentHTML('afterend', flowRow(m, 0, ++flowN)); const rows = $$('.fx__fr', f); if (rows.length > 3) rows[rows.length - 1].remove(); } }, 1000);
   const toWin = (amt, p) => amt / Math.max(1, p) * 100;
   function slide(m) {
     const multi = m.type === 'multi', p = M.yesPct(m), url = 'market.html?m=' + m.id, up = (m.d24 || 0) >= 0;
-    const top = `<div class="fx__top">${UI.glyph(m)}<span class="fx__cat">${esc(m.cat)}</span>${m.boosted ? '<span class="pm__boost"><svg viewBox="0 0 12 12"><path d="M6 .8l1.3 3.9L11.2 6 7.3 7.3 6 11.2 4.7 7.3.8 6l3.9-1.3z"/></svg>2\u00d7 points</span>' : ''}<span class="fx__end">${live(m) ? `Ends in <b data-left="${m.end}">${M.leftTxt(m.end)}</b>` : 'Closed'}</span>${UI.bm(m.id)}</div>`;
+    const meta = `<i class="pm__cd" style="--ac:${(UI.ACC[m.cat] || UI.ACC.Crypto).join(',')}"></i>${esc(m.cat)}${m.boosted ? '<em class="pm__bst">2\u00d7 pts</em>' : ''}${multi ? `<span class="pm__n">${m.outcomes.length} outcomes</span>` : ''}<span class="fx__end">${live(m) ? `Ends in <b data-left="${m.end}">${M.leftTxt(m.end)}</b>` : 'Closed'}</span>`;
+    const top = `<div class="fx__top">${UI.glyph(m)}<div class="fx__tt"><span class="pm__meta">${meta}</span><h2 class="fx__q"><a href="${url}">${esc(m.q)}</a></h2></div>${UI.bm(m.id)}</div>`;
     let left;
     if (multi) {
       left = `<div class="fx__os">${m.outcomes.slice(0, 4).map(([n, v], i) => `<a class="fx__o" href="${url}&o=${i}"><i style="--c:${LC[i] || LC[3]}"></i><span class="fx__on">${esc(n)}</span><b>${pctTxt(v)}</b><span class="fx__ob"><span class="fx__yy">Yes ${Math.round(v)}\u00a2</span><span class="fx__nn">No ${100 - Math.round(v)}\u00a2</span></span></a>`).join('')}
@@ -43,9 +52,10 @@
         <div class="fx__side" role="radiogroup"><button class="fx__b fx__b--y is-on" data-side="0" role="radio" aria-checked="true">Yes<b>${Math.round(p)}\u00a2</b></button><button class="fx__b fx__b--n" data-side="1" role="radio" aria-checked="false">No<b>${100 - Math.round(p)}\u00a2</b></button></div>
         <div class="fx__calc"><div class="fx__amts">${[10, 50, 100, 500].map(a => `<button data-amt="${a}" class="${a === 100 ? 'is-on' : ''}">$${a}</button>`).join('')}</div>
           <p class="fx__win"><span>To win</span><b data-win>$${toWin(100, p).toFixed(2)}</b></p>
-          <a class="fx__go" href="${url}&side=yes" data-go>Buy Yes</a></div>`;
+          <a class="fx__go" href="${url}&side=yes" data-go>Buy Yes</a></div>
+        <div class="fx__flow" data-flow><p class="fx__fh"><span>Order flow</span><span>Price</span><span>Size</span><span>Age</span></p>${Array.from({ length: 3 }, (_, k) => flowRow(m, k)).join('')}</div>`;
     }
-    return `<article class="fx__s" data-id="${m.id}">${top}<div class="fx__body"><div class="fx__l"><h2 class="fx__q"><a href="${url}">${esc(m.q)}</a></h2>${left}${m.source ? `<p class="fx__src"><b>Resolves on</b>${esc(m.source)}</p>` : ''}</div>
+    return `<article class="fx__s" data-id="${m.id}">${top}<div class="fx__body"><div class="fx__l">${left}${m.source ? `<p class="fx__src"><b>Resolves on</b>${esc(m.source)}</p>` : ''}</div>
       <div class="fx__r"><div class="fx__rng" role="tablist">${RANGES.map(([l], k) => `<button data-r="${k}" class="${k === fx.rng ? 'is-on' : ''}">${l}</button>`).join('')}</div><div class="fx__cw">${chart(m, fx.rng)}</div></div></div>
       <div class="fx__foot"><span>${M.money(m.vol)} vol</span><span>${(m.traders || 1000 + UI.hsh(m.id) % 9000).toLocaleString('en-US')} traders</span><span>Ends ${M.fmtDate ? M.fmtDate(m.end) : new Date(m.end).toLocaleDateString('en-GB')}</span>${UI.trade(m.id, multi ? m.outcomes.slice(0, 3).map(o => o[0]) : ['Yes', 'No'], multi ? m.outcomes.slice(0, 3).map(o => o[1]) : [p, 100 - p])}</div></article>`;
   }
@@ -84,12 +94,24 @@
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) paused = true;
   show(0, 1);
 
+  /* ---------- live price strip: the five quick assets, ticking ---------- */
+  const pxs = $('#pxs');
+  if (pxs) {
+    pxs.innerHTML = M.assets.map(a => { const q = M.quick.find(x => x.asset === a.id) || {}; return `<a class="pxs__i" href="${q.id ? 'market.html?m=' + q.id : 'quick.html'}" data-pa="${a.id}">${UI.glyph({ ticker: a.sym })}<span class="pxs__s">${a.sym}</span><b data-pp>--</b><em data-pch>--</em><svg viewBox="0 0 60 18" preserveAspectRatio="none" aria-hidden="true"><path data-psp/></svg></a>`; }).join('') + '<a class="pxs__all" href="quick.html">Quick markets</a>';
+    const tickP = () => { const now = Date.now() / 1000;
+      $$('[data-pa]', pxs).forEach(el => { const a = M.asset(el.dataset.pa), cur = M.priceAt(a.id, now), o = M.priceAt(a.id, now - 86400), d = (cur - o) / o * 100, up = d >= 0;
+        $('[data-pp]', el).textContent = UI.fmtPx(a, cur); const c = $('[data-pch]', el); c.textContent = (up ? '+' : '') + d.toFixed(2) + '%'; c.className = up ? 'up' : 'dn';
+        const pts = Array.from({ length: 24 }, (_, i) => { let v = 0; for (let j = 0; j < 9; j++) v += M.priceAt(a.id, now - 86400 + i * 3600 + j * 400); return v / 9; }); pts.push(cur); const mn = Math.min(...pts), mx = Math.max(...pts);
+        const p = $('[data-psp]', el); p.setAttribute('d', 'M' + pts.map((v, i) => (i / 24 * 60).toFixed(1) + ' ' + (17 - (v - mn) / (mx - mn || 1) * 16).toFixed(1)).join(' L')); p.setAttribute('class', up ? 'up' : 'dn'); }); };
+    tickP(); setInterval(() => { if (!document.hidden) tickP(); }, 1000);
+  }
+
   /* ---------- hot topics ---------- */
   const TOPICS = [['Bitcoin', /bitcoin|\bbtc\b/i], ['Litecoin', /litecoin|\bltc\b|litvm/i], ['NATO', /nato/i], ['AI race', /\bai\b|agi|gpt|lmarena|openai/i], ['Satoshi', /satoshi/i], ['India', /india/i], ['Football', /uefa|ballon|barcelona|haaland/i]];
-  const hot = TOPICS.map(([n, re]) => { const ms = all.filter(m => re.test(m.q)); return { n, re, c: ms.length, today: ms.reduce((s, m) => s + m.vol * (.004 + (UI.hsh(m.id + 'd') % 60) / 10000), 0) }; })
+  const hot = TOPICS.map(([n, re]) => { const ms = all.filter(m => re.test(m.q)); return { n, re, m0: ms.sort((a, b) => b.vol - a.vol)[0], c: ms.length, today: ms.reduce((s, m) => s + m.vol * (.004 + (UI.hsh(m.id + 'd') % 60) / 10000), 0) }; })
     .filter(t => t.c).sort((a, b) => b.today - a.today).slice(0, 6);
   const FLAME = '<svg class="hot__f" viewBox="0 0 12 14" aria-hidden="true"><path d="M6 .8c.4 2.4 3.9 4 3.9 7.6A3.9 3.9 0 0 1 2.1 8.4c0-1.5.8-2.6 1.6-3.3.1 1.2.7 2 1.4 2.3C4.6 5.2 5 2.8 6 .8z"/></svg>';
-  $('#hot').innerHTML = hot.map((t, i) => `<li><button data-topic="${t.n}"><span class="hot__n">${i + 1}</span><span class="hot__t">${t.n}<small>${t.c} market${t.c > 1 ? 's' : ''}</small></span><span class="hot__v">${M.money(t.today)} today</span>${i < 3 ? FLAME : '<i class="hot__sp"></i>'}<svg class="hot__c" viewBox="0 0 10 10"><path d="M3.6 2l3 3-3 3"/></svg></button></li>`).join('');
+  $('#hot').innerHTML = hot.map((t, i) => `<li><button data-topic="${t.n}"><span class="hot__n">${String(i + 1).padStart(2, "0")}</span>${t.m0 ? UI.glyph(t.m0) : ""}<span class="hot__t">${t.n}<small>${t.c} market${t.c > 1 ? 's' : ''}</small></span><span class="hot__v">${M.money(t.today)} today</span>${i < 3 ? FLAME : '<i class="hot__sp"></i>'}<svg class="hot__c" viewBox="0 0 10 10"><path d="M3.6 2l3 3-3 3"/></svg></button></li>`).join('');
   $$('#hot [data-topic]').forEach(b => b.addEventListener('click', () => { const t = hot.find(x => x.n === b.dataset.topic); st.topic = t; st.q = ''; $('#q').value = ''; draw(); $('#all').scrollIntoView({ behavior: 'smooth', block: 'start' }); }));
 
   /* ---------- quick round gauge ---------- */

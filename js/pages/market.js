@@ -56,7 +56,7 @@
   kv();
 
   /* ---------- chart ---------- */
-  const COLORS = ['#e2bf74', '#efe8da', '#9b9285', '#6e5322', '#4a4238'];
+  const COLORS = [...UI.OC, '#9b9285'];
   const TF = K.kind === 'quick' ? [] : [['1h', '1H', 60], ['1d', '1D', 96], ['1w', '1W', 84], ['1m', '1M', 90], ['all', 'All', 140]];
   let tf = '1w';
   const labelsFor = (k, n) => { const now = Date.now(), span = { '1h': 36e5, '1d': 864e5, '1w': 6048e5, '1m': 2592e6, all: now - new Date(m.start) }[k];
@@ -68,7 +68,7 @@
     if (K.kind === 'quick') return drawQuick();
     const n = TF.find(t => t[0] === tf)[2];
     let lines;
-    if (K.kind === 'bin') lines = [{ name: 'Yes', color: COLORS[0], fill: true, pts: UI.series(K.id + tf, K.pct, n) }];
+    if (K.kind === 'bin') { const pts = UI.series(K.id + tf, K.pct, n); lines = [{ name: 'Yes', color: pts[n - 1] >= pts[0] ? '#6ee39a' : '#ff7a68', fill: true, pts }]; }
     else lines = K.outs.slice(0, 4).map((o, i) => ({ name: o.name, color: COLORS[i], fill: i === 0, pts: UI.series(K.id + tf + i, o.p, n) }));
     UI.chart($('#chSvg'), lines, { labels: labelsFor(tf, n), tipLabel: tipFor(tf), fmt: v => fmtOdds(v) });
     const lead = K.kind === 'bin' ? K.pct : K.outs[0].p, first = lines[0].pts[0], d = lead - first;
