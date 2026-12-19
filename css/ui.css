@@ -538,3 +538,18 @@ input[type="datetime-local"].inp { color-scheme: dark; }
 .nf__h { margin: 18px 0 14px; font: 400 clamp(40px, 6vw, 76px)/1.02 var(--disp); letter-spacing: -.02em; }
 .nf__p { max-width: 440px; margin: 0 auto; color: var(--mute); font-size: 16px; line-height: 1.55; }
 .nf__a { margin-top: 34px; display: flex; gap: 26px; align-items: center; justify-content: center; }
+@media (max-width: 600px) {
+  #acT th:nth-child(4), #acT td:nth-child(4) { display: none; }
+  #acT td, #acT th { padding-left: 8px; padding-right: 8px; }
+  #acT td { font-size: 13px; } #acT .num { font-size: 13px; }
+  #acT .who .av { display: none; }
+}
+@media (max-width: 600px) {
+  .tbl.src thead { display: none; }
+  .tbl.src tr { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .tbl.src td { padding: 0; border: 0; white-space: normal; }
+  .tbl.src td:nth-child(2) { text-align: right; }
+  .tbl.src td:nth-child(3) { grid-column: 1 / -1; text-align: left; color: var(--mute); font-size: 13px; }
+  .tbl.src tr:last-child { border-bottom: 0; }
+}
+@media (max-width: 480px) { .sec-t > .mono { display: none; } }

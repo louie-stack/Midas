@@ -53,11 +53,22 @@ window.UI = (() => {
   /* deterministic random */
   const rng = seed => { let s = 0; for (const c of String(seed)) s = (s * 31 + c.charCodeAt(0)) >>> 0; s = s % 2147483646 + 1; return () => (s = s * 16807 % 2147483647) / 2147483647; };
   /* a probability path that wanders and lands on `end` */
+  /* believable odds history: a random walk with momentum and a few news jumps, bridged so it lands on the live value */
   const series = (seed, end, n = 120, startish) => {
-    const r = rng(seed); let v = startish ?? Math.max(5, Math.min(95, end + (r() - .5) * 40)); const out = [];
-    for (let i = 0; i < n; i++) { const t = i / (n - 1); const goal = v + (end - v) * Math.pow(t, 2.2) * .35; v = goal + (r() - .5) * 4.2 * (1 - t * .6); v = Math.max(1, Math.min(99, v)); out.push(v); }
-    // ease the tail onto the live value
-    for (let i = Math.floor(n * .8); i < n; i++) { const k = (i - n * .8) / (n * .2); out[i] = out[i] * (1 - k) + end * k; }
+    const r = rng(seed); const start = startish ?? Math.max(6, Math.min(94, end + (r() - .5) * 46));
+    const walk = [0]; let mom = 0;
+    const jumps = new Set([Math.floor(r() * n * .5 + n * .15), Math.floor(r() * n * .3 + n * .6)]);
+    for (let i = 1; i < n; i++) {
+      mom = mom * .82 + (r() - .5) * 1.5;
+      let step = mom + (r() - .5) * .9;
+      if (jumps.has(i)) step += (r() < .5 ? -1 : 1) * (4 + r() * 7);
+      walk.push(walk[i - 1] + step);
+    }
+    const out = walk.map((w, i) => { const t = i / (n - 1); return start + (end - start) * t + (w - walk[n - 1] * t); });
+    const room = Math.min(end, 100 - end, 45);   // keep the wander inside sensible bounds near 0 or 100
+    const dev = Math.max(...out.map((v, i) => Math.abs(v - (start + (end - start) * i / (n - 1))))) || 1;
+    const k = Math.min(1, Math.max(8, room) / dev);
+    for (let i = 0; i < n; i++) { const base = start + (end - start) * i / (n - 1); out[i] = Math.max(1, Math.min(99, base + (out[i] - base) * k + (i < n - 1 ? (r() - .5) * Math.min(1.4, room * .12 + .3) : 0))); }
     out[n - 1] = end; return out;
   };
 
