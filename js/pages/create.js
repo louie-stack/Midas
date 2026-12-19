@@ -25,7 +25,7 @@
     const seedOk = st.seed >= 500; $('#flH').textContent = seedOk ? `Earns ${M.num(Math.floor(st.seed))} MP when it goes live${st.seed >= 1e5 ? ', auto-boosted' : ''}` : 'Minimum seed is $500'; $('#flH').className = 'hint ' + (seedOk ? 'ok' : 'bad');
     const m = { id: 'preview', cat: $('#fc').value, q: q || 'Your question appears here', img: $('#fimg').value, vol: 0, token: 'USDC', end: e.toISOString(), d24: 0, boosted: st.seed >= 1e5,
       ...(st.type === 'multi' ? { type: 'multi', outcomes: st.outs.map((o, i, a) => [o || 'Outcome ' + (i + 1), Math.round(100 / a.length)]) } : { pct: 50 }) };
-    $('#pv').innerHTML = UI.card(m);
+    $('#pv').innerHTML = UI.card(m).replace(/<a ([^>]*?)href="[^"]*"/g, '<span $1').replace(/<\/a>/g, '</span>').replace(/ data-href="[^"]*"/g, '');
     const rulesN = $$('#chk input:checked').length;
     const checks = [[q.length > 12, 'Write a question'], [st.type === 'bin' || st.outs.filter(o => o.trim()).length >= 2, 'Name at least two outcomes'], [winOk, 'Fix the observation window'], [$('#fsrc').value.trim().length > 4, 'Add a resolution source'], [$('#fr').value.trim().length > 30, 'Write the rules'], [rulesN === 6, 'Tick every rules check'], [seedOk, 'Seed at least $500']];
     const miss = checks.find(c => !c[0]);

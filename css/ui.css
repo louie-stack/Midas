@@ -553,3 +553,4 @@ input[type="datetime-local"].inp { color-scheme: dark; }
   .tbl.src tr:last-child { border-bottom: 0; }
 }
 @media (max-width: 480px) { .sec-t > .mono { display: none; } }
+#pv { pointer-events: none; } #pv .bm { pointer-events: none; }
