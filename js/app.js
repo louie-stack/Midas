@@ -55,7 +55,7 @@
       const tw = x.measureText('MIDAS').width; fs = fs * (vx(.703) - mg) / tw; font(fs);
       const blTop = $('.hero__bl').offsetTop * d; paint('MIDAS', mg - fs * .03, Math.min(H * .66, blTop - fs * .1), fs);
     }
-    dec.cells = pixelate(x, cv, fs); dec.wave = reduce ? 0 : 1;
+    dec.wave = 0;   // clean wordmark: no pixel grid, no light wave (Louie, 19 Dec); pixelate() kept unused in case he wants it back
     dec.setText(cv);
   };
 
