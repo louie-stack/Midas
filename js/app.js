@@ -99,7 +99,9 @@
   const spark = up => { let v = .5, d = 'M0 ' + 8; for (let i = 1; i <= 12; i++) { v += (rnd() - (up ? .4 : .6)) * .35; v = Math.max(0, Math.min(1, v)); d += ` L${(i / 12 * 46).toFixed(1)} ${(14 - v * 12).toFixed(1)}`; } return d; };
   const GK = '\u0391\u0392\u0393\u0394\u0395\u0396\u0397\u0398\u0399', hx = () => '0x' + Math.floor(rnd() * 65535).toString(16).padStart(4, '0');
   const bh = B.map((b, i) => { const up = b[2] >= 0; return `<span class="bi"><span class="bi__g">${GK[i]}</span>${b[0]} <span class="bi__p">${b[1]}</span><svg viewBox="0 0 46 16" aria-hidden="true"><path class="${up ? 'up' : 'dn'}" stroke="currentColor" d="${spark(up)}"/></svg><span class="bi__c ${up ? 'up' : 'dn'}">${up ? '▲ +' : '▼ '}${b[2].toFixed(1)}%</span><span class="bi__h">${hx()}</span></span>`; }).join('');
-  $('#band').innerHTML = bh + bh;
+  if (isM) { const band = $('#band'); band.innerHTML = bh; band.classList.add('band__track--flip'); const items = $$('.bi', band); let bi = 0; items[0].classList.add('is-on');
+    setInterval(() => { if (document.hidden) return; const prev = items[bi]; prev.classList.replace('is-on', 'is-out'); setTimeout(() => prev.classList.toggle('is-out', false), 700); bi = (bi + 1) % items.length; items[bi].classList.add('is-on'); }, 2600); }
+  else $('#band').innerHTML = bh + bh;
 
   /* ---------- reveals ---------- */
   if (!reduce) {
@@ -109,7 +111,7 @@
       gsap.from(el, { autoAlpha: 0, y: 22, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 92%' } }));
     // story headline: each word lights as the section arrives, and "believe." turns to gold
     const sh = new SplitText('.story .h2', { type: 'words' }); const last = sh.words[sh.words.length - 1]; last.classList.add('gw');
-    gsap.fromTo(sh.words, { opacity: .14 }, { opacity: 1, stagger: .12, ease: 'none', scrollTrigger: { trigger: '.story', start: 'top 75%', end: 'top 5%', scrub: true } });
+    if (!isM) gsap.fromTo(sh.words, { opacity: .14 }, { opacity: 1, stagger: .12, ease: 'none', scrollTrigger: { trigger: '.story', start: 'top 75%', end: 'top 5%', scrub: true } });
     gsap.fromTo(last, { '--gw': 0 }, { '--gw': 1, ease: 'none', scrollTrigger: { trigger: '.story', start: 'top 20%', end: 'top -10%', scrub: true } });
         // the golden touch: veins of gold spread out from the fingertip as the section scrolls in
     const cta = $('.cta'); if (cta) { const IW = 2560, IH = 1440, TX = .345, TY = .735;
@@ -131,7 +133,8 @@
     return { src: $('.t__img', t).getAttribute('src'), cat: $('.t__cat span', t).textContent, vol: $$('.t__cat span', t)[1].textContent, q: $('h3', t).textContent, pct,
       yes: b[0] || 'Yes ' + pct + '¢', no: b[1] || 'No ' + (100 - pct) + '¢' }; });
   cardData.push({ final: true });
-  if (!reduce) fontsAll.then(() => {
+  /* phones get a static, swipeable market row instead of the 3D wheel */
+  if (!reduce && !isM) fontsAll.then(() => {
     try { wheel = Wheel.init({ back: $('#mwBack'), front: $('#mwFront'), road: $('#mwRoad'), end: $('#mwEnd'), cards: cardData }); } catch (e) { console.warn(e); }
     if (!wheel) { document.documentElement.classList.add('no-wheel'); ScrollTrigger.refresh(); return; }
     const size = () => wheel.resize(mw.clientWidth, mw.clientHeight); size(); addEventListener('resize', size);

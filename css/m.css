@@ -43,8 +43,8 @@
 
   /* ---------- markets ---------- */
   .mx__live { flex-wrap: nowrap; overflow-x: auto; gap: 14px; white-space: nowrap; scrollbar-width: none; }
-  .pxs { display: flex; overflow-x: auto; gap: 8px; scrollbar-width: none; margin-left: calc(-1 * var(--m)); margin-right: calc(-1 * var(--m)); padding: 0 var(--m); }
-  .pxs > * { flex: 0 0 auto; min-width: 46%; }
+  .mx .pxs { overflow-x: auto; scrollbar-width: none; }
+  .mx .pxs > * { flex: 0 0 auto; min-width: 46%; }
   .mx__top { gap: 12px; }
   .fx__s { padding: 18px 16px 0; }
   .fx__body { display: flex; flex-direction: column; gap: 0; }
@@ -145,4 +145,39 @@
   .tile__d { font-size: 12.5px; }
   /* quick: tighter cards, the asset chips stay with you */
   #qgrid .pm--q .pm__foot { display: none; } #qgrid .pm--q { padding-bottom: 14px; }
+}
+.m-head__p { margin-top: 16px; max-width: 28em; font-size: 16px; line-height: 1.5; color: #6b604e; }
+
+
+@media (max-width: 760px) {
+  /* hero: the statue sits low in the portrait art, so lift the whole picture (and MIDAS with it) */
+  .hero__media { top: -22%; height: 122%; }
+
+  /* gold band: one market at a time, flipping up (Safari drops very wide marquee layers) */
+  .band { height: 56px; }
+  .band__view { -webkit-mask-image: none; mask-image: none; }
+  .band__track--flip { position: relative; display: block; width: 100%; height: 100%; animation: none; will-change: auto; }
+  .band__track--flip .bi { position: absolute; left: 0; right: 0; top: 50%; padding: 0 18px; border: 0; gap: 10px; opacity: 0; transform: translateY(40%); transition: transform .6s var(--ease), opacity .45s; white-space: nowrap; overflow: hidden; }
+  .band__track--flip .bi.is-on { opacity: 1; transform: translateY(-50%); }
+  .band__track--flip .bi.is-out { opacity: 0; transform: translateY(-140%); }
+  .band__track--flip .bi__h { display: none; }
+
+  /* markets: a cream panel, one headline, an even swipe row of cards */
+  .no-wheel .markets { padding: 60px 0 40px; margin-top: -28px; border-radius: 28px 28px 0 0; }
+  .no-wheel .m-head { gap: 18px; margin-bottom: 26px; }
+  .no-wheel .m-head .h2 { font-size: 40px; line-height: 1; }
+  .no-wheel .m-head__p { font-size: 15px; margin-top: 12px; }
+  .no-wheel .bento { display: flex; grid-auto-rows: auto; overflow-x: auto; scroll-snap-type: x mandatory; gap: 10px; padding: 0 var(--m) 6px; scroll-padding: 0 var(--m); scrollbar-width: none; overscroll-behavior-x: contain; }
+  .no-wheel .bento::-webkit-scrollbar { display: none; }
+  .no-wheel .bento .t { flex: 0 0 80%; aspect-ratio: 4 / 5; grid-row: auto !important; grid-column: auto !important; scroll-snap-align: start; border-radius: 20px; transform: none !important; opacity: 1 !important; }
+  .no-wheel .bento .t__b { padding: 18px 18px 18px; }
+  .no-wheel .bento .t h3 { font-size: 19px; line-height: 1.2; margin-bottom: 14px; }
+  .no-wheel .bento .t__row b { font-size: 40px !important; }
+  .no-wheel .bento .t__btns { display: flex !important; }
+  .no-wheel .bento .t__cat span:last-child { display: inline !important; }
+  /* the photos read as gold dot-matrix, like the rest of the site */
+  .no-wheel .bento .t::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background: radial-gradient(circle at 50% 50%, transparent 38%, rgba(8, 7, 5, .55) 42%) 0 0 / 5px 5px, linear-gradient(180deg, rgba(8, 7, 5, .1) 25%, rgba(8, 7, 5, .92) 82%); }
+  .no-wheel .bento .t__img { filter: grayscale(1) sepia(.55) saturate(1.5) brightness(.9) contrast(1.15); transform: none; }
+  .no-wheel .live { margin-top: 0; padding-top: 56px; background: #070606; }
 }
