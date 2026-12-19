@@ -1224,3 +1224,5 @@ input[type="datetime-local"].inp { color-scheme: dark; }
 .story__pin { z-index: 1; }
 .gk { font-size: 19px; color: inherit; } .steps li.is-on .gk { color: var(--g1); } .fq__n.gk { font-size: 19px; }
 @media (max-width: 860px) { .story__art { height: 60%; top: auto; bottom: 0; opacity: .35; } }
+.bi__g { font: 400 16px/1 var(--mono); color: var(--g2); margin-right: -4px; }
+.bi__h { font: 400 10.5px/1 var(--mono); letter-spacing: .06em; color: var(--dim); }
