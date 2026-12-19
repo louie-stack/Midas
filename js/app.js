@@ -76,7 +76,7 @@
 
   /* ---------- band ---------- */
   const B = [['Litecoin hits $100 in 2026', 'Yes 92¢', 3.2], ['Haaland wins the Ballon d\'Or', 'Yes 65¢', 2.2], ['Crypto market cap hits $2.5T', 'Yes 74¢', 3.1],
-    ['Bitcoin · 15 min', 'Up 52¢', 3.4], ['US starts leaving NATO in 2026', 'Yes 69¢', -1.6], ['GPT-6 before 2027', 'Yes 58¢', -3.5], ['Oil · 24 hours', 'Up 88¢', 1.1], ['DeFi TVL hits $100B', 'Yes 67¢', 1.4], ['Bitcoin dips below $60,000', 'Yes 58¢', -2.4]]
+    ['Bitcoin · 15 min', 'Up 52¢', 3.4], ['US starts leaving NATO in 2026', 'Yes 69¢', -1.6], ['GPT-6 before 2027', 'Yes 58¢', -3.5], ['Oil · 24 hours', 'Up 88¢', 1.1], ['DeFi TVL hits $100B', 'Yes 68¢', 1.4], ['Bitcoin dips below $60,000', 'Yes 58¢', -2.4]]
   const spark = up => { let v = .5, d = 'M0 ' + 8; for (let i = 1; i <= 12; i++) { v += (rnd() - (up ? .4 : .6)) * .35; v = Math.max(0, Math.min(1, v)); d += ` L${(i / 12 * 46).toFixed(1)} ${(14 - v * 12).toFixed(1)}`; } return d; };
   const bh = B.map(b => { const up = b[2] >= 0; return `<span class="bi">${b[0]} <span class="bi__p">${b[1]}</span><svg viewBox="0 0 46 16" aria-hidden="true"><path class="${up ? 'up' : 'dn'}" stroke="currentColor" d="${spark(up)}"/></svg><span class="bi__c ${up ? 'up' : 'dn'}">${up ? '▲ +' : '▼ '}${b[2].toFixed(1)}%</span></span>`; }).join('');
   $('#band').innerHTML = bh + bh;

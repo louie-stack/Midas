@@ -4,7 +4,7 @@ window.MIDAS = (() => {
   const Y = 2026;
   const stats = { tvl: '$4.58B', volume: '$9.14B', markets: 960, users: '262,731' };
 
-  const markets = [
+  const markets = window.MIDAS_MARKETS || [
     { id: 'crypto-cap-2-5t', cat: 'Crypto', q: 'Will total crypto market cap hit $2.5 trillion in December 2026?', img: 'img/d-a.webp', pos: '50% 60%',
       vol: 12.73e6, token: 'USDC', pct: 74, d24: 3.1, boosted: true, created: '18 days ago', start: '2026-12-01T15:37:00Z', end: '2026-12-31T23:59:00Z', creator: 'alex24b34', fee: 1,
       rule: 'Total crypto market cap reaches or exceeds $2.5 trillion at any point on or before 2026-12-31 23:59 UTC.',

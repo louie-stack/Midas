@@ -530,3 +530,11 @@ input[type="datetime-local"].inp { color-scheme: dark; }
 @media (max-width: 860px) { .ch__y { font-size: 9px; padding-left: 6px; } .ch__x { font-size: 9px; } }
 .mh__act .bm, .qc__h .bm { margin-left: 0; }
 @media (max-width: 960px) { .md { align-items: stretch; } }
+.ru__full { margin-top: 18px; padding: 18px 20px; border-radius: 16px; background: rgba(236, 226, 206, .02); border: 1px solid var(--line); color: var(--mute); font-size: 14px; line-height: 1.6; white-space: pre-line; overflow-wrap: anywhere; }
+.ru__full a { color: var(--g1); text-decoration: underline; text-decoration-color: rgba(226, 191, 116, .35); text-underline-offset: 3px; }
+.ru.is-open .ru__more { max-height: 4000px; }
+.nf { min-height: 72vh; display: grid; place-items: center; text-align: center; }
+.nf__k { font-size: 12px; letter-spacing: .3em; color: var(--g1); }
+.nf__h { margin: 18px 0 14px; font: 400 clamp(40px, 6vw, 76px)/1.02 var(--disp); letter-spacing: -.02em; }
+.nf__p { max-width: 440px; margin: 0 auto; color: var(--mute); font-size: 16px; line-height: 1.55; }
+.nf__a { margin-top: 34px; display: flex; gap: 26px; align-items: center; justify-content: center; }

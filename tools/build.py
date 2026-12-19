@@ -26,7 +26,7 @@ def build(src):
     scripts = []
     for s in [x.strip() for x in meta.get('scripts', '').split(',') if x.strip()]:
         scripts += VENDOR if s == 'vendor' else [s]
-    scripts = [s for s in ['js/data.js', 'js/shell.js'] if s not in scripts] + scripts if meta.get('page') != 'home' else scripts
+    scripts = [s for s in ['js/markets.js', 'js/data.js', 'js/shell.js'] if s not in scripts] + scripts if meta.get('page') != 'home' else scripts
     tags = '\n'.join(f'<script src="{s}?v={ver(s)}"></script>' for s in scripts)
     css = ''.join(f'<link rel="stylesheet" href="{c}?v={ver(c)}">\n' for c in ['css/fonts.css', 'css/main.css', 'css/ui.css'])
     title = meta.get('title', 'Midas')
@@ -34,7 +34,7 @@ def build(src):
     html = f'''<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8">{'<base href="/">' if src.stem == '404' else ''}
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{desc}">

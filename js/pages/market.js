@@ -47,7 +47,7 @@
       $('#kv').innerHTML = `<div><dt class="mono">Round volume</dt><dd>${M.money(K.vol)}</dd></div><div><dt class="mono">Token</dt><dd>USDC</dd></div>
         <div><dt class="mono">Price to beat</dt><dd id="kvBeat">${fmtP(M.priceAt(K.a.id, rd.start))}</dd></div><div><dt class="mono">Live price</dt><dd id="kvNow"></dd></div><div><dt class="mono">Round ends</dt><dd id="kvEnd"></dd></div>`; return; }
     $('#kv').innerHTML = `<div><dt class="mono">Total volume</dt><dd id="kvVol">${M.money(K.vol)}</dd></div><div><dt class="mono">Token</dt><dd>${K.token}</dd></div>
-      <div><dt class="mono">Creator fee</dt><dd>${K.fee.toFixed(2)}%</dd></div><div><dt class="mono">Time left</dt><dd data-left="${m.end}">${M.leftTxt(m.end)}</dd></div>
+      <div><dt class="mono">Traders</dt><dd>${m.traders ? M.num(m.traders) : '0'}</dd></div><div><dt class="mono">Time left</dt><dd data-left="${m.end}">${M.leftTxt(m.end)}</dd></div>
       <div><dt class="mono">Ends</dt><dd class="sm">${M.fmtDate(m.end)}</dd></div>`;
   };
   const fmtP = v => '$' + v.toLocaleString('en-US', { minimumFractionDigits: K.a ? K.a.dp : 2, maximumFractionDigits: K.a ? K.a.dp : 2 });
@@ -127,8 +127,8 @@
       <div class="ru__res"><span class="mono lbl">Resolves to</span><b>${K.kind === 'bin' ? 'Yes or No' : K.outs.length + ' outcomes'}</b></div>
       <p>${esc(m.rule)}</p>
       <dl><div><dt class="mono">Source</dt><dd>${esc(m.source)}</dd></div><div><dt class="mono">Observation window</dt><dd>${M.fmtDate(m.start)} to ${M.fmtDate(m.end)}</dd></div>
-      <div><dt class="mono">Dispute window</dt><dd>24 to 48 hours after resolution</dd></div><div><dt class="mono">If it can't resolve</dt><dd>Resolves Void, all stakes returned</dd></div></dl>
-      <div class="ru__more"><ol><li>Only data from inside the observation window counts, unless the rules above say otherwise.</li><li>Most markets resolve automatically from oracle feeds, with AI assistance.</li><li>Anyone can dispute during the dispute window by posting a bond and evidence. The Judge Team reviews it.</li><li>Correct resolutions earn 100 Midas Points; rejected disputes cost 500.</li><li>Once a market is Closed, the outcome is permanent and winners redeem $1 a share.</li></ol></div>
+      <div><dt class="mono">Dispute window</dt><dd>24 to 48 hours after resolution</dd></div><div><dt class="mono">Created by</dt><dd>${esc(m.creator || 'Midas')}, ${(m.fee ?? 1).toFixed(2)}% creator fee</dd></div></dl>
+      <div class="ru__more">${m.rules ? `<div class="ru__full">${esc(m.rules).replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener">$1</a>')}</div>` : ''}<ol><li>Most markets resolve automatically from oracle feeds, with AI assistance.</li><li>Anyone can dispute during the dispute window by posting a bond and evidence. The Judge Team reviews it.</li><li>Correct resolutions earn 100 Midas Points; rejected disputes cost 500.</li><li>Once a market is Closed, the outcome is permanent and winners redeem $1 a share.</li></ol></div>
       <button class="tlink" id="ruMore" style="margin-top:18px">See all rules</button>`;
     $('#ruMore').addEventListener('click', e => { const o = $('#ru').classList.toggle('is-open'); e.target.textContent = o ? 'Show less' : 'See all rules'; });
     $('#cn').innerHTML = `<h3>Creator notes</h3><p>${esc(m.notes)}</p>`;
