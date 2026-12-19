@@ -140,7 +140,7 @@
   const tradeHtml = () => { const m = all[Math.floor(r() * all.length)], multi = m.type === 'multi', who = NAMES[Math.floor(r() * NAMES.length)];
     let side, px; if (multi) { const o = m.outcomes[Math.floor(r() * Math.min(3, m.outcomes.length))]; side = o[0]; px = o[1]; } else { const y = r() < M.yesPct(m) / 100; side = y ? 'Yes' : 'No'; px = y ? M.yesPct(m) : 100 - M.yesPct(m); }
     const no = side === 'No';
-    return `<a class="tp" href="market.html?m=${m.id}"><span class="av av--xs" data-tav="${esc(who)}"></span><b>${esc(who)}</b><span>bought</span><em class="${no ? 'n' : multi ? 'm' : 'y'}">${esc(side)}</em><span class="tp__a">$${AM[Math.floor(r() * AM.length)].toLocaleString('en-US')}</span><span class="tp__q">${esc(short(m.q))}</span><span class="tp__p">${Math.round(px)}\u00a2</span></a>`; };
+    return `<a class="tpx" href="market.html?m=${m.id}"><span class="av av--xs" data-tav="${esc(who)}"></span><b>${esc(who)}</b><span>bought</span><em class="${no ? 'n' : multi ? 'm' : 'y'}">${esc(side)}</em><span class="tp__a">$${AM[Math.floor(r() * AM.length)].toLocaleString('en-US')}</span><span class="tp__q">${esc(short(m.q))}</span><span class="tp__p">${Math.round(px)}\u00a2</span></a>`; };
   const tape = $('#tape'), row = Array.from({ length: 18 }, tradeHtml).join('');
   tape.innerHTML = row + row;
   $$('[data-tav]', tape).forEach(e => Shell.avatar(e, e.dataset.tav));

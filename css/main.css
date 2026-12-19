@@ -431,7 +431,7 @@ body::after { content: ''; position: fixed; inset: 0; z-index: 80; pointer-event
 
 /* v8: serif descenders clear the reveal masks; tight punctuation inside big monospaced figures */
 .h2 > div { padding-bottom: .16em; margin-bottom: -.16em; }
-.pn { display: inline-block; margin: 0 -.09em; }
+.pn { display: inline-block; margin: 0 -.03em; }
 
 /* markets wheel */
 .m-fall { display: none; } .no-wheel .m-fall { display: block; } .no-wheel .mw { display: none; }
