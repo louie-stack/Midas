@@ -737,3 +737,7 @@ input[type="datetime-local"].inp { color-scheme: dark; }
 .live .grid--home { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 @media (max-width: 1100px) { .live .grid--home { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 860px) { .live .grid--home { grid-template-columns: 1fr; } }
+/* live markets now follow the clock directly: no lip, no title, tabs lead */
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.live { margin-top: 0; border-radius: 0; background: #070606; padding-top: clamp(56px, 8vh, 88px); }
+.live .hx__h { justify-content: flex-start; align-items: center; margin-bottom: 26px; }

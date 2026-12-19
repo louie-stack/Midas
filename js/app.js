@@ -202,7 +202,7 @@
   render();
 
   /* ---------- how it works: scenes ---------- */
-  if (!isM && !reduce) {
+  if (!isM && !reduce && $('#howPin')) {
     const sc = $$('.scene'), tx = $$('.ht');
     // arch outline: drawn from the bottom left, over the top, down to the bottom right
     const svg = $('.arch__line'), base = $('.arch__base'), prog = $('#archProg');
@@ -250,7 +250,7 @@
 
   /* ---------- nav: turns dark over the light sections (hide/solid handled by shell.js) ---------- */
   const nav = $('#nav');
-  ScrollTrigger.create({ trigger: '.how--stone', start: 'top 40px', end: () => 'bottom ' + (40 + (isM ? 24 : 40)) + 'px', toggleClass: { targets: nav, className: 'is-light' } });
+  if ($('.how--stone')) ScrollTrigger.create({ trigger: '.how--stone', start: 'top 40px', end: () => 'bottom ' + (40 + (isM ? 24 : 40)) + 'px', toggleClass: { targets: nav, className: 'is-light' } });
   if (document.documentElement.classList.contains('no-wheel') || reduce) ScrollTrigger.create({ trigger: '.markets', start: 'top 40px', end: () => 'bottom ' + (40 + (isM ? 24 : 40)) + 'px', toggleClass: { targets: nav, className: 'is-light' } });
 
   ScrollTrigger.sort(); ScrollTrigger.refresh();

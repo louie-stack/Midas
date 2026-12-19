@@ -84,16 +84,9 @@ window.Wheel = (() => {
     x.beginPath(); x.moveTo(Math.cos(sa) * (R - 44), Math.sin(sa) * (R - 44)); x.lineTo(Math.cos(sa) * (R - 27), Math.sin(sa) * (R - 27)); x.stroke(); x.restore();
     // type as it was on the original card: label, title, and the countdown quietly beneath (now live, digits roll)
     x.textAlign = 'center';
-    font(x, '400 19px "Spline Sans Mono"'); spaced(x, '', 4); x.fillStyle = '#e2bf74'; x.fillText('QUICK MARKETS', 0, -70);
-    font(x, '500 70px Zodiak'); spaced(x, '', -1.2); x.fillStyle = '#efe8da'; x.fillText('Up or down', 0, 14);
-    font(x, '300 34px "Spline Sans Mono"'); spaced(x, '', 1);
-    const now = performance.now(); if (roll.txt !== c.txt) { roll.prev = roll.txt || c.txt; roll.txt = c.txt; roll.t = now; }
-    const cw = x.measureText('0').width + 1, tw = cw * c.txt.length, by = 76, lh = 40, kk = ease(Math.min(1, (now - roll.t) / 420));
-    x.save(); x.beginPath(); x.rect(-tw / 2 - 10, by - 32, tw + 20, 42); x.clip(); x.fillStyle = 'rgba(236,226,206,.7)';
-    [...c.txt].forEach((ch, i) => { const px = -tw / 2 + cw * (i + .5), pv = roll.prev[i];
-      if (pv !== undefined && pv !== ch && kk < 1) { x.globalAlpha = 1 - kk; x.fillText(pv, px, by - kk * lh); x.globalAlpha = kk; x.fillText(ch, px, by + (1 - kk) * lh); x.globalAlpha = 1; }
-      else x.fillText(ch, px, by); });
-    x.restore();
+    // the clock closes the scroll with an invitation; the live markets follow straight after
+    font(x, '500 72px Zodiak'); spaced(x, '', -1.2); x.fillStyle = '#efe8da';
+    x.fillText('Ready to', 0, -12); x.fillStyle = '#e8c98a'; x.fillText('Predict?', 0, 62);
     x.textAlign = 'left'; x.setTransform(1, 0, 0, 1, 0, 0);
     if (st) { x.strokeStyle = 'rgba(255,236,196,.12)'; x.lineWidth = 2; x.strokeRect(1, 1, w - 2, h - 2); }
   }
