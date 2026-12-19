@@ -25,5 +25,5 @@
   }));
   draw(); setInterval(() => { if (!document.hidden && cur === 'quick') UI.qtick(grid); }, 1000);
 
-  if (!reduce && window.gsap && window.ScrollTrigger) gsap.from('.live .hx__h, .live .hx__more', { autoAlpha: 0, y: 22, duration: 1.1, ease: 'expo.out', stagger: .1, scrollTrigger: { trigger: '.live', start: 'top 82%' } });
+  if (!reduce && window.gsap && window.ScrollTrigger) gsap.from('.live .hx__more', { autoAlpha: 0, y: 22, duration: 1.1, ease: 'expo.out', stagger: .1, scrollTrigger: { trigger: '.live', start: 'top 82%' } });
 })();

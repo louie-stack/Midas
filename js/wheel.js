@@ -58,8 +58,8 @@ window.Wheel = (() => {
     if (s !== CL.lastS) { CL.lastS = s; CL.px *= 1 + (Math.random() - .5) * .0009; }
     return { f: el / CL.round, txt: String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'), ms: now % 1000, px: CL.px }; };
   const ease = t => 1 - Math.pow(1 - t, 3);
-  function drawClock(x, w, h, s, st, roll) {
-    const cx = w / 2, cy = h / 2, c = clockNow();
+  function drawClock(x, w, h, s, st, roll, oy) {
+    const cx = w / 2, cy = h * (oy || .5), c = clockNow();
     x.setTransform(1, 0, 0, 1, 0, 0);
     x.fillStyle = '#070606'; x.fillRect(0, 0, w, h);
     let g = x.createRadialGradient(cx, cy, 0, cx, cy, 460 * s); g.addColorStop(0, 'rgba(226,191,116,.15)'); g.addColorStop(1, 'rgba(226,191,116,0)');
@@ -236,7 +236,10 @@ window.Wheel = (() => {
       const p = S.p;
       if (p > .4 && p < .97) paint(fin);                       // the card's clock ticks while it is on screen
       if (p > .9) { const W = endCv.width, H = endCv.height, cover = Math.max(W / TW, H / TH);
-        drawClock(endX, W, H, S.w < S.h ? Math.min(cover, W / 600) : cover, false, endRoll); }
+        // once the clock owns the screen it settles smaller and higher, a hero for the live markets rising beneath it
+        const port = S.w < S.h, s0 = port ? Math.min(cover, W / 600) : cover, s1 = (port ? Math.min(W * .78, H * .4) : Math.min(H * .5, W * .42)) / 560;
+        const st = clamp((p - (port ? .95 : .962)) / (port ? .05 : .038), 0, 1), e = st * st * (3 - 2 * st);
+        drawClock(endX, W, H, s0 + (s1 - s0) * e, false, endRoll, .5 - (port ? .12 : .1) * e); }
       road.draw(clamp(p / .31, 0, 1), S.flatX, S.w / S.h < 1);
       const list = p > .26 ? layout(time) : [];
       drawGL(back, -1, list, time); drawGL(front, 1, list, time);
