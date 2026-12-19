@@ -6,7 +6,7 @@
   function draw() {
     const w = S.wallet;
     if (!w) { $('#pf').innerHTML = `<header class="ph"><div><h1 class="ph__t">Portfolio</h1><p class="ph__s">Your positions, your history and your progress toward the Catalyst badge, in one place.</p></div></header>
-      ${UI.lock('Connect your wallet to view your portfolio', 'Positions, profit and loss, activity and rewards appear here once you connect.', [['Portfolio value', '$\u2014'], ['Cash', '$\u2014'], ['Open profit and loss', '\u2014'], ['Volume', '$\u2014']])}`; return; }
+      ${UI.lock('Connect your wallet to view your portfolio', 'Positions, profit and loss, activity and rewards appear here once you connect.', [['Portfolio value', '$--'], ['Cash', '$--'], ['Open profit and loss', '--'], ['Volume', '$--']])}`; return; }
     const pos = S.pos, cash = S.bal.USDC || 0;
     const val = pos.reduce((a, p) => a + p.shares * markPx(p), 0), cost = pos.reduce((a, p) => a + p.cost, 0), pnl = val - cost, vol = cost + Catalyst.get().vol;
     $('#pf').innerHTML = `<header class="ph"><div class="pf"><span class="av av--xl" data-av></span><div><h1>${Shell.short(w.addr)}</h1><span class="mono">Advance Predictor \u00b7 ${w.name} \u00b7 LitVM testnet</span></div></div>
