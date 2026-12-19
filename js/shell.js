@@ -19,7 +19,16 @@ window.Shell = (() => {
   const short = a => a.slice(0, 6) + '\u2026' + a.slice(-4);
   const hash = s => { let h = 2166136261; for (const c of s) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
   /* monogram avatar: initials in gold on a dark tile, a faint warm tint per person */
-  const avatar = (el, seed) => { seed = seed || 'midas'; const h = hash(seed);
+  /* identicon: a mirrored 5x5 pixel sigil per trader, two tones from the category palette on black (cypherpunk ID) */
+  const IDP = [['#e8c27a', '#7a5f2c'], ['#5fdcb8', '#23624f'], ['#8ea6ff', '#34427a'], ['#b98cff', '#4c3478'], ['#ffae57', '#7a4c1c'], ['#ff97b8', '#7a3a50']];
+  const idSvg = seed => { let h = hash(seed || 'midas'); const [c1, c2] = IDP[h % IDP.length]; let d1 = '', d2 = '';
+    for (let y = 0; y < 5; y++) for (let x = 0; x < 3; x++) { h = Math.imul(h ^ (h >>> 13), 2654435761) >>> 0; const on = h % 100;
+      if (on < 38 && !(x === 2 && y === 2)) continue; const r = (xx => `M${xx + 1} ${y + 1}h1v1h-1z`); const seg = r(x) + (x < 2 ? r(4 - x) : '');
+      if (on < 82) d1 += seg; else d2 += seg; }
+    return `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 7' shape-rendering='crispEdges'><rect width='7' height='7' fill='#0d0c0a'/><path fill='${c1}' d='${d1}'/><path fill='${c2}' d='${d2}'/></svg>`)}") center / cover`; };
+  const avatar = (el, seed) => { seed = seed || 'midas'; el.textContent = ''; el.dataset.idd = '1'; el.classList.add('av--id'); el.style.background = idSvg(seed); };
+  new MutationObserver(() => { document.querySelectorAll('.av.av--txt:not([data-idd])').forEach(el => { const host = el.closest('.who, .cm, .pd__who, .mh__by'); const nm = host ? (host.querySelector('b') || host).textContent : el.textContent; avatar(el, (nm || el.textContent).trim()); }); }).observe(document.documentElement, { childList: true, subtree: true });
+  const avatarOld = (el, seed) => { seed = seed || 'midas'; const h = hash(seed);
     const raw = /^0x/i.test(seed) ? seed.slice(2, 4) : seed.replace(/[^A-Za-z0-9]/g, '').slice(0, 2);
     if (!el.classList.contains('av--xs')) el.textContent = (raw || 'MI').toUpperCase(); el.classList.add('av--txt', 'av--mono');
     el.style.background = el.classList.contains('av--xs') ? `radial-gradient(circle at 35% 30%, #f6e3ae, hsl(${34 + h % 14} 55% 42%) 60%, #3a2c14)` : `radial-gradient(120% 120% at 30% 0%, hsl(${28 + h % 22} 45% ${16 + (h >> 5) % 8}%), #100e0b 70%)`; };
