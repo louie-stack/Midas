@@ -30,7 +30,7 @@
     x.save(); x.imageSmoothingEnabled = false; x.globalCompositeOperation = 'destination-in'; x.drawImage(o, 0, 0, w * s, h * s);
     x.globalCompositeOperation = 'destination-out'; x.fillStyle = 'rgba(0,0,0,.2)'; const g = Math.max(1, Math.round(s * .1));
     for (let X = 0; X < W; X += s) x.fillRect(X, 0, g, H); for (let Y = 0; Y < H; Y += s) x.fillRect(0, Y, W, g);
-    x.restore();
+    x.restore(); return [W / s, H / s];
   };
   const PXK = 96;
   // giant wordmark, drawn once per size and composited behind the statue in the shader
@@ -55,7 +55,7 @@
       const tw = x.measureText('MIDAS').width; fs = fs * (vx(.703) - mg) / tw; font(fs);
       const blTop = $('.hero__bl').offsetTop * d; paint('MIDAS', mg - fs * .03, Math.min(H * .66, blTop - fs * .1), fs);
     }
-    pixelate(x, cv, fs);
+    dec.cells = pixelate(x, cv, fs); dec.wave = reduce ? 0 : 1;
     dec.setText(cv);
   };
 
@@ -139,6 +139,7 @@
     if (!wheel) { document.documentElement.classList.add('no-wheel'); ScrollTrigger.refresh(); return; }
     const size = () => wheel.resize(mw.clientWidth, mw.clientHeight); size(); addEventListener('resize', size);
     const lw = new SplitText('#mwLead', { type: 'words' }).words; lw.forEach(w => w.classList.add('w'));
+    const hc = new SplitText('#mwH', { type: 'chars' }).chars, link = $('#mwT a');
     const gold = $('#mwLead em'), bg = $('#mwBg'), head = $('#mwT'), endEl = $('#mwEnd');
     const c1 = [11, 10, 9], c2 = [235, 228, 214];
     const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
@@ -146,23 +147,29 @@
     const apply = p => {
       const S = (a, b) => { const t = Math.min(1, Math.max(0, (p - a) / (b - a))); return t * t * (3 - 2 * t); };
       wheel.progress = p;
-      const lit = (p / .31 - .05) / .38; lw.forEach((w, i) => { w.style.opacity = (.16 + .84 * Math.min(1, Math.max(0, lit * lw.length - i))).toFixed(3); });
-      gold.style.color = `color-mix(in srgb, var(--g2) ${Math.round(S(.13, .17) * 100)}%, currentColor)`;
+      const lit = (p / .31 - .05) / .36; lw.forEach((w, i) => { w.style.opacity = (.24 + .76 * Math.min(1, Math.max(0, lit * lw.length - i))).toFixed(3); });
+      gold.style.color = `color-mix(in srgb, var(--g2) ${Math.round(S(.12, .15) * 100)}%, currentColor)`;
       $('#mwLead').style.opacity = 1 - S(.16, .22);
       $('#mwLead').style.transform = (isM ? '' : 'translateY(-50%) ') + `translateY(${-S(.16, .22) * 30}px)`;
-      const b = S(.295, .30); bg.style.background = `rgb(${mix(c1, c2, b)})`; const fl = S(.215, .295); bg.style.setProperty('--lit', b >= 1 ? 0 : (fl * fl * 3.6).toFixed(3));
+      const b = S(.298, .30); bg.style.background = `rgb(${mix(c1, c2, b)})`; bg.style.setProperty('--dots', (b * (1 - S(.302, .36))).toFixed(3)); bg.style.setProperty('--blob', b.toFixed(3));
       const hv = S(.3, .37) * (1 - S(.72, .78));
-      head.style.opacity = hv; head.style.filter = `blur(${((1 - S(.3, .37)) * 10).toFixed(1)}px)`; head.style.transform = `scale(${(.96 + .04 * S(.3, .37)).toFixed(4)})`;
+      head.style.opacity = 1 - S(.72, .78); head.style.visibility = p > .3 ? '' : 'hidden';
+      // the headline arrives letter by letter out of a gold blur, settling into ink
+      const q = Math.min(1, Math.max(0, (p - .305) / .085)) * (hc.length + 9);
+      hc.forEach((c, i) => { const t0 = Math.min(1, Math.max(0, (q - i) / 9)), t = t0 * t0 * (3 - 2 * t0);
+        c.style.opacity = t.toFixed(3); c.style.filter = t < 1 ? `blur(${((1 - t) * 9).toFixed(1)}px)` : '';
+        c.style.color = t < 1 ? `color-mix(in srgb, var(--g2) ${Math.round((1 - t) * 100)}%, var(--pink))` : ''; });
+      link.style.opacity = S(.37, .41);
       endEl.style.opacity = isM ? S(.9, .95) : S(.955, .962);
       endEl.style.cursor = parseFloat(endEl.style.opacity) > .5 ? 'pointer' : ''; endEl.style.pointerEvents = parseFloat(endEl.style.opacity) > .5 ? 'auto' : 'none';
-      nav.classList.toggle('is-light', p > .28 && p < .9);
+      nav.classList.toggle('is-light', p > .298 && p < .9);
     };
     endEl.addEventListener('click', () => { if (parseFloat(endEl.style.opacity) > .5) location.href = 'quick.html'; });
     const loop = t => { if (!active) return; wheel.render(t / 1000); requestAnimationFrame(loop); };
-    ScrollTrigger.create({ trigger: mw, start: 'top top', end: () => '+=' + Math.round(innerHeight * (isM ? 4.2 : 5.6)), pin: true, scrub: true,
+    ScrollTrigger.create({ trigger: mw, start: 'top top', end: () => '+=' + Math.round(innerHeight * (isM ? 4.2 : 6.4)), pin: true, scrub: true,
       onUpdate: s => { prog = s.progress; apply(prog); },
     });
-    ScrollTrigger.create({ trigger: mw, start: 'top bottom', end: () => '+=' + Math.round(innerHeight * (isM ? 6.2 : 7.6)),
+    ScrollTrigger.create({ trigger: mw, start: 'top bottom', end: () => '+=' + Math.round(innerHeight * (isM ? 6.2 : 8.4)),
       onToggle: s => { if (s.isActive && !active) { active = true; requestAnimationFrame(loop); } else if (!s.isActive) active = false; } });
     apply(0); wheel.render(0);
     ScrollTrigger.sort(); ScrollTrigger.refresh();

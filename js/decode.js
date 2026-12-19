@@ -12,7 +12,8 @@
   in vec2 v; out vec4 o;
   uniform sampler2D uTex, uText, uMatte;
   uniform vec2 uRes, uTexRes, uAlign, uBeamA, uBeamB, uLean;
-  uniform float uProg, uScroll, uTime, uDpr, uTextOn;
+  uniform float uProg, uScroll, uTime, uDpr, uTextOn, uWave;
+  uniform vec2 uCells;
   float h21(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
   float n2(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);
     return mix(mix(h21(i), h21(i + vec2(1, 0)), f.x), mix(h21(i + vec2(0, 1)), h21(i + vec2(1, 1)), f.x), f.y); }
@@ -66,6 +67,15 @@
       vec4 tx = texture(uText, vec2(v.x, 1. - v.y));
       float lum = dot(raw, vec3(.3, .59, .11));
       float lit = .8 + .4 * smoothstep(.04, .25, lum) + .28 * core * breathe;
+      // a light wave, one pixel cell at a time: every 7s a front sweeps left to right across the wordmark,
+      // lifting the cells it passes; a few cells flip dark in its wake, like a signal being read
+      vec2 cid = floor(vec2(v.x, 1. - v.y) * uCells), cu = cid / uCells;
+      float hc = h21(cid + 3.1), ph = mod(uTime + 2.2, 7.) / 2.8;
+      float d = (cu.x + cu.y * .22) - (ph * 1.5 - .3);
+      float band = exp(-d * d * 70.), wake = (1. - smoothstep(-.05, 0., d)) * smoothstep(-.32, -.06, d);
+      float flick = step(.5, fract(hc * 13. + floor(uTime * 14.) * .37));
+      lit *= 1. + uWave * (band * (.55 + .45 * hc) * .9 - wake * step(.86, hc) * flick * .45);
+      lit *= 1. + uWave * step(.965, hc) * .14 * (.5 + .5 * sin(uTime * 1.3 + hc * 40.));
       col = mix(col, tx.rgb * lit * on, tx.a * (1. - k) * uTextOn);
     }
 
@@ -105,7 +115,7 @@
       gl.useProgram(pr);
     const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
     const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-      ['uTex', 'uText', 'uMatte', 'uRes', 'uTexRes', 'uAlign', 'uBeamA', 'uBeamB', 'uLean', 'uProg', 'uScroll', 'uTime', 'uDpr', 'uTextOn'].forEach(n => U[n] = gl.getUniformLocation(pr, n));
+      ['uWave', 'uCells', 'uTex', 'uText', 'uMatte', 'uRes', 'uTexRes', 'uAlign', 'uBeamA', 'uBeamB', 'uLean', 'uProg', 'uScroll', 'uTime', 'uDpr', 'uTextOn'].forEach(n => U[n] = gl.getUniformLocation(pr, n));
       linked = true; glOk();
     };
     const poll = () => { if (gl.getProgramParameter(pr, par.COMPLETION_STATUS_KHR)) finish(); else requestAnimationFrame(poll); };
@@ -119,7 +129,7 @@
     if (opts.matte) { const mi = new Image(); mi.onload = () => { gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, mtx); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, mi); gl.activeTexture(gl.TEXTURE0); matteOk(); }; mi.onerror = matteOk; mi.src = opts.matte; } else matteOk();
     gl.activeTexture(gl.TEXTURE0);
     const bm = opts.beam || [.36, -.04, .5, .3];
-    const st = { matteReady, glReady, textOn: 0, prog: 0, scroll: 0, ready: false, visible: true, lean: 0, leanT: 0, src,
+    const st = { matteReady, glReady, textOn: 0, wave: 1, cells: [1, 1], prog: 0, scroll: 0, ready: false, visible: true, lean: 0, leanT: 0, src,
       setText(cv) { gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, ttx); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, cv); gl.activeTexture(gl.TEXTURE0); this.textOn = 1; } };
     const go = () => { if (st.ready || !src.naturalWidth) return; st.ready = true;
       gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tx); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, src);
@@ -135,7 +145,7 @@
       requestAnimationFrame(frame);
       if (!st.visible || !st.ready || !linked) return;
       st.lean += (st.leanT - st.lean) * .025;
-      gl.uniform1i(U.uTex, 0); gl.uniform1i(U.uText, 1); gl.uniform1i(U.uMatte, 2); gl.uniform1f(U.uTextOn, st.textOn);
+      gl.uniform1i(U.uTex, 0); gl.uniform1i(U.uText, 1); gl.uniform1i(U.uMatte, 2); gl.uniform1f(U.uTextOn, st.textOn); gl.uniform1f(U.uWave, st.wave); gl.uniform2f(U.uCells, ...st.cells);
       gl.uniform2f(U.uRes, W, H); gl.uniform2f(U.uTexRes, src.naturalWidth, src.naturalHeight); gl.uniform2f(U.uAlign, ...(opts.align || [.5, .5]));
       gl.uniform2f(U.uBeamA, bm[0], bm[1]); gl.uniform2f(U.uBeamB, bm[2], bm[3]); gl.uniform2f(U.uLean, st.lean, 0);
       gl.uniform1f(U.uProg, st.prog); gl.uniform1f(U.uScroll, st.scroll); gl.uniform1f(U.uTime, (now - t0) / 1000); gl.uniform1f(U.uDpr, dpr);

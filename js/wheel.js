@@ -166,20 +166,22 @@ window.Wheel = (() => {
       size(w, h, d) { dpr = d; cv.width = Math.round(w * d); cv.height = Math.round(h * d); mkPat(); },
       draw(t, flatX, mob) {
         const W = cv.width, H = cv.height; x.clearRect(0, 0, W, H);
-        const vis = ss(0, .07, t) * (1 - ss(.9, 1, t)); if (vis <= 0) return;
-        const e1 = ss(.16, .66, t), e2 = ss(.44, 1, t), phi = e1 * 1.44, f = H * 1.15;
-        const L = N * SP, D = lerp(mob ? 7.2 : 4.4, .95, e1) - e2 * .7, Y0 = lerp(-L / 2 - (mob ? .5 : 0), -.42, e1) + e2 * .16;
+        const vis = ss(0, .07, t) * (t < .968 ? 1 : 0); if (vis <= 0) return;
+        const e1 = ss(.16, .66, t), e2 = ss(.44, 1, t), e3 = ss(.72, .968, t), phi = e1 * 1.44 - e3 * .5, f = H * 1.15;
+        const K3 = 1 + e3 * 1.4, Sp = SP * K3, L = N * Sp, D = lerp(mob ? 7.2 : 4.4, .95, e1) - e2 * .7, Y0 = lerp(-L / 2 - (mob ? .5 : 0), -.42, e1) + e2 * .16;
         const X0 = lerp((flatX - .5) * W * (mob ? 7.2 : 4.4) / f, 0, e1);
-        const off = e2 * SP * 14, cs = Math.cos(phi), sn = Math.sin(phi);
+        const off = e2 * Sp * 14 + e3 * Sp * 9, cs = Math.cos(phi), sn = Math.sin(phi);
         const P = (X, v) => { const Y = Y0 + v * cs, Z = D + v * sn; return Z < .12 ? null : [W / 2 + f * X / Z, H / 2 - f * Y / Z, Z]; };
         x.fillStyle = pat;
         for (let j = 0; j < N; j++) {
-          let v = j * SP - off; v = ((v % L) + L) % L;
-          const w = lerp(JIT[j], .62, e1) * (1 + e2 * 1.5), th = SP * lerp(.46, .5, e1);
+          let v = j * Sp - off; v = ((v % L) + L) % L;
+          const w = lerp(JIT[j], .62, e1) * (1 + e2 * 1.5) * (1 + e3 * e3 * 2.6), th = Sp * lerp(lerp(.46, .5, e1), .62, e3);
           const a = P(X0 - w / 2, v), b = P(X0 + w / 2, v), c = P(X0 + w / 2, v + th), d = P(X0 - w / 2, v + th);
           if (!a || !b || !c || !d) continue;
-          const fade = clamp(1.5 - a[2] / (4.2 * lerp(mob ? 1.7 : 1, 1, e1)), 0, 1) * clamp((L - v) / (SP * 6), 0, 1);
-          x.globalAlpha = vis * fade * (j === 21 ? 1 : .82);
+          const fade = clamp(1.5 - a[2] / (4.2 * lerp(mob ? 1.7 : 1, 1, e1)), 0, 1) * clamp((L - v) / (Sp * 6), 0, 1);
+          x.globalAlpha = vis * fade * lerp(j === 21 ? 1 : .82, 1, e3);
+          // dots sit on the stripe, sized by its distance, so the halftone comes at you with the road
+          const sc = clamp(1.5 / (a[2] + .1), 1, 6); if (pat.setTransform) pat.setTransform(new DOMMatrix([sc, 0, 0, sc, a[0], a[1]]));
           x.beginPath(); x.moveTo(a[0], a[1]); x.lineTo(b[0], b[1]); x.lineTo(c[0], c[1]); x.lineTo(d[0], d[1]); x.closePath(); x.fill();
         }
         x.globalAlpha = 1;
@@ -194,7 +196,7 @@ window.Wheel = (() => {
     if (!back || !front) return null;
     const road = makeRoad(o.road);
     const cards = o.cards.map((d, i) => { const cv = document.createElement('canvas'), f = d.final ? FX : 1; cv.width = TW * f; cv.height = TH * f; return { d, cv, i }; });
-    const n = cards.length, GAP = .96, ROT0 = -2.3, ROT1 = (n - 2) * GAP + 2.75, LOCK = (n - 1) * GAP;
+    const n = cards.length, GAP = 1.32, ROT0 = -2.3, ROT1 = (n - 2) * GAP + 2.75, LOCK = (n - 1) * GAP;
     const JY = [.06, -.1, .12, -.04, .1, -.12, .03, 0];
     const S = { p: 0, w: 1, h: 1, dpr: 1, cam: 3.4, R: 1.45, k: 1, flatX: .27, proj: null, dirty: true, t0: performance.now() };
     const cardRoll = {}, endRoll = {};
@@ -217,11 +219,11 @@ window.Wheel = (() => {
       if (S.py && rot > 0 && rot < LOCK) { const r = rot / GAP, b = Math.floor(r); rot = (b + ss(.35, .75, r - b)) * GAP; }
       const out = [];
       cards.forEach(c => {
-        let a = rot - c.i * GAP, y = -a * .045 + JY[c.i % JY.length] * .55 + Math.sin(time * .6 + c.i * 1.7) * .012, A = ss(Math.PI * .93, Math.PI * .68, Math.abs(a));
-        let s = S.k, bend = .16, R = S.R, dark = 0;
+        let a = rot - c.i * GAP, y = -a * .045 + JY[c.i % JY.length] * .55 + Math.sin(time * .6 + c.i * 1.7) * .012, A = ss(Math.PI * .74, Math.PI * .56, Math.abs(a));
+        let s = S.k, bend = .24, R = S.R, dark = 0;
         if (c.d.final) {
           const lk = rot >= LOCK; if (lk) a = 0;
-          const settle = ss(LOCK - .9, LOCK, rot); y = lerp(y, 0, settle); bend = lerp(.16, 0, Math.max(settle * .6, e));
+          const settle = ss(LOCK - .9, LOCK, rot); y = lerp(y, 0, settle); bend = lerp(.24, 0, Math.max(settle * .6, e));
           A = Math.max(A, lk ? 1 : 0);
           if (e > 0) { const d = S.cam - R, vh = 2 * d * Math.tan(FOV / 2), fill = Math.max(vh * (S.w / S.h) / CW, vh / CH) * (S.w < S.h ? 1.04 : 1);
             s = lerp(S.k, fill, e * e * (3 - 2 * e)); dark = S.w < S.h ? ss(.3, .9, e) : 0; y = lerp(y, 0, e); }

@@ -437,14 +437,18 @@ body::after { content: ''; position: fixed; inset: 0; z-index: 80; pointer-event
 .m-fall { display: none; } .no-wheel .m-fall { display: block; } .no-wheel .mw { display: none; }
 .mw { position: relative; height: 100svh; min-height: 620px; overflow: hidden; }
 .mw__bg { position: absolute; inset: 0; background: var(--c1); }
-.mw__bg::after { content: ''; position: absolute; left: 50%; top: 40%; width: 60vmax; height: 60vmax; margin: -30vmax 0 0 -30vmax; border-radius: 50%; background: radial-gradient(closest-side, #f3ecdd 0%, #ebe4d6 55%, rgba(235, 228, 214, 0) 100%); transform: scale(var(--lit, 0)); }
+.mw__bg::after { content: ''; position: absolute; inset: 0; background: radial-gradient(circle, rgba(92, 76, 52, .3) 1.4px, transparent 2px) 0 0 / 11px 11px; opacity: var(--dots, 0); }
+.mw__bg::before { content: ''; position: absolute; inset: -20%; opacity: var(--blob, 0);
+  background: radial-gradient(38% 46% at 30% 38%, rgba(250, 246, 238, .9), transparent 70%), radial-gradient(34% 40% at 72% 66%, rgba(214, 204, 186, .55), transparent 72%);
+  animation: mwBlob 26s ease-in-out infinite alternate; }
+@keyframes mwBlob { 0% { transform: translate3d(-4%, -2%, 0) rotate(0deg); } 100% { transform: translate3d(5%, 3%, 0) rotate(14deg); } }
 .mw__road, .mw__gl { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .mw__gl { z-index: 1; } .mw__gl--f { z-index: 3; }
 .mw__lead { position: absolute; z-index: 2; left: 47%; top: 50%; transform: translateY(-50%); width: min(14.5em, 42vw); font: 500 clamp(26px, 2.35vw, 42px)/1.1 var(--disp); letter-spacing: -.014em; color: var(--bone); text-wrap: pretty; }
 .mw__lead em { font-style: normal; }
 .mw__lead .w { opacity: .16; }
 .mw__t { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; text-align: center; pointer-events: none; }
-.mw__t a { pointer-events: auto; color: var(--pink); }
+.mw__t a { pointer-events: auto; color: var(--pink); opacity: 0; }
 .mw__h { font: 500 clamp(32px, 3.3vw, 58px)/1 var(--disp); letter-spacing: -.02em; color: var(--pink); white-space: nowrap; }
 .mw__end { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 4; background: #070606; opacity: 0; pointer-events: none; }
 @media (max-width: 860px) {
