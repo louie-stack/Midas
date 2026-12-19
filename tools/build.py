@@ -41,6 +41,8 @@ def build(src):
 <meta name="theme-color" content="#050404">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
+<meta property="og:image" content="https://midas-sable.vercel.app/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
 {P['favicon']}
 {css}</head>
 <body data-page="{meta.get('page', '')}" class="{meta.get('bodyclass', '')}">
