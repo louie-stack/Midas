@@ -18,8 +18,11 @@ window.Shell = (() => {
   };
   const short = a => a.slice(0, 6) + '\u2026' + a.slice(-4);
   const hash = s => { let h = 2166136261; for (const c of s) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
-  const avatar = (el, seed) => { const h = hash(seed || 'midas'); const a = 30 + h % 20, b = (h >> 8) % 360, c = 20 + (h >> 16) % 30;
-    el.style.background = `radial-gradient(120% 120% at ${20 + h % 60}% ${10 + (h >> 4) % 50}%, hsl(${a + 12} 70% 78%), hsl(${a} 58% 46%) 45%, hsl(${c} 40% ${12 + (b % 10)}%) 100%)`; };
+  /* monogram avatar: initials in gold on a dark tile, a faint warm tint per person */
+  const avatar = (el, seed) => { seed = seed || 'midas'; const h = hash(seed);
+    const raw = /^0x/i.test(seed) ? seed.slice(2, 4) : seed.replace(/[^A-Za-z0-9]/g, '').slice(0, 2);
+    if (!el.classList.contains('av--xs')) el.textContent = (raw || 'MI').toUpperCase(); el.classList.add('av--txt', 'av--mono');
+    el.style.background = el.classList.contains('av--xs') ? `radial-gradient(circle at 35% 30%, #f6e3ae, hsl(${34 + h % 14} 55% 42%) 60%, #3a2c14)` : `radial-gradient(120% 120% at 30% 0%, hsl(${28 + h % 22} 45% ${16 + (h >> 5) % 8}%), #100e0b 70%)`; };
   const fmtOdds = p => S.set.odds === 'cents' ? Math.round(p) + '\u00a2' : Math.round(p) + '%';
 
   /* ---------- toasts ---------- */
