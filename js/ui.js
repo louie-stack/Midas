@@ -18,25 +18,34 @@ window.UI = (() => {
   const statusPill = end => new Date(end) > Date.now() ? '<span class="pill pill--live">Active</span>' : '<span class="pill pill--closed">Closed</span>';
   const cents = p => Math.round(p) + '\u00a2';
 
-  /* subject glyph: an asset ticker or a line icon, never a photo */
+  /* subject emblem: a struck gold coin per category (classical marks for a Midas world), crypto shows its currency sign */
   const G = {
-    chart: '<path d="M4 16.5l4.5-4.5 3.5 3 7-7.5"/><path d="M14.5 7.5H19V12"/>',
-    layers: '<path d="M12 4l8 4.5-8 4.5-8-4.5z"/><path d="M4 12.5l8 4.5 8-4.5"/><path d="M4 16.5l8 4.5 8-4.5" opacity=".45"/>',
-    trophy: '<path d="M8 4.5h8V9a4 4 0 01-8 0z"/><path d="M8 6.5H5.5a2.5 2.5 0 002.8 3.4M16 6.5h2.5a2.5 2.5 0 01-2.8 3.4"/><path d="M12 13v3.5M9 19.5h6M10 16.5h4"/>',
-    landmark: '<path d="M4 9l8-4.5L20 9"/><path d="M6 10v7.5M10 10v7.5M14 10v7.5M18 10v7.5"/><path d="M4 19.5h16"/>',
-    chip: '<rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 4v3M14 4v3M10 17v3M14 17v3M4 10h3M4 14h3M17 10h3M17 14h3"/>',
-    drop: '<path d="M12 4s5.5 6 5.5 10a5.5 5.5 0 01-11 0C6.5 10 12 4 12 4z"/>',
-    globe: '<circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c2.6 2.3 3.6 5 3.6 8s-1 5.7-3.6 8c-2.6-2.3-3.6-5-3.6-8s1-5.7 3.6-8z"/>',
-    spark: '<path d="M12 4l1.8 6.2L20 12l-6.2 1.8L12 20l-1.8-6.2L4 12l6.2-1.8z"/>',
+    coins: '<ellipse cx="12" cy="7" rx="6.5" ry="2.4"/><path d="M5.5 7v3.6c0 1.33 2.9 2.4 6.5 2.4s6.5-1.07 6.5-2.4V7"/><path d="M5.5 10.6v3.6c0 1.33 2.9 2.4 6.5 2.4s6.5-1.07 6.5-2.4v-3.6"/><path d="M5.5 14.2v3.4c0 1.33 2.9 2.4 6.5 2.4s6.5-1.07 6.5-2.4v-3.4"/>',
+    laurel: '<path d="M14.22 18.05 L17.6 15.73 L19.16 11.95 L18.42 7.93 L15.6 4.96 M14.22 18.05Q15.53 19.54 17.73 18.89Q16.07 17.31 14.22 18.05Z M17.6 15.73Q19.4 16.31 20.75 14.61Q18.63 14.14 17.6 15.73Z M19.16 11.95Q20.92 11.55 21.05 9.49Q19.1 10.15 19.16 11.95Z M18.42 7.93Q19.66 6.74 18.64 5.09Q17.37 6.56 18.42 7.93Z M15.6 4.96Q16.05 3.39 14.36 2.68Q14.03 4.48 15.6 4.96Z M9.78 18.05 L6.4 15.73 L4.84 11.95 L5.58 7.93 L8.4 4.96 M9.78 18.05Q7.93 17.31 6.27 18.89Q8.47 19.54 9.78 18.05Z M6.4 15.73Q5.37 14.14 3.25 14.61Q4.6 16.31 6.4 15.73Z M4.84 11.95Q4.9 10.15 2.95 9.49Q3.08 11.55 4.84 11.95Z M5.58 7.93Q6.63 6.56 5.36 5.09Q4.34 6.74 5.58 7.93Z M8.4 4.96Q9.97 4.48 9.64 2.68Q7.95 3.39 8.4 4.96Z M10.2 19.4 12 18.2l1.8 1.2"/>',
+    column: '<path d="M3.8 8.6 12 4.2l8.2 4.4z"/><path d="M5 10.4h14"/><path d="M6.6 10.4v7.4M9.8 10.4v7.4M14.2 10.4v7.4M17.4 10.4v7.4"/><path d="M5 17.8h14M3.8 19.8h16.4"/>',
+    gear: '<path d="M11.02 5.68 L11.18 3.64 L12.82 3.64 L12.98 5.68 L15.32 6.53 L16.75 5.07 L18 6.12 L16.82 7.78 L18.06 9.94 L20.09 9.74 L20.38 11.36 L18.4 11.87 L17.97 14.31 L19.65 15.47 L18.83 16.89 L16.99 16.01 L15.08 17.61 L15.63 19.58 L14.09 20.14 L13.24 18.28 L10.76 18.28 L9.91 20.14 L8.37 19.58 L8.92 17.61 L7.01 16.01 L5.17 16.89 L4.35 15.47 L6.03 14.31 L5.6 11.87 L3.62 11.36 L3.91 9.74 L5.94 9.94 L7.18 7.78 L6 6.12 L7.25 5.07 L8.68 6.53Z"/><circle cx="12" cy="12" r="2.6"/>',
+    scales: '<path d="M12 5.2v13.6M8.4 19h7.2M5.4 7.6h13.2"/><circle cx="12" cy="4.4" r=".9"/><path d="M5.4 7.6 3 13.2M5.4 7.6l2.4 5.6M3 13.2a2.4 2.4 0 0 0 4.8 0zM18.6 7.6 16.2 13.2M18.6 7.6l2.4 5.6M16.2 13.2a2.4 2.4 0 0 0 4.8 0z"/>',
+    lyre: '<path d="M8.2 19.2C5.4 16.6 4.6 11 6.6 5.6c.4-1 1.6-1.1 2-.1M15.8 19.2c2.8-2.6 3.6-8.2 1.6-13.6-.4-1-1.6-1.1-2-.1"/><path d="M6.4 8.4h11.2M7.6 19.2h8.8"/><path d="M10 8.4v10.8M12 8.4v10.8M14 8.4v10.8" opacity=".7"/>',
+    drop: '<path d="M12 3.8s5.8 6.2 5.8 10.4a5.8 5.8 0 0 1-11.6 0C6.2 10 12 3.8 12 3.8z"/><path d="M9.2 14.6a2.9 2.9 0 0 0 2.4 2.7" opacity=".7"/>',
     ball: '<circle cx="12" cy="12" r="8"/><path d="M12 8.2l3.4 2.5-1.3 4h-4.2l-1.3-4z"/><path d="M12 4v4.2M15.4 10.7l4.2-1.3M14.1 14.7l2.5 3.6M9.9 14.7l-2.5 3.6M8.6 10.7L4.4 9.4"/>',
+    layers: '<path d="M12 4l8 4.5-8 4.5-8-4.5z"/><path d="M4 12.5l8 4.5 8-4.5"/><path d="M4 16.5l8 4.5 8-4.5" opacity=".5"/>',
+    globe: '<circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c2.6 2.3 3.6 5 3.6 8s-1 5.7-3.6 8c-2.6-2.3-3.6-5-3.6-8s1-5.7 3.6-8z"/>'
   };
+  G.ingot = '<path d="M3.8 17.6 7.3 10.2h9.4l3.5 7.4z"/><path d="M7.3 10.2 9.1 6.8h5.8l1.8 3.4"/><path d="M9.6 13.9h4.8" opacity=".6"/>';
+  const TICON = { XAU: ['ingot', ''], XAG: ['ingot', ' gl--ag'], WTI: ['drop', ''] };
+  const SYM = { LTC: '\u0141', BTC: '\u20bf', ETH: '\u039e', SOL: 'S', NEAR: 'N', DOGE: '\u00d0' };
+  let glDefs = false;
+  const glInit = () => { if (glDefs || !document.body) return; glDefs = true;
+    document.body.insertAdjacentHTML('beforeend', '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="glg" gradientUnits="userSpaceOnUse" x1="4" y1="3" x2="20" y2="21"><stop offset="0" stop-color="#f8e7b6"/><stop offset=".55" stop-color="#e2bf74"/><stop offset="1" stop-color="#a8823f"/></linearGradient></defs></svg>'); };
   const glyph = m => {
+    glInit();
     const q = (m.q || '').toLowerCase();
     if (m.icon && G[m.icon]) return `<span class="gl" aria-hidden="true"><svg viewBox="0 0 24 24">${G[m.icon]}</svg></span>`;
     const tick = m.ticker || (/litecoin|\bltc\b|litvm/.test(q) ? 'LTC' : /bitcoin|\bbtc\b|satoshi/.test(q) ? 'BTC' : /ethereum|\beth\b/.test(q) ? 'ETH' : /solana|\bsol\b/.test(q) ? 'SOL' : /\bnear\b/.test(q) ? 'NEAR' : '');
-    if (tick) return `<span class="gl gl--t" aria-hidden="true">${tick}</span>`;
+    if (TICON[tick]) return `<span class="gl${TICON[tick][1]}" aria-hidden="true" title="${tick}"><svg viewBox="0 0 24 24">${G[TICON[tick][0]]}</svg></span>`;
+    if (tick) return `<span class="gl gl--t" aria-hidden="true" title="${tick}">${SYM[tick] || tick.charAt(0)}</span>`;
     const k = /defi|tvl/.test(q) ? 'layers' : /oil|crude/.test(q) ? 'drop' : /champions league|ballon|football|uefa|vs\./.test(q) ? 'ball'
-      : ({ Crypto: 'chart', Sports: 'trophy', Political: 'landmark', Technology: 'chip', Economy: 'chart', Culture: 'spark', News: 'globe' })[m.cat] || 'chart';
+      : ({ Crypto: 'coins', Sports: 'laurel', Political: 'column', Technology: 'gear', Economy: 'scales', Culture: 'lyre', News: 'globe' })[m.cat] || 'coins';
     return `<span class="gl" aria-hidden="true"><svg viewBox="0 0 24 24">${G[k]}</svg></span>`;
   };
   const pctHtml = p => fmtOdds(p).replace(/[%\u00a2]/, s => '<small>' + s + '</small>');

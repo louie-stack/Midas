@@ -860,3 +860,44 @@ input[type="datetime-local"].inp { color-scheme: dark; }
 .pm--f__x { display: flex; justify-content: space-between; margin-top: 10px; font: 400 11px/1 var(--num); color: var(--dim); }
 .pm--f .pm__foot { grid-column: 1 / -1; }
 @media (max-width: 760px) { .pm--f { grid-template-columns: 1fr; } .pm--f__r { order: 2; padding: 0 0 16px; } .pm--f .pm__sp { min-height: 110px; } .pm--f .pm__foot { order: 3; } .pm--f .pm__p { font-size: 46px; } }
+
+/* ---------- emblems: struck gold coins ---------- */
+.gl { position: relative; border-radius: 50%; color: var(--g2); flex: none;
+  background: radial-gradient(circle at 34% 26%, #30281b, #0f0d0a 70%);
+  box-shadow: inset 0 0 0 1px rgba(226, 191, 116, .36), inset 0 1px 0 rgba(255, 236, 190, .16), 0 2px 8px rgba(0, 0, 0, .55); }
+.gl::after { content: ''; position: absolute; inset: 9%; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(226, 191, 116, .12); pointer-events: none; }
+.gl svg { stroke: url(#glg) var(--g2); stroke-width: 1.25; }
+.gl--t { font: 500 17px/1 var(--disp); letter-spacing: 0; color: #f0d79b; background-image: none; }
+.mh__g .gl, .pos__q .gl { border-radius: 50%; }
+.mh__g .gl--t { font-size: 24px; } .pos__q .gl--t { font-size: 14px; }
+.pm .gl { width: 34px; height: 34px; background: radial-gradient(circle at 34% 26%, #30281b, #0f0d0a 70%);
+  box-shadow: inset 0 0 0 1px rgba(226, 191, 116, .36), inset 0 1px 0 rgba(255, 236, 190, .16), 0 2px 8px rgba(0, 0, 0, .55); }
+.pm .gl svg { width: 17px; height: 17px; stroke-width: 1.25; }
+.pm .gl--t { font: 500 16px/1 var(--disp); letter-spacing: 0; color: #f0d79b; }
+.pm__top { height: 34px; }
+
+/* ---------- card numerals: one clean grotesk, tabular, no mono ---------- */
+.pm__p { font: 300 44px/.9 var(--sans); letter-spacing: -.05em; color: #f6efe0; font-feature-settings: 'tnum' 1, 'lnum' 1; }
+.pm__p small { margin-left: 2px; font: 400 17px/1 var(--sans); letter-spacing: 0; color: var(--mute); vertical-align: 1.2em; }
+.pm__p--px { font-size: 32px; letter-spacing: -.04em; }
+.pm--f .pm__p { font-size: 54px; }
+.pm__ks { font: 400 12.5px/1 var(--sans); }
+.pm__ks em { font: 500 12px/1 var(--sans); font-feature-settings: 'tnum' 1; }
+.pm__end { font: 500 12px/1 var(--sans); letter-spacing: 0; font-feature-settings: 'tnum' 1; color: rgba(239, 232, 218, .55); }
+.pm__b b { font: 500 13.5px/1 var(--sans); letter-spacing: 0; font-feature-settings: 'tnum' 1; }
+.pm__op { font: 500 13.5px/1 var(--sans); font-feature-settings: 'tnum' 1; }
+.pm__foot { font: 400 12px/1 var(--sans); letter-spacing: 0; font-feature-settings: 'tnum' 1; color: var(--dim); }
+.pm--f__x { font: 400 11.5px/1 var(--sans); font-feature-settings: 'tnum' 1; }
+@media (max-width: 600px) { .pm__p { font-size: 40px; } }
+@media (max-width: 760px) { .pm--f .pm__p { font-size: 44px; } }
+
+/* FAQ: Aristotle with a Bust of Homer (Rembrandt, 1653, The Met Open Access, public domain), resting in the corner */
+.faq { overflow: hidden; isolation: isolate; }
+.faq > :not(.faq__art) { position: relative; z-index: 1; }
+.faq__art { position: absolute; left: 0; bottom: 0; z-index: 0; width: min(50vw, 720px); aspect-ratio: 1200 / 966; pointer-events: none;
+  background: url(../img/aristotle.webp) 0 0 / cover no-repeat; opacity: .62; filter: saturate(.9) brightness(1.08);
+  -webkit-mask-image: linear-gradient(to top, #000 62%, transparent 100%), linear-gradient(to right, #000 70%, transparent 100%);
+  -webkit-mask-composite: source-in; mask-image: linear-gradient(to top, #000 62%, transparent 100%), linear-gradient(to right, #000 70%, transparent 100%); mask-composite: intersect; }
+.faq__art::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(11, 10, 8, .55), transparent 35%); }
+@media (max-width: 860px) { .faq__art { width: 100vw; opacity: .4; } .faq { padding-bottom: 64vw; } }
+.gl--ag svg { stroke: #d6d3cc; } .gl.gl--ag { box-shadow: inset 0 0 0 1px rgba(214, 211, 204, .32), inset 0 1px 0 rgba(255, 255, 255, .14), 0 2px 8px rgba(0, 0, 0, .55); }

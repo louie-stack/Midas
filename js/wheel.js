@@ -5,7 +5,7 @@ window.Wheel = (() => {
   const ss = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
   const lerp = (a, b, t) => a + (b - a) * t;
   const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
-  const TW = 1024, TH = 640, CW = 1, CH = TH / TW, FOV = 32 * Math.PI / 180;
+  const TW = 1024, TH = 640, FX = 2, CK = .8, CW = 1, CH = TH / TW, FOV = 32 * Math.PI / 180;
   const END = [7 / 255, 6 / 255, 6 / 255];
 
   /* ---------- card art ---------- */
@@ -62,7 +62,7 @@ window.Wheel = (() => {
     const cx = w / 2, cy = h * (oy || .5), c = clockNow();
     x.setTransform(1, 0, 0, 1, 0, 0);
     x.fillStyle = '#070606'; x.fillRect(0, 0, w, h);
-    let g = x.createRadialGradient(cx, cy, 0, cx, cy, 460 * s); g.addColorStop(0, 'rgba(226,191,116,.15)'); g.addColorStop(1, 'rgba(226,191,116,0)');
+    let g = x.createRadialGradient(cx, cy, 0, cx, cy, 460 * s); g.addColorStop(0, 'rgba(226,191,116,.085)'); g.addColorStop(1, 'rgba(226,191,116,0)');
     x.fillStyle = g; x.fillRect(0, 0, w, h);
     x.setTransform(s, 0, 0, s, cx, cy);
     const R = 250, lit = c.f * 120;
@@ -88,7 +88,7 @@ window.Wheel = (() => {
     font(x, '500 72px Zodiak'); spaced(x, '', -1.2); x.fillStyle = '#efe8da';
     x.fillText('Ready to', 0, -12); x.fillStyle = '#e8c98a'; x.fillText('Predict?', 0, 62);
     x.textAlign = 'left'; x.setTransform(1, 0, 0, 1, 0, 0);
-    if (st) { x.strokeStyle = 'rgba(255,236,196,.12)'; x.lineWidth = 2; x.strokeRect(1, 1, w - 2, h - 2); }
+    if (st) { const lw = 2 * w / 1024; x.strokeStyle = 'rgba(255,236,196,.12)'; x.lineWidth = lw; x.strokeRect(lw / 2, lw / 2, w - lw, h - lw); }
   }
   /* ---------- GL ---------- */
   const VS = `#version 300 es
@@ -183,16 +183,16 @@ window.Wheel = (() => {
     try { back = makeGL(o.back); front = makeGL(o.front); } catch (e) { console.warn(e); return null; }
     if (!back || !front) return null;
     const road = makeRoad(o.road);
-    const cards = o.cards.map((d, i) => { const cv = document.createElement('canvas'); cv.width = TW; cv.height = TH; return { d, cv, i }; });
+    const cards = o.cards.map((d, i) => { const cv = document.createElement('canvas'), f = d.final ? FX : 1; cv.width = TW * f; cv.height = TH * f; return { d, cv, i }; });
     const n = cards.length, GAP = .96, ROT0 = -2.3, ROT1 = (n - 2) * GAP + 2.75, LOCK = (n - 1) * GAP;
     const JY = [.06, -.1, .12, -.04, .1, -.12, .03, 0];
     const S = { p: 0, w: 1, h: 1, dpr: 1, cam: 3.4, R: 1.45, k: 1, flatX: .27, proj: null, dirty: true, t0: performance.now() };
     const cardRoll = {}, endRoll = {};
-    const paint = c => { if (c.d.final) drawClock(c.cv.getContext('2d'), TW, TH, 1, true, cardRoll); else drawMarket(c.cv, c.d, c.img); upload(back, c.i, c.cv); upload(front, c.i, c.cv); };
+    const paint = c => { if (c.d.final) drawClock(c.cv.getContext('2d'), TW * FX, TH * FX, FX * CK, true, cardRoll); else drawMarket(c.cv, c.d, c.img); upload(back, c.i, c.cv); upload(front, c.i, c.cv); };
     cards.forEach(c => { paint(c);
       if (c.d.src) { const im = new Image(); im.decoding = 'async'; im.onload = () => { c.img = im; paint(c); S.dirty = true; }; im.src = c.d.src; } });
     function resize(w, h) {
-      S.w = w; S.h = h; S.dpr = Math.min(devicePixelRatio || 1, 1.5);
+      S.w = w; S.h = h; S.dpr = Math.min(devicePixelRatio || 1, 2);
       [o.back, o.front].forEach(c => { c.width = Math.round(w * S.dpr); c.height = Math.round(h * S.dpr); });
       o.end.width = Math.round(w * Math.min(devicePixelRatio || 1, 2)); o.end.height = Math.round(h * Math.min(devicePixelRatio || 1, 2));
       [back, front].forEach(G => G.gl.viewport(0, 0, G.gl.drawingBufferWidth, G.gl.drawingBufferHeight));
@@ -237,7 +237,7 @@ window.Wheel = (() => {
       if (p > .4 && p < .97) paint(fin);                       // the card's clock ticks while it is on screen
       if (p > .9) { const W = endCv.width, H = endCv.height, cover = Math.max(W / TW, H / TH);
         // once the clock owns the screen it settles smaller and higher, a hero for the live markets rising beneath it
-        const port = S.w < S.h, s0 = port ? Math.min(cover, W / 600) : cover, s1 = (port ? Math.min(W * .78, H * .4) : Math.min(H * .5, W * .42)) / 560;
+        const port = S.w < S.h, s0 = port ? Math.min(cover * CK, W / 600) : cover * CK, s1 = (port ? Math.min(W * .78, H * .4) : Math.min(H * .5, W * .42)) / 560;
         const st = clamp((p - (port ? .95 : .962)) / (port ? .05 : .038), 0, 1), e = st * st * (3 - 2 * st);
         drawClock(endX, W, H, s0 + (s1 - s0) * e, false, endRoll, .5 - (port ? .12 : .1) * e); }
       road.draw(clamp(p / .31, 0, 1), S.flatX, S.w / S.h < 1);
