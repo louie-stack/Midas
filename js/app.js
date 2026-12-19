@@ -15,6 +15,24 @@
   try { dec = Decode.attach($('#heroGL'), src, { align: isM ? [.5, .5] : [.62, .5], beam: isM ? [-.06, .33, .23, .53] : [.36, -.04, .5, .3], matte: isM ? (IMG['matte-m'] || 'img/matte-m.webp') : (IMG.matte || 'img/matte.webp') }); } catch (e) { console.warn(e); }
   if (!dec) { document.documentElement.classList.add('no-gl'); src.hidden = false; }
 
+  /* the wordmark, quietly decoded: same letters and size, resampled onto a pixel grid. Alpha is quantised with an
+     ordered dither (so the softer lower half of each letter breaks into pixels), then a faint gap grid shows the cells. */
+  const BAY = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+  const pixelate = (x, cv, fs) => {
+    const W = cv.width, H = cv.height, s = Math.max(3, Math.round(fs / PXK)), w = Math.ceil(W / s), h = Math.ceil(H / s);
+    const o = document.createElement('canvas'); o.width = w; o.height = h; const ox = o.getContext('2d', { willReadFrequently: true });
+    ox.imageSmoothingQuality = 'high'; ox.drawImage(cv, 0, 0, W, H, 0, 0, W / s, H / s);
+    const id = ox.getImageData(0, 0, w, h), dd = id.data;
+    /* binary cell mask: the gradient's faintest alpha is about .5, so a cell is in when its coverage clears ~.3 (dithered at the edge) */
+    for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) { const k = (j * w + i) * 4;
+      const in_ = dd[k + 3] / 255 + (BAY[(j & 3) * 4 + (i & 3)] / 16 - .5) * .22 > .3; dd[k] = dd[k + 1] = dd[k + 2] = 0; dd[k + 3] = in_ ? 255 : 0; }
+    ox.putImageData(id, 0, 0);
+    x.save(); x.imageSmoothingEnabled = false; x.globalCompositeOperation = 'destination-in'; x.drawImage(o, 0, 0, w * s, h * s);
+    x.globalCompositeOperation = 'destination-out'; x.fillStyle = 'rgba(0,0,0,.2)'; const g = Math.max(1, Math.round(s * .1));
+    for (let X = 0; X < W; X += s) x.fillRect(X, 0, g, H); for (let Y = 0; Y < H; Y += s) x.fillRect(0, Y, W, g);
+    x.restore();
+  };
+  const PXK = 96;
   // giant wordmark, drawn once per size and composited behind the statue in the shader
   const drawWord = () => {
     if (!dec) return;
@@ -37,6 +55,7 @@
       const tw = x.measureText('MIDAS').width; fs = fs * (vx(.703) - mg) / tw; font(fs);
       const blTop = $('.hero__bl').offsetTop * d; paint('MIDAS', mg - fs * .03, Math.min(H * .66, blTop - fs * .1), fs);
     }
+    pixelate(x, cv, fs);
     dec.setText(cv);
   };
 
