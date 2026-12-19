@@ -92,7 +92,7 @@
     gsap.fromTo(sh.words, { opacity: .14 }, { opacity: 1, stagger: .12, ease: 'none', scrollTrigger: { trigger: '.story', start: 'top 75%', end: 'top 5%', scrub: true } });
     gsap.fromTo(last, { '--gw': 0 }, { '--gw': 1, ease: 'none', scrollTrigger: { trigger: '.story', start: 'top 20%', end: 'top -10%', scrub: true } });
         // the golden touch: veins of gold spread out from the fingertip as the section scrolls in
-    const cta = $('.cta'); const IW = 2560, IH = 1440, TX = .345, TY = .735;
+    const cta = $('.cta'); if (cta) { const IW = 2560, IH = 1440, TX = .345, TY = .735;
     const place = () => { const w = cta.clientWidth, h = cta.clientHeight, sc = Math.max(w / IW, h / IH), dw = IW * sc, dh = IH * sc;
       const ox = isM ? .38 : .40, oy = .70; const x = (w - dw) * ox + TX * dw, y = (h - dh) * oy + TY * dh;
       cta.style.setProperty('--mx', x + 'px'); cta.style.setProperty('--my', y + 'px'); return Math.hypot(Math.max(x, w - x), Math.max(y, h - y)); };
@@ -101,7 +101,7 @@
     gsap.to(tr, { r: 1, ease: 'none', onUpdate: () => cta.style.setProperty('--r', (tr.r * reach * 1.15) + 'px'),
       scrollTrigger: { trigger: cta, start: 'top 75%', end: 'bottom bottom', scrub: .8 } });
     const ct = new SplitText('.cta__t', { type: 'words' });
-    gsap.from(ct.words, { autoAlpha: .12, duration: .6, stagger: .08, ease: 'none', scrollTrigger: { trigger: '.cta', start: 'top 60%', end: 'top 10%', scrub: true } });
+    gsap.from(ct.words, { autoAlpha: .12, duration: .6, stagger: .08, ease: 'none', scrollTrigger: { trigger: '.cta', start: 'top 60%', end: 'top 10%', scrub: true } }); }
   }
   $$('.t').forEach(c => c.classList.add('in'));
 
@@ -232,7 +232,7 @@
 
   /* ---------- stats: each figure gets a small chart that draws once ---------- */
   document.body.insertAdjacentHTML('beforeend', '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="scf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d6b062" stop-opacity=".22"/><stop offset="1" stop-color="#d6b062" stop-opacity="0"/></linearGradient></defs></svg>');
-  $$('.sc').forEach((c, k) => {
+  if ($('.sgrid')) $$('.sc').forEach((c, k) => {
     let v = .15 + rnd() * .1, d = ''; const pts = [];
     for (let i = 0; i <= 28; i++) { v += (rnd() - .36) * .09; v = Math.max(.04, Math.min(.96, v)); pts.push([i / 28 * 200, 54 - v * 50]); }
     d = pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' ');
@@ -244,7 +244,7 @@
   // big monospaced figures: commas and points sit tight, as in a set ledger, not one full cell each
   const tightPunct = el => { el.innerHTML = el.innerHTML.replace(/([,.])(?=\d)/g, '<span class="pn">$1</span>'); };
   $$('.sc__n, .mk__odds b, .tk__amt b, .t__row b').forEach(tightPunct);
-  if (!reduce) { gsap.set('.sc__n', { autoAlpha: 0, y: 24 }); ScrollTrigger.create({ trigger: '.sgrid', start: 'top 82%', once: true, onEnter: () => gsap.to('.sc__n', { autoAlpha: 1, y: 0, duration: 1.2, stagger: .1, ease: 'expo.out' }) }); }
+  if (!reduce && $('.sgrid')) { gsap.set('.sc__n', { autoAlpha: 0, y: 24 }); ScrollTrigger.create({ trigger: '.sgrid', start: 'top 82%', once: true, onEnter: () => gsap.to('.sc__n', { autoAlpha: 1, y: 0, duration: 1.2, stagger: .1, ease: 'expo.out' }) }); }
 
 
 

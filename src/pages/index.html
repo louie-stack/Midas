@@ -1,7 +1,7 @@
 <!--title: Midas · Predict the future. Get paid for being right.-->
 <!--desc: Midas is the prediction market on LitVM. Trade on real-world outcomes and get paid in USDC for being right.-->
 <!--page: home-->
-<!--scripts: js/markets.js, js/data.js, js/shell.js, vendor, js/decode.js, js/wheel.js, js/app.js-->
+<!--scripts: js/markets.js, js/data.js, js/shell.js, js/ui.js, vendor, js/decode.js, js/wheel.js, js/app.js, js/live.js-->
 
 <main id="top">
 
@@ -191,28 +191,16 @@
     </div>
   </section>
 
-  <!-- 7 STATS: numbers made of molten gold -->
-  <section class="stats" id="stats">
-    <header class="stats__h">
-      <h2 class="h2">The numbers, in public.</h2>
+  <!-- 7 LIVE MARKETS: the real board, as on midashand.xyz -->
+  <section class="hx live" id="live">
+    <header class="hx__h">
+      <h2 class="h2">The science<br>of seeing ahead.</h2>
+      <div class="seg seg--lg" id="homeTabs" role="tablist">
+        <button class="is-on" data-t="trending" role="tab" aria-selected="true">Trending</button><button data-t="boosted" role="tab" aria-selected="false">Boosted</button><button data-t="closing" role="tab" aria-selected="false">Closing soon</button><button data-t="quick" role="tab" aria-selected="false">Quick</button>
+      </div>
     </header>
-    <div class="sgrid">
-      <div class="sc"><p class="sc__l mono"><i>01</i>Traders</p><b class="sc__n">262,731</b><svg class="sc__g" viewBox="0 0 200 56" preserveAspectRatio="none" aria-hidden="true"><path class="sc__a"/><path class="sc__p"/></svg><p class="sc__d mono">▲ +18.2% this quarter</p></div>
-      <div class="sc"><p class="sc__l mono"><i>02</i>Live markets</p><b class="sc__n">960</b><svg class="sc__g" viewBox="0 0 200 56" preserveAspectRatio="none" aria-hidden="true"><path class="sc__a"/><path class="sc__p"/></svg><p class="sc__d mono">▲ +64 this week</p></div>
-      <div class="sc"><p class="sc__l mono"><i>03</i>Volume traded</p><b class="sc__n">$9.14B</b><svg class="sc__g" viewBox="0 0 200 56" preserveAspectRatio="none" aria-hidden="true"><path class="sc__a"/><path class="sc__p"/></svg><p class="sc__d mono">▲ +31.5% this quarter</p></div>
-      <div class="sc"><p class="sc__l mono"><i>04</i>Value locked</p><b class="sc__n">$4.58B</b><svg class="sc__g" viewBox="0 0 200 56" preserveAspectRatio="none" aria-hidden="true"><path class="sc__a"/><path class="sc__p"/></svg><p class="sc__d mono">▲ +9.7% this month</p></div>
-    </div>
-    <p class="stats__f mono">LitVM testnet figures. Every trade settles on chain and can be checked by anyone.</p>
-  </section>
-
-  <!-- 7b CONVICTION: what makes the market work -->
-  <section class="conv" id="conviction">
-    <h2 class="h2 conv__h">Beyond predictions,<br>pure conviction.</h2>
-    <div class="conv__g">
-      <article class="cv"><span class="cv__n mono">01</span><h3>Permissionless creation</h3><p>Anyone with the Catalyst badge can launch a market in minutes, with incentives that scale with trading.</p><a class="tlink" href="create.html">Create a market</a></article>
-      <article class="cv"><span class="cv__n mono">02</span><h3>Liquidity that holds</h3><p>An adaptive liquidity algorithm keeps even the most niche markets deep enough to trade.</p><a class="tlink" href="markets.html">Explore markets</a></article>
-      <article class="cv"><span class="cv__n mono">03</span><h3>Fast, fair resolution</h3><p>Markets settle quickly and in the open, with AI assistance and decentralized arbitration as the final word.</p><a class="tlink" href="quick.html">Start predicting</a></article>
-    </div>
+    <div class="grid grid--home" id="homeGrid"></div>
+    <div class="hx__more"><a class="btn btn--ghost" href="markets.html"><span class="btn__fill"></span><span class="btn__t">View all 960 markets</span></a></div>
   </section>
 
   <!-- 7c FAQ -->
@@ -227,16 +215,4 @@
     </div>
   </section>
 
-  <!-- 8 CTA -->
-  <section class="cta" id="cta">
-    <div class="cta__img" id="ctaArt">
-      <img class="cta__base" src="img/touch-base.webp" alt="A gold finger touching black stone" loading="lazy">
-      <img class="cta__gold" src="img/touch-full.webp" alt="" loading="lazy">
-      <img class="cta__hot" src="img/touch-full.webp" alt="" loading="lazy">
-    </div>
-    <div class="cta__copy">
-      <h2 class="h2 cta__t">Everything you touch turns to gold.</h2>
-      <a class="btn" href="markets.html"><span class="btn__fill"></span><span class="btn__t">Start predicting</span><svg class="btn__arr" viewBox="0 0 18 18"><path d="M3 9h11M10 4.5L14.5 9 10 13.5"/></svg></a>
-    </div>
-  </section>
 </main>
