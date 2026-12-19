@@ -1,0 +1,242 @@
+<!--title: Midas · Predict the future. Get paid for being right.-->
+<!--desc: Midas is the prediction market on LitVM. Trade on real-world outcomes and get paid in USDC for being right.-->
+<!--page: home-->
+<!--scripts: js/data.js, js/shell.js, vendor, js/decode.js, js/wheel.js, js/app.js-->
+
+<main id="top">
+
+  <!-- 1 HERO: the touch -->
+  <section class="hero" id="hero">
+    <div class="hero__media">
+      <img id="heroImg" src="img/hero.webp" alt="A gold statue of King Midas reaching into a beam of light" hidden>
+      <img id="heroImgM" src="img/hero-m.webp" alt="" hidden>
+      <canvas id="heroGL"></canvas>
+    </div>
+    <div class="hero__bl">
+      <h1 class="hero__t" id="heroTitle">Predict the future.<br>Get paid for <span class="nw">being right.</span></h1>
+      <div class="hero__cta">
+        <a class="btn" href="markets.html"><span class="btn__fill"></span><span class="btn__t">Visit markets</span><svg class="btn__arr" viewBox="0 0 18 18"><path d="M3 9h11M10 4.5L14.5 9 10 13.5"/></svg></a>
+        <a class="tlink" href="https://midashand-1.gitbook.io/midaspredict/" target="_blank" rel="noopener">Learn more</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 GOLD BAND -->
+  <div class="band" aria-label="Live markets"><p class="band__cap mono"><i></i>Live</p><div class="band__view"><div class="band__track" id="band"></div></div></div>
+
+  <!-- 3 PRODUCT STORY (pinned) -->
+  <section class="story" id="story">
+    <div class="story__pin" id="storyPin">
+      <div class="story__l">
+        <h2 class="h2">Trade what<br>you believe.</h2>
+        <ol class="steps" id="steps">
+          <li class="is-on"><span class="mono">01</span><div><b>Read the odds</b><p>Every price is the crowd's probability.</p></div></li>
+          <li><span class="mono">02</span><div><b>Pick a side</b><p>Buy Yes or No in one tap.</p></div></li>
+          <li><span class="mono">03</span><div><b>Set your stake</b><p>See your payout before you trade.</p></div></li>
+          <li><span class="mono">04</span><div><b>Get paid in USDC</b><p>Each winning share pays $1.</p></div></li>
+        </ol>
+        <div class="story__prog"><i id="sprog"></i></div>
+      </div>
+      <div class="story__r">
+        <div class="app" id="app">
+          <div class="app__bar">
+            <span class="app__logo" aria-label="Midas"><svg class="a__mk"><use href="#mk"/></svg><svg class="a__wm"><use href="#wm"/></svg></span>
+            <span class="app__search"><svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg>Search markets</span>
+            <span class="app__bal mono">1,240.50 USDC</span>
+            <span class="app__av"></span>
+          </div>
+          <div class="app__main">
+            <div class="mk">
+              <p class="mk__crumb mono">Crypto <i>/</i> Litecoin</p>
+              <h3 class="mk__q">Will Litecoin hit $100 before the end of 2026?</h3>
+              <p class="mk__meta mono"><span>Vol. $64.01M</span><span>Ends 31 Dec 2026</span></p>
+              <div class="mk__odds" id="fOdds"><b id="mkPct">92</b><small>% chance</small><span class="mono up">▲ 3.2%</span></div>
+              <div class="chart">
+                <svg viewBox="0 0 640 200" preserveAspectRatio="none">
+                  <defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2bf74" stop-opacity=".3"/><stop offset="1" stop-color="#e2bf74" stop-opacity="0"/></linearGradient></defs>
+                  <g class="chart__grid"><path d="M0 50H640M0 100H640M0 150H640"/></g>
+                  <path class="chart__a" id="chartA"/><path class="chart__l" id="chartL"/><circle class="chart__dot" id="chartDot" r="4"/>
+                </svg>
+              </div>
+            </div>
+            <aside class="tk">
+              <div class="tk__side" id="fSide">
+                <button class="tk__yes" id="tkYes">Yes <span class="mono">92¢</span></button>
+                <button class="tk__no">No <span class="mono">8¢</span></button>
+              </div>
+              <div class="tk__amt" id="fAmt"><span class="mono">Amount</span><b id="amt">$0</b></div>
+              <div class="tk__chips mono"><span>+$10</span><span>+$50</span><span id="chip100">+$100</span><span>Max</span></div>
+              <dl class="tk__rows mono" id="fPay">
+                <div><dt>Shares</dt><dd id="tkSh">0.00</dd></div>
+                <div class="pay"><dt>Payout if right</dt><dd id="tkPay">$0.00</dd></div>
+              </dl>
+              <span class="tk__btn" id="tkBtn">Buy Yes</span>
+            </aside>
+          </div>
+          <div class="toast" id="toast"><i></i><div><b>Order filled</b><span class="mono">271.74 Yes shares · avg 92¢</span></div></div>
+          <div class="focus" id="focus"><i></i><i></i><i></i><i></i></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 MARKETS (light) -->
+  <section class="markets" id="markets">
+    <div class="mw" id="mw" aria-label="Markets">
+      <div class="mw__bg" id="mwBg"></div>
+      <canvas class="mw__road" id="mwRoad" aria-hidden="true"></canvas>
+      <p class="mw__lead" id="mwLead">Crypto, sport, politics, the economy. If it can be called, it can be <em>traded.</em></p>
+      <canvas class="mw__gl" id="mwBack" aria-hidden="true"></canvas>
+      <div class="mw__t" id="mwT"><h2 class="mw__h" id="mwH">Everything <span>has a price.</span></h2><a class="tlink tlink--dark" href="markets.html">View all 960 markets</a></div>
+      <canvas class="mw__gl mw__gl--f" id="mwFront" aria-hidden="true"></canvas>
+      <canvas class="mw__end" id="mwEnd" aria-label="Quick markets: Bitcoin up or down, next round countdown"></canvas>
+    </div>
+    <div class="m-fall">
+    <header class="m-head"><h2 class="h2">Everything<br>has a price.</h2><a class="tlink tlink--dark" href="markets.html">View all 960 markets</a></header>
+    <div class="bento">
+      <article class="t t--a" data-c="Crypto" data-href="market.html?m=ltc-100-2026">
+        <a class="t__lnk" href="market.html?m=ltc-100-2026" aria-label="Litecoin hits $100 before the end of 2026?"></a>
+        <img class="t__img" src="img/t-ltc.webp" alt="A silver Litecoin standing on dark stone in a beam of light" loading="lazy">
+        <div class="t__b">
+          <p class="t__cat mono"><span>Crypto</span><span>Vol. $64.01M</span></p>
+          <h3>Litecoin hits $100 before the end of 2026?</h3>
+          <div class="t__row"><b>92<small>%</small></b><div class="t__btns"><a class="btn btn--xs" href="market.html?m=ltc-100-2026&side=yes"><span class="btn__fill"></span><span class="btn__t">Yes 92¢</span></a><a class="btn btn--xs btn--ghost" href="market.html?m=ltc-100-2026&side=no"><span class="btn__fill"></span><span class="btn__t">No 8¢</span></a></div></div>
+          <div class="t__bar"><i style="--p:0.92"></i></div>
+        </div>
+      </article>
+      <article class="t t--w" data-c="Sports" data-href="market.html?m=haaland-ballon-dor">
+        <a class="t__lnk" href="market.html?m=haaland-ballon-dor" aria-label="Erling Haaland wins the 2026 Ballon d'Or?"></a>
+        <img class="t__img" src="img/t-stadium.webp" alt="A floodlit stadium at night" loading="lazy">
+        <div class="t__b">
+          <p class="t__cat mono"><span>Sports</span><span>Vol. $6.61M</span></p>
+          <h3>Erling Haaland wins the 2026 Ballon d'Or?</h3>
+          <div class="t__row"><b>65<small>%</small></b><div class="t__btns"><a class="btn btn--xs" href="market.html?m=haaland-ballon-dor&side=yes"><span class="btn__fill"></span><span class="btn__t">Yes 65¢</span></a><a class="btn btn--xs btn--ghost" href="market.html?m=haaland-ballon-dor&side=no"><span class="btn__fill"></span><span class="btn__t">No 35¢</span></a></div></div>
+          <div class="t__bar"><i style="--p:0.65"></i></div>
+        </div>
+      </article>
+      <article class="t " data-c="Crypto" data-href="market.html?m=defi-tvl-100b">
+        <a class="t__lnk" href="market.html?m=defi-tvl-100b" aria-label="DeFi TVL hits $100B by the end of 2026?"></a>
+        <img class="t__img" src="img/t-vault.webp" alt="Gold bars stacked in a steel vault" loading="lazy">
+        <div class="t__b">
+          <p class="t__cat mono"><span>Crypto</span><span>Vol. $1.72M</span></p>
+          <h3>DeFi TVL hits $100B by the end of 2026?</h3>
+          <div class="t__row"><b>67<small>%</small></b></div>
+          <div class="t__bar"><i style="--p:0.67"></i></div>
+        </div>
+      </article>
+      <article class="t " data-c="Tech" data-href="market.html?m=gpt-6-2026">
+        <a class="t__lnk" href="market.html?m=gpt-6-2026" aria-label="OpenAI releases GPT-6 before 2027?"></a>
+        <img class="t__img" src="img/t-chip.webp" alt="A gold processor on black circuitry" loading="lazy">
+        <div class="t__b">
+          <p class="t__cat mono"><span>Tech</span><span>Vol. $2.53M</span></p>
+          <h3>OpenAI releases GPT-6 before 2027?</h3>
+          <div class="t__row"><b>58<small>%</small></b></div>
+          <div class="t__bar"><i style="--p:0.58"></i></div>
+        </div>
+      </article>
+      <article class="t t--w" data-c="Politics" data-href="market.html?m=us-nato-withdrawal">
+        <a class="t__lnk" href="market.html?m=us-nato-withdrawal" aria-label="The US formally starts leaving NATO in 2026?"></a>
+        <img class="t__img" src="img/t-columns.webp" alt="The columns of a government building" loading="lazy">
+        <div class="t__b">
+          <p class="t__cat mono"><span>Politics</span><span>Vol. $303.15M</span></p>
+          <h3>The US formally starts leaving NATO in 2026?</h3>
+          <div class="t__row"><b>69<small>%</small></b><div class="t__btns"><a class="btn btn--xs" href="market.html?m=us-nato-withdrawal&side=yes"><span class="btn__fill"></span><span class="btn__t">Yes 69¢</span></a><a class="btn btn--xs btn--ghost" href="market.html?m=us-nato-withdrawal&side=no"><span class="btn__fill"></span><span class="btn__t">No 31¢</span></a></div></div>
+          <div class="t__bar"><i style="--p:0.69"></i></div>
+        </div>
+      </article>
+      <article class="t " data-c="Crypto" data-href="market.html?m=crypto-cap-2-5t">
+        <a class="t__lnk" href="market.html?m=crypto-cap-2-5t" aria-label="Crypto market cap hits $2.5T in December?"></a>
+        <img class="t__img" src="img/t-ballot.webp" alt="A ballot dropping into a black box" loading="lazy">
+        <div class="t__b">
+          <p class="t__cat mono"><span>Crypto</span><span>Vol. $12.73M</span></p>
+          <h3>Crypto market cap hits $2.5T in December?</h3>
+          <div class="t__row"><b>74<small>%</small></b></div>
+          <div class="t__bar"><i style="--p:0.74"></i></div>
+        </div>
+      </article>
+      <article class="t " data-c="Economy" data-href="market.html?m=crude-120-or-55">
+        <a class="t__lnk" href="market.html?m=crude-120-or-55" aria-label="Oil pumps to $120 before it dumps to $55?"></a>
+        <img class="t__img" src="img/t-oil.webp" alt="A drop of oil rippling gold" loading="lazy">
+        <div class="t__b">
+          <p class="t__cat mono"><span>Economy</span><span>Vol. $503.40k</span></p>
+          <h3>Oil pumps to $120 before it dumps to $55?</h3>
+          <div class="t__row"><b>44<small>%</small></b></div>
+          <div class="t__bar"><i style="--p:0.44"></i></div>
+        </div>
+      </article>
+    </div>
+    </div>
+  </section>
+
+  <!-- 6 HOW IT WORKS: three scenes -->
+  <section class="how how--stone" id="how">
+    <div class="how__pin" id="howPin">
+      <div class="arch" id="arch">
+        <div class="arch__win">
+          <div class="scene is-on" data-i="0"><img src="img/d-a.webp" alt="The gold hand of Midas hovering over a gold coin and an obsidian coin"></div>
+          <div class="scene" data-i="1"><img src="img/b-a.webp" alt="The gold hand holding a balance level in the light"></div>
+          <div class="scene" data-i="2"><img src="img/c-a.webp" alt="An obsidian coin turning to gold in the open gold palm"></div>
+        </div>
+        <svg class="arch__line" aria-hidden="true"><path class="arch__base" /><path class="arch__prog" id="archProg" /></svg>
+        <p class="arch__cap mono" id="archCap"><span>01</span> / 03</p>
+      </div>
+      <div class="how__txt">
+        <h2 class="h2 how__h">Three steps<br>to being right.</h2>
+        <ol class="hsteps">
+          <li class="ht is-on" data-i="0"><i class="ht__bar"><b></b></i><span class="ht__n mono">01</span><div class="ht__b"><h3>Pick a side</h3><div class="ht__d"><p>Buy Yes or No. The price is the crowd's odds, from 1¢ to 99¢.</p></div></div></li>
+          <li class="ht" data-i="1"><i class="ht__bar"><b></b></i><span class="ht__n mono">02</span><div class="ht__b"><h3>The market decides</h3><div class="ht__d"><p>AI-assisted resolution, with decentralized arbitration as the final word.</p></div></div></li>
+          <li class="ht" data-i="2"><i class="ht__bar"><b></b></i><span class="ht__n mono">03</span><div class="ht__b"><h3>Get paid</h3><div class="ht__d"><p>Every winning share pays $1 in USDC, straight to your wallet.</p></div></div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 STATS: numbers made of molten gold -->
+  <section class="stats" id="stats">
+    <header class="stats__h">
+      <h2 class="h2">The numbers, in public.</h2>
+    </header>
+    <div class="sgrid">
+      <div class="sc"><p class="sc__l mono"><i>01</i>Traders</p><b class="sc__n">262,731</b><svg class="sc__g" viewBox="0 0 200 56" preserveAspectRatio="none" aria-hidden="true"><path class="sc__a"/><path class="sc__p"/></svg><p class="sc__d mono">▲ +18.2% this quarter</p></div>
+      <div class="sc"><p class="sc__l mono"><i>02</i>Live markets</p><b class="sc__n">960</b><svg class="sc__g" viewBox="0 0 200 56" preserveAspectRatio="none" aria-hidden="true"><path class="sc__a"/><path class="sc__p"/></svg><p class="sc__d mono">▲ +64 this week</p></div>
+      <div class="sc"><p class="sc__l mono"><i>03</i>Volume traded</p><b class="sc__n">$9.14B</b><svg class="sc__g" viewBox="0 0 200 56" preserveAspectRatio="none" aria-hidden="true"><path class="sc__a"/><path class="sc__p"/></svg><p class="sc__d mono">▲ +31.5% this quarter</p></div>
+      <div class="sc"><p class="sc__l mono"><i>04</i>Value locked</p><b class="sc__n">$4.58B</b><svg class="sc__g" viewBox="0 0 200 56" preserveAspectRatio="none" aria-hidden="true"><path class="sc__a"/><path class="sc__p"/></svg><p class="sc__d mono">▲ +9.7% this month</p></div>
+    </div>
+    <p class="stats__f mono">LitVM testnet figures. Every trade settles on chain and can be checked by anyone.</p>
+  </section>
+
+  <!-- 7b CONVICTION: what makes the market work -->
+  <section class="conv" id="conviction">
+    <h2 class="h2 conv__h">Beyond predictions,<br>pure conviction.</h2>
+    <div class="conv__g">
+      <article class="cv"><span class="cv__n mono">01</span><h3>Permissionless creation</h3><p>Anyone with the Catalyst badge can launch a market in minutes, with incentives that scale with trading.</p><a class="tlink" href="create.html">Create a market</a></article>
+      <article class="cv"><span class="cv__n mono">02</span><h3>Liquidity that holds</h3><p>An adaptive liquidity algorithm keeps even the most niche markets deep enough to trade.</p><a class="tlink" href="markets.html">Explore markets</a></article>
+      <article class="cv"><span class="cv__n mono">03</span><h3>Fast, fair resolution</h3><p>Markets settle quickly and in the open, with AI assistance and decentralized arbitration as the final word.</p><a class="tlink" href="quick.html">Start predicting</a></article>
+    </div>
+  </section>
+
+  <!-- 7c FAQ -->
+  <section class="faq" id="faq">
+    <div class="faq__l"><h2 class="h2">Questions,<br>answered.</h2><a class="tlink" href="https://midashand-1.gitbook.io/midaspredict/knowledge-base/faqs" target="_blank" rel="noopener">Read the docs</a></div>
+    <div class="faq__r">
+        <details class="fq"><summary><span class="fq__n mono">01</span><span class="fq__q">What is Midas Prediction Market?</span><i class="fq__i" aria-hidden="true"></i></summary><div class="fq__a"><p>Midas is a prediction market built natively on LitVM, the trustless, EVM-compatible Layer-2 for Litecoin. You buy shares in what you believe will happen. If you are right, each share pays $1. If you are wrong, you lose your stake.</p></div></details>
+        <details class="fq"><summary><span class="fq__n mono">02</span><span class="fq__q">How do I start trading on Midas?</span><i class="fq__i" aria-hidden="true"></i></summary><div class="fq__a"><p>Connect a wallet, add USDC or zkLTC on LitVM, open a market and buy Yes or No. The minimum trade is $1, and you can sell at the live price any time before the market resolves.</p></div></details>
+        <details class="fq"><summary><span class="fq__n mono">03</span><span class="fq__q">What is the Midas Catalyst program?</span><i class="fq__i" aria-hidden="true"></i></summary><div class="fq__a"><p>Catalyst is the badge that unlocks market creation. Complete four one-time tasks: a 7-day peck-in streak, joining the community, verifying your X account and a trade challenge. Earn it once and create markets forever.</p></div></details>
+        <details class="fq"><summary><span class="fq__n mono">04</span><span class="fq__q">How are markets resolved?</span><i class="fq__i" aria-hidden="true"></i></summary><div class="fq__a"><p>Most markets resolve automatically from aggregated oracle feeds, with AI assistance. A 24 to 48 hour dispute window follows, with decentralized arbitration as the final word. Once a market is closed, the outcome is permanent.</p></div></details>
+        <details class="fq"><summary><span class="fq__n mono">05</span><span class="fq__q">Can I create my own prediction market?</span><i class="fq__i" aria-hidden="true"></i></summary><div class="fq__a"><p>Yes. With the Catalyst badge you write the question, define outcomes and rules, seed at least $500 of liquidity and set a creator fee from 0 to 2%. You earn a cut of every trade in your market.</p></div></details>
+    </div>
+  </section>
+
+  <!-- 8 CTA -->
+  <section class="cta" id="cta">
+    <div class="cta__img" id="ctaArt">
+      <img class="cta__base" src="img/touch-base.webp" alt="A gold finger touching black stone" loading="lazy">
+      <img class="cta__gold" src="img/touch-full.webp" alt="" loading="lazy">
+      <img class="cta__hot" src="img/touch-full.webp" alt="" loading="lazy">
+    </div>
+    <div class="cta__copy">
+      <h2 class="h2 cta__t">Everything you touch turns to gold.</h2>
+      <a class="btn" href="markets.html"><span class="btn__fill"></span><span class="btn__t">Start predicting</span><svg class="btn__arr" viewBox="0 0 18 18"><path d="M3 9h11M10 4.5L14.5 9 10 13.5"/></svg></a>
+    </div>
+  </section>
+</main>

@@ -1,0 +1,48 @@
+<!--title: Markets · Midas-->
+<!--desc: Every live market on Midas. Trade Yes or No on crypto, sport, politics, the economy and technology, settled on LitVM.-->
+<!--page: markets-->
+<!--bodyclass: app-page-->
+<!--scripts: js/ui.js, js/pages/markets.js-->
+
+<main class="pg" id="top">
+  <header class="ph">
+    <div>
+      <h1 class="ph__t">Markets</h1>
+      <p class="ph__s">If it can be called, it can be traded. Every price is the crowd's probability, and every winning share pays $1.</p>
+    </div>
+    <div class="ph__r">
+      <div class="ph__stat"><b id="mCount">960</b><span class="mono">Live markets</span></div>
+      <div class="ph__stat"><b>$9.14B</b><span class="mono">Traded</span></div>
+    </div>
+  </header>
+
+  <section aria-label="Boosted markets">
+    <div class="sec-t"><h2>Boosted</h2><span class="mono">2× Midas Points on every trade</span></div>
+    <div class="feat" id="feat"></div>
+  </section>
+
+  <section aria-label="All markets">
+    <div class="sec-t"><h2>All markets</h2><span class="mono" id="shown"></span></div>
+    <div class="bar" id="bar">
+      <div class="chips" id="cats"></div>
+      <span class="bar__sp"></span>
+      <div class="sel" id="sort">
+        <button class="sel__b"><span class="lbl">Sort</span><span id="sortL">Trending</span><svg class="chev" viewBox="0 0 10 10"><path d="M2 3.8L5 6.8 8 3.8"/></svg></button>
+        <div class="sel__m">
+          <button data-v="trending" class="is-on">Trending</button><button data-v="new">New</button><button data-v="closing">Closing soon</button><button data-v="d24">Biggest movers</button><button data-v="vol">Total volume</button>
+        </div>
+      </div>
+      <div class="sel" id="filt">
+        <button class="sel__b"><span class="lbl">Filter</span><span id="filtL">Active</span><svg class="chev" viewBox="0 0 10 10"><path d="M2 3.8L5 6.8 8 3.8"/></svg></button>
+        <div class="sel__m">
+          <span class="lbl">Status</span><button data-g="st" data-v="active" class="is-on">Active</button><button data-g="st" data-v="all">All</button>
+          <span class="lbl">Collateral</span><button data-g="tok" data-v="all" class="is-on">Any</button><button data-g="tok" data-v="USDC">USDC</button><button data-g="tok" data-v="zkLTC">zkLTC</button>
+        </div>
+      </div>
+      <label class="swt"><button class="tog" id="onlyMk" role="switch" aria-checked="false"><i></i></button>Bookmarked</label>
+      <label class="srch"><svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg><input id="q" type="search" placeholder="Search markets" autocomplete="off"></label>
+    </div>
+    <div class="grid" id="grid"></div>
+    <p class="count mono" id="more"></p>
+  </section>
+</main>

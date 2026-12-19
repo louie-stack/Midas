@@ -1,0 +1,31 @@
+<!--title: Market · Midas-->
+<!--desc: Trade this market on Midas, the prediction market on LitVM.-->
+<!--page: markets-->
+<!--bodyclass: app-page-->
+<!--scripts: js/ui.js, js/pages/market.js-->
+
+<main class="pg" id="top">
+  <nav class="crumb mono" id="crumb"><a href="markets.html">Markets</a><i>/</i><span>Market</span></nav>
+  <header class="mh" id="mh"></header>
+  <div class="md">
+    <div class="md__main">
+      <dl class="kv panel" id="kv"></dl>
+      <section class="panel ch" id="ch">
+        <div class="ch__h">
+          <div><div class="ch__big" id="chBig"></div><p class="ch__d" id="chD"></p><div class="ch__leg" id="chLeg"></div></div>
+          <div class="seg" id="tf"></div>
+        </div>
+        <div class="ch__svg" id="chSvg"></div>
+      </section>
+      <section class="panel oc" id="oc" hidden></section>
+      <section class="panel ru" id="ru"></section>
+      <section class="panel cn" id="cn"></section>
+      <section class="panel" id="soc">
+        <div class="tabs" id="socTabs"><button class="tab is-on" data-t="cm">Comments<small id="nCm"></small></button><button class="tab" data-t="ho">Holders</button><button class="tab" data-t="ac">Activity</button></div>
+        <div class="tp" id="socP"></div>
+      </section>
+    </div>
+    <aside class="panel tt" id="tt"></aside>
+  </div>
+  <section class="rel" id="rel"><div class="sec-t"><h2 id="relT">More markets</h2><a class="tlink mono" href="markets.html">All markets</a></div><div class="grid" id="relG"></div></section>
+</main>

@@ -45,11 +45,11 @@
   if (!reduce) {
     lenis = new Lenis({ lerp: .09, smoothWheel: true });
     lenis.on('scroll', ScrollTrigger.update);
-    gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0);
+    gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0); window.__lenis = lenis;
   }
   $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
     const id = a.getAttribute('href'); const t = id === '#top' ? 0 : $(id); if (t === null) return;
-    e.preventDefault(); document.body.classList.remove('menu-open'); lenis && lenis.start(); lenis ? lenis.scrollTo(t, { duration: 1.6 }) : (t === 0 ? scrollTo(0, 0) : t.scrollIntoView());
+    e.preventDefault(); lenis ? lenis.scrollTo(t, { duration: 1.6 }) : (t === 0 ? scrollTo(0, 0) : t.scrollIntoView());
   }));
 
   /* ---------- intro: nothing staggers. The page waits (briefly) until the still, the matte and every font are
@@ -75,8 +75,8 @@
   let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
 
   /* ---------- band ---------- */
-  const B = [['Litecoin above $100 in 2026', 'Yes 95¢', 1.2], ['PSV v Ajax over 3.5 goals', 'Over 53¢', -2.1], ['Crypto market cap above $2.5T', 'Yes 86¢', .8],
-    ['Bitcoin · 15 min', 'Up 52¢', 3.4], ['Gold above $4,500 by March', 'Yes 61¢', 1.9], ['Fed cuts rates in January', 'Yes 38¢', -4.2], ['Oil · 15 min', 'Down 49¢', -.6], ['AI model scores 80% on ARC-AGI-2', 'Yes 27¢', 5.1]];
+  const B = [['Litecoin hits $100 in 2026', 'Yes 92¢', 3.2], ['Haaland wins the Ballon d\'Or', 'Yes 65¢', 2.2], ['Crypto market cap hits $2.5T', 'Yes 74¢', 3.1],
+    ['Bitcoin · 15 min', 'Up 52¢', 3.4], ['US starts leaving NATO in 2026', 'Yes 69¢', -1.6], ['GPT-6 before 2027', 'Yes 58¢', -3.5], ['Oil · 24 hours', 'Up 88¢', 1.1], ['DeFi TVL hits $100B', 'Yes 67¢', 1.4], ['Bitcoin dips below $60,000', 'Yes 58¢', -2.4]]
   const spark = up => { let v = .5, d = 'M0 ' + 8; for (let i = 1; i <= 12; i++) { v += (rnd() - (up ? .4 : .6)) * .35; v = Math.max(0, Math.min(1, v)); d += ` L${(i / 12 * 46).toFixed(1)} ${(14 - v * 12).toFixed(1)}`; } return d; };
   const bh = B.map(b => { const up = b[2] >= 0; return `<span class="bi">${b[0]} <span class="bi__p">${b[1]}</span><svg viewBox="0 0 46 16" aria-hidden="true"><path class="${up ? 'up' : 'dn'}" stroke="currentColor" d="${spark(up)}"/></svg><span class="bi__c ${up ? 'up' : 'dn'}">${up ? '▲ +' : '▼ '}${b[2].toFixed(1)}%</span></span>`; }).join('');
   $('#band').innerHTML = bh + bh;
@@ -131,8 +131,10 @@
       const hv = S(.3, .37) * (1 - S(.72, .78));
       head.style.opacity = hv; head.style.filter = `blur(${((1 - S(.3, .37)) * 10).toFixed(1)}px)`; head.style.transform = `scale(${(.96 + .04 * S(.3, .37)).toFixed(4)})`;
       endEl.style.opacity = isM ? S(.9, .95) : S(.955, .962);
+      endEl.style.cursor = parseFloat(endEl.style.opacity) > .5 ? 'pointer' : ''; endEl.style.pointerEvents = parseFloat(endEl.style.opacity) > .5 ? 'auto' : 'none';
       nav.classList.toggle('is-light', p > .28 && p < .9);
     };
+    endEl.addEventListener('click', () => { if (parseFloat(endEl.style.opacity) > .5) location.href = 'quick.html'; });
     const loop = t => { if (!active) return; wheel.render(t / 1000); requestAnimationFrame(loop); };
     ScrollTrigger.create({ trigger: mw, start: 'top top', end: () => '+=' + Math.round(innerHeight * (isM ? 5 : 5.6)), pin: true, scrub: true,
       onUpdate: s => { prog = s.progress; apply(prog); },
@@ -146,11 +148,11 @@
 
   /* ---------- product story ---------- */
   const pts = []; let v = .58;
-  for (let i = 0; i < 90; i++) { const goal = .58 + .37 * Math.pow(i / 89, 1.4); v += (goal - v) * .18 + (rnd() - .5) * .03; pts.push(Math.min(.97, v)); } pts[89] = .95;
+  for (let i = 0; i < 90; i++) { const goal = .58 + .34 * Math.pow(i / 89, 1.4); v += (goal - v) * .18 + (rnd() - .5) * .03; pts.push(Math.min(.95, v)); } pts[89] = .92;
   const xy = (p, i) => [i / 89 * 640, 200 - (p - .3) / .7 * 200];
   const line = pts.map((p, i) => xy(p, i)).map((q, i) => (i ? 'L' : 'M') + q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join(' ');
   $('#chartL').setAttribute('d', line); $('#chartA').setAttribute('d', line + ' L640 200 L0 200 Z');
-  const end = xy(.95, 89); $('#chartDot').setAttribute('cx', end[0]); $('#chartDot').setAttribute('cy', end[1]);
+  const end = xy(.92, 89); $('#chartDot').setAttribute('cx', end[0]); $('#chartDot').setAttribute('cy', end[1]);
   const L = $('#chartL'), len = L.getTotalLength(); L.style.strokeDasharray = len;
   const app = $('#app'), focus = $('#focus');
   const S = { chart: 0, pct: 50, yes: 0, amt: 0, chip: 0, toast: 0 };
@@ -161,7 +163,7 @@
     $('#mkPct').textContent = Math.round(S.pct);
     $('#tkYes').classList.toggle('is-on', S.yes > .5);
     const a = Math.round(S.amt / 10) * 10; $('#amt').textContent = '$' + a;
-    const sh = a / .95; $('#tkSh').textContent = sh.toFixed(2); $('#tkPay').textContent = money(sh);
+    const sh = a / .92; $('#tkSh').textContent = sh.toFixed(2); $('#tkPay').textContent = money(sh);
     $('#chip100').classList.toggle('is-on', S.chip > .5);
     $('#tkBtn').textContent = S.toast > .5 ? 'Position open' : 'Buy Yes';
     gsap.set('#toast', { autoAlpha: S.toast, y: (1 - S.toast) * -10 });
@@ -184,7 +186,7 @@
   };
   if (!isM && !reduce) {
     const tl = gsap.timeline({ defaults: { ease: 'none' }, onUpdate: render });
-    tl.to(S, { chart: 1, pct: 95, duration: 1 })
+    tl.to(S, { chart: 1, pct: 92, duration: 1 })
       .to(S, { yes: 1, duration: .2 }, 1.2)
       .to(S, { amt: 250, chip: 1, duration: .8 }, 1.8)
       .to(S, { toast: 1, duration: .25 }, 2.9)
@@ -195,7 +197,7 @@
         setStep(p < .3 ? 0 : p < .46 ? 1 : p < .76 ? 2 : 3); } });
     setStep(0);
   } else {
-    Object.assign(S, { chart: 1, pct: 95, yes: 1, amt: 250, chip: 1, toast: 0 }); render();
+    Object.assign(S, { chart: 1, pct: 92, yes: 1, amt: 250, chip: 1, toast: 0 }); render();
   }
   render();
 
@@ -244,27 +246,14 @@
   $$('.sc__n, .mk__odds b, .tk__amt b, .t__row b').forEach(tightPunct);
   if (!reduce) { gsap.set('.sc__n', { autoAlpha: 0, y: 24 }); ScrollTrigger.create({ trigger: '.sgrid', start: 'top 82%', once: true, onEnter: () => gsap.to('.sc__n', { autoAlpha: 1, y: 0, duration: 1.2, stagger: .1, ease: 'expo.out' }) }); }
 
-  /* ---------- footer: a live block height ---------- */
-  let blk = 1284551; setInterval(() => { if (document.hidden) return; blk += 1; $('#blk').textContent = blk.toLocaleString('en-US'); }, 2400);
 
-  /* ---------- gold-flood buttons ---------- */
-  const at = (b, e) => { const r = b.getBoundingClientRect(); b.style.setProperty('--x', (e.clientX - r.left) + 'px'); b.style.setProperty('--y', (e.clientY - r.top) + 'px'); b.style.setProperty('--d', Math.hypot(r.width, r.height) * 2.3 + 'px'); };
-  document.addEventListener('pointerover', e => { const b = e.target.closest('.btn'); if (!b || b.contains(e.relatedTarget)) return; at(b, e); b.classList.add('is-in'); });
-  document.addEventListener('pointerout', e => { const b = e.target.closest('.btn'); if (!b || b.contains(e.relatedTarget)) return; at(b, e); b.classList.remove('is-in'); });
 
-  /* ---------- nav: hides on the way down, turns dark over the light section ---------- */
-  const nav = $('#nav'); let ly = 0;
-  const onS = y => { nav.classList.toggle('is-solid', y > 40); if (y > 500 && y > ly + 4) nav.classList.add('is-hidden'); else if (y < ly - 4 || y < 500) nav.classList.remove('is-hidden'); ly = y; };
-  lenis ? lenis.on('scroll', e => onS(e.scroll)) : addEventListener('scroll', () => onS(scrollY), { passive: true });
+  /* ---------- nav: turns dark over the light sections (hide/solid handled by shell.js) ---------- */
+  const nav = $('#nav');
   ScrollTrigger.create({ trigger: '.how--stone', start: 'top 40px', end: () => 'bottom ' + (40 + (isM ? 24 : 40)) + 'px', toggleClass: { targets: nav, className: 'is-light' } });
   if (document.documentElement.classList.contains('no-wheel') || reduce) ScrollTrigger.create({ trigger: '.markets', start: 'top 40px', end: () => 'bottom ' + (40 + (isM ? 24 : 40)) + 'px', toggleClass: { targets: nav, className: 'is-light' } });
 
   ScrollTrigger.sort(); ScrollTrigger.refresh();
-  // phone menu
-  const burger = $('#burger'), menu = $('#menu');
-  const setMenu = on => { document.body.classList.toggle('menu-open', on); burger.setAttribute('aria-expanded', on); menu.setAttribute('aria-hidden', !on); on ? lenis && lenis.stop() : lenis && lenis.start(); };
-  burger.addEventListener('click', () => setMenu(!document.body.classList.contains('menu-open')));
-  $$('a', menu).forEach(a => a.addEventListener('click', () => setMenu(false)));
 
   addEventListener('load', () => { ScrollTrigger.sort(); ScrollTrigger.refresh(); });
 })();

@@ -1,0 +1,70 @@
+<!--title: Create a market · Midas-->
+<!--desc: Launch your own prediction market on Midas. Write the question, set the rules, seed liquidity and earn a fee on every trade.-->
+<!--page: create-->
+<!--bodyclass: app-page-->
+<!--scripts: js/ui.js, js/catalyst.js, js/pages/create.js-->
+
+<main class="pg" id="top">
+  <header class="ph">
+    <div>
+      <h1 class="ph__t">Create a market</h1>
+      <p class="ph__s">Pose a question, define the outcomes, seed liquidity and set your fee. When people trade your market, you earn a cut of every trade.</p>
+    </div>
+  </header>
+  <div class="cr">
+    <form class="cr__f" id="f" novalidate>
+      <p class="note"><i></i><span><b>Testnet hours.</b> Market creation pauses at weekends (UTC) and resumes Monday 00:00 UTC. On mainnet it runs around the clock.</span></p>
+
+      <section class="fs"><div class="fs__h"><span class="mono">01</span><h2>The question</h2><p>Specific, dated and checkable. "Will Bitcoin moon?" is not a market.</p></div>
+        <div class="fs__b">
+          <div class="fld"><label for="fq">Question</label><input class="inp inp--q" id="fq" maxlength="120" placeholder="Will Litecoin close above $120 on 31 March 2027?"><span class="hint" id="fqH">0 / 120</span></div>
+          <div class="r2">
+            <div class="fld"><label for="fc">Category</label><select class="inp" id="fc"><option>Crypto</option><option>Sports</option><option>Political</option><option>Economy</option><option>Technology</option><option>Culture</option></select></div>
+            <div class="fld"><label for="fimg">Cover image</label><select class="inp" id="fimg"><option value="img/t-ltc.webp">Litecoin</option><option value="img/c-a.webp">Coin and hand</option><option value="img/t-vault.webp">Vault</option><option value="img/t-stadium.webp">Stadium</option><option value="img/t-columns.webp">Columns</option><option value="img/t-chip.webp">Chip</option><option value="img/t-oil.webp">Oil</option><option value="img/t-ballot.webp">Ballot</option></select></div>
+          </div>
+        </div></section>
+
+      <section class="fs"><div class="fs__h"><span class="mono">02</span><h2>Outcomes</h2><p>Only one can be true, and one must be.</p></div>
+        <div class="fs__b">
+          <div class="seg" id="ftype" style="align-self:flex-start"><button type="button" data-v="bin" class="is-on">Yes / No</button><button type="button" data-v="multi">Multiple outcomes</button></div>
+          <div class="ocl" id="ocl" hidden></div>
+          <button type="button" class="addo" id="addo" hidden>+ Add outcome</button>
+        </div></section>
+
+      <section class="fs"><div class="fs__h"><span class="mono">03</span><h2>Observation window</h2><p>Bound both ends. Data from before the start does not count unless your rules say so.</p></div>
+        <div class="fs__b">
+          <div class="r2"><div class="fld"><label for="fs">Starts (UTC)</label><input class="inp" id="fs" type="datetime-local"></div><div class="fld"><label for="fe">Ends (UTC)</label><input class="inp" id="fe" type="datetime-local"></div></div>
+          <span class="hint" id="feH"></span>
+        </div></section>
+
+      <section class="fs"><div class="fs__h"><span class="mono">04</span><h2>Resolution</h2><p>Two or three public sources, and rules that answer every edge case.</p></div>
+        <div class="fs__b">
+          <div class="fld"><label for="fsrc">Resolution sources</label><input class="inp" id="fsrc" placeholder="Binance LTC/USDT daily close, Coinbase LTC/USD as backup"></div>
+          <div class="fld"><label for="fr">Rules</label><textarea class="inp" id="fr" placeholder="Yes if the LTC/USD daily candle on Binance closes above $120.00 at 00:00 UTC on 1 April 2027. Wicks do not count. If Binance is unavailable, Coinbase is used."></textarea></div>
+          <div class="fld"><span class="lbl">Your rules cover</span><div class="chk" id="chk">
+            <label><input type="checkbox">What triggers each outcome</label><label><input type="checkbox">The definitive source</label><label><input type="checkbox">Time zone and deadline</label>
+            <label><input type="checkbox">Start and end of the window</label><label><input type="checkbox">Cancelled or delayed events</label><label><input type="checkbox">Edge cases like wicks and recounts</label></div></div>
+          <div class="fld"><label for="fn">Creator notes</label><textarea class="inp" id="fn" style="min-height:80px" placeholder="Why this market matters, in a line or two."></textarea></div>
+        </div></section>
+
+      <section class="fs"><div class="fs__h"><span class="mono">05</span><h2>Liquidity and fee</h2><p>Seed at least $500. You earn points equal to your seed, doubled if boosted.</p></div>
+        <div class="fs__b">
+          <div class="fld"><label for="fl">Seed liquidity</label><div class="tt__amt"><div class="tt__row"><span class="tt__tok"><span class="tok">$</span>USDC</span><input class="tt__val" id="fl" inputmode="decimal" value="500"></div></div>
+            <input class="rng" id="flr" type="range" min="500" max="10000" step="100" value="500"><span class="hint" id="flH"></span></div>
+          <div class="fld"><span class="lbl">Creator fee</span><div class="seg" id="ffee" style="align-self:flex-start"><button type="button" data-v="0">0%</button><button type="button" data-v="0.5">0.5%</button><button type="button" data-v="1" class="is-on">1%</button><button type="button" data-v="1.5">1.5%</button><button type="button" data-v="2">2%</button></div>
+            <span class="hint" id="ffH">Balanced. A good place to start.</span></div>
+        </div></section>
+    </form>
+
+    <aside class="cr__side">
+      <p class="mono lbl">Preview</p>
+      <div id="pv"></div>
+      <section class="panel cr__sum">
+        <dl id="sum"></dl>
+        <div id="launch"></div>
+        <p class="cr__why" id="why"></p>
+      </section>
+      <section class="panel tile" id="cat"></section>
+    </aside>
+  </div>
+</main>

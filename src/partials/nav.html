@@ -1,0 +1,56 @@
+<header class="nav" id="nav">
+  <a class="brand" href="index.html" aria-label="Midas home"><svg class="brand__mk" aria-hidden="true"><use href="#mk"/></svg><svg class="brand__wm" aria-hidden="true"><use href="#wm"/></svg></a>
+  <nav class="nav__links" aria-label="Primary">
+    <a class="nl" href="index.html" data-nav="home">Home</a>
+    <div class="dd" data-nav="markets">
+      <button class="nl dd__t" aria-expanded="false">Markets<svg class="chev" viewBox="0 0 10 10"><path d="M2 3.8L5 6.8 8 3.8"/></svg></button>
+      <div class="dd__p" role="menu">
+        <a class="dd__i" href="markets.html" data-nav="markets"><span class="dd__n mono">01</span><span><b>Standard</b><small>Yes or No on crypto, sport, politics and more</small></span></a>
+        <a class="dd__i" href="quick.html" data-nav="quick"><span class="dd__n mono">02</span><span><b>Quick</b><small>Up or down, in rounds from 5 minutes to a day</small></span></a>
+        <a class="dd__i" href="create.html" data-nav="create"><span class="dd__n mono">03</span><span><b>Create a market</b><small>Launch your own with the Catalyst badge</small></span></a>
+      </div>
+    </div>
+    <div class="dd" data-nav="rewards">
+      <button class="nl dd__t" aria-expanded="false">Rewards<svg class="chev" viewBox="0 0 10 10"><path d="M2 3.8L5 6.8 8 3.8"/></svg></button>
+      <div class="dd__p" role="menu">
+        <a class="dd__i" href="points.html" data-nav="points"><span class="dd__n mono">01</span><span><b>Points</b><small>Every trade earns a share of the monthly fee pool</small></span></a>
+        <a class="dd__i" href="leaderboard.html" data-nav="leaderboard"><span class="dd__n mono">02</span><span><b>Leaderboard</b><small>The sharpest predictors this epoch</small></span></a>
+      </div>
+    </div>
+    <div class="dd dd--more" data-nav="more">
+      <button class="nl dd__t" aria-expanded="false">More<svg class="chev" viewBox="0 0 10 10"><path d="M2 3.8L5 6.8 8 3.8"/></svg></button>
+      <div class="dd__p dd__p--list" role="menu">
+        <p class="dd__h mono">Account</p>
+        <a class="dd__l" href="profile.html" data-nav="profile">Portfolio</a>
+        <button class="dd__l" data-open="settings">Settings</button>
+        <p class="dd__h mono">Testnet</p>
+        <button class="dd__l" data-faucet="USDC">Faucet USDC</button>
+        <button class="dd__l" data-faucet="zkLTC">Faucet zkLTC</button>
+        <p class="dd__h mono">Learn</p>
+        <a class="dd__l" href="https://midashand-1.gitbook.io/midaspredict/" target="_blank" rel="noopener">Docs<svg class="ext" viewBox="0 0 10 10"><path d="M3 7L7 3M3.8 3H7v3.2"/></svg></a>
+        <a class="dd__l" href="https://iq.wiki/wiki/midaspredict" target="_blank" rel="noopener">IQ.wiki<svg class="ext" viewBox="0 0 10 10"><path d="M3 7L7 3M3.8 3H7v3.2"/></svg></a>
+      </div>
+    </div>
+  </nav>
+  <div class="nav__end">
+    <span class="mono nav__net"><i></i>LitVM testnet</span>
+    <button class="btn btn--sm wbtn" data-wallet><span class="btn__fill"></span><span class="btn__t">Connect wallet</span></button>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><i></i><i></i></button>
+  </div>
+</header>
+
+<div class="menu" id="menu" aria-hidden="true">
+  <nav class="menu__links">
+    <a href="index.html"><span class="mono">01</span>Home</a>
+    <a href="markets.html"><span class="mono">02</span>Markets</a>
+    <a href="quick.html"><span class="mono">03</span>Quick markets</a>
+    <a href="points.html"><span class="mono">04</span>Points</a>
+    <a href="leaderboard.html"><span class="mono">05</span>Leaderboard</a>
+    <a href="profile.html"><span class="mono">06</span>Portfolio</a>
+  </nav>
+  <div class="menu__more">
+    <a href="create.html">Create a market</a><button data-open="settings">Settings</button><button data-faucet="USDC">Faucet USDC</button><button data-faucet="zkLTC">Faucet zkLTC</button>
+    <a href="https://midashand-1.gitbook.io/midaspredict/" target="_blank" rel="noopener">Docs</a><a href="https://iq.wiki/wiki/midaspredict" target="_blank" rel="noopener">IQ.wiki</a>
+  </div>
+  <div class="menu__end"><p class="menu__foot mono"><i></i>LitVM testnet</p><button class="btn btn--sm" data-wallet><span class="btn__fill"></span><span class="btn__t">Connect wallet</span></button></div>
+</div>

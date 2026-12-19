@@ -1,0 +1,71 @@
+<!--title: Points · Midas-->
+<!--desc: Every trade on Midas earns Midas Points, and every month a share of real trading fees is paid out to the people who earned them.-->
+<!--page: points-->
+<!--bodyclass: app-page-->
+<!--scripts: js/ui.js, js/catalyst.js, js/pages/points.js-->
+
+<main class="pg" id="top">
+  <header class="ph">
+    <div>
+      <h1 class="ph__t">Midas Points</h1>
+      <p class="ph__s">Every $1 you trade earns 1 point. At the end of each month, a pool of real trading fees is shared out in proportion to the points you earned.</p>
+    </div>
+    <div class="ph__r">
+      <div class="ph__stat"><b id="epLeft"></b><span class="mono" id="epName">Epoch closes</span></div>
+    </div>
+  </header>
+
+  <div id="me"></div>
+
+  <div class="dash" style="margin-top:16px">
+    <section class="panel tile tile--gold c5" data-rv>
+      <p class="tile__l mono"><span>Points reward pool</span><span>This epoch</span></p>
+      <div class="tile__n" id="pool">$515,240</div>
+      <p class="tile__d">0.125% of every trade flows into the pool. It is paid out automatically when the epoch closes.</p>
+      <div style="margin-top:26px;border-top:1px solid var(--line);padding-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:16px">
+        <div><p class="mono lbl" style="margin-bottom:8px">Points issued</p><b style="font:300 24px/1 var(--num);letter-spacing:-.02em" id="issued">418.6M</b></div>
+        <div><p class="mono lbl" style="margin-bottom:8px">Epoch volume</p><b style="font:300 24px/1 var(--num);letter-spacing:-.02em">$412.2M</b></div>
+      </div>
+    </section>
+    <section class="panel tile c7" data-rv>
+      <p class="tile__l mono"><span>Daily peck-in</span><span id="stkL"></span></p>
+      <div class="streak" id="streak"></div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
+        <p class="tile__d" style="margin:0;max-width:30em">+1 point a day, with bonuses at 7, 14 and 30 days. Seven in a row also counts toward your Catalyst badge.</p>
+        <div id="peckB"></div>
+      </div>
+    </section>
+
+    <section class="panel tile c7" data-rv>
+      <div class="sec-t"><h2>How you earn</h2><span class="mono">Points sources</span></div>
+      <div class="tbl-wrap"><table class="tbl src"><thead><tr><th>Source</th><th>Rate</th><th>Notes</th></tr></thead><tbody>
+        <tr><td>Trading volume</td><td>1 MP per $1</td><td>The main engine. No cap.</td></tr>
+        <tr><td>Boosted markets</td><td>2× MP</td><td>Same fee, double points</td></tr>
+        <tr><td>Creating a market</td><td>= seed amount</td><td>$500 seed earns 500 MP</td></tr>
+        <tr><td>Correct resolution</td><td>+100 MP</td><td>Once per resolution</td></tr>
+        <tr><td>Wrong resolution</td><td>−500 MP</td><td>Keeps disputes honest</td></tr>
+        <tr><td>Daily peck-in</td><td>+1 MP a day</td><td>Bonuses at 7, 14, 30 days</td></tr>
+        <tr><td>Referrals</td><td>10% · 1% · 0.1%</td><td>Three tiers, minted on top</td></tr>
+        <tr><td>Quests</td><td>+2 to +30 MP</td><td>Launching in phases</td></tr>
+      </tbody></table></div>
+    </section>
+    <section class="panel tile c5" data-rv id="refP">
+      <div class="sec-t"><h2>Refer friends</h2><span class="mono">3 tiers</span></div>
+      <p class="tile__d" style="margin:0 0 14px">Earn bonus points and cash from the referral pool every time the people you invite trade. Links switch on after your first $10 deposit.</p>
+      <div class="ref"><code id="refL">midashand.xyz/r/connect-wallet</code><button class="btn btn--xs btn--ghost" id="refC"><span class="btn__fill"></span><span class="btn__t">Copy</span></button></div>
+      <div class="tiers"><div><span class="mono">Tier 1</span><b>10%</b><p>of their points</p></div><div><span class="mono">Tier 2</span><b>1%</b><p>of who they invite</p></div><div><span class="mono">Tier 3</span><b>0.1%</b><p>one level more</p></div></div>
+    </section>
+
+    <section class="panel tile c12" data-rv>
+      <div class="sec-t"><h2>How the payout works</h2><span class="mono">Monthly epochs</span></div>
+      <div class="ep">
+        <div><span class="mono">01</span><b>Snapshot</b><p>At month end, total points and the pool are frozen.</p></div>
+        <div><span class="mono">02</span><b>Calculate</b><p>Your share is your points divided by all points.</p></div>
+        <div><span class="mono">03</span><b>Distribute</b><p>Your reward is your share of the pool.</p></div>
+        <div><span class="mono">04</span><b>Credit</b><p>Funds land in your balance automatically.</p></div>
+        <div><span class="mono">05</span><b>Reset</b><p>A new epoch starts. Lifetime stats are kept.</p></div>
+      </div>
+      <p class="tile__d" style="margin-top:26px">Example: earn 200,000 of 10,000,000 points in a month with a $12,500 pool, and your share is 2%, or $250. Testnet trading counts toward Catalyst and the Founder Program; only mainnet volume earns points.</p>
+    </section>
+  </div>
+</main>

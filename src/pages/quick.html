@@ -1,0 +1,25 @@
+<!--title: Quick markets · Midas-->
+<!--desc: Up or down on Bitcoin, Litecoin, gold, silver and oil, in rounds from 5 minutes to a day. Settled automatically on LitVM.-->
+<!--page: quick-->
+<!--bodyclass: app-page-->
+<!--scripts: js/ui.js, js/pages/quick.js-->
+
+<main class="pg" id="top">
+  <header class="ph">
+    <div>
+      <h1 class="ph__t">Quick markets</h1>
+      <p class="ph__s">Up or down. Call the next move on Bitcoin, Litecoin, gold, silver and oil, in rounds from five minutes to a day. A new round opens the moment one closes.</p>
+    </div>
+    <div class="ph__r">
+      <div class="ph__stat"><b id="qLive">25</b><span class="mono">Live rounds</span></div>
+    </div>
+  </header>
+  <div class="bar" id="bar">
+    <div class="chips" id="assets"></div>
+    <span class="bar__sp"></span>
+    <div class="seg" id="frames"></div>
+    <label class="swt"><button class="tog" id="onlyMk" role="switch" aria-checked="false"><i></i></button>Bookmarked</label>
+  </div>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="qg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a6a2f"/><stop offset=".5" stop-color="#f6e3ae"/><stop offset="1" stop-color="#d8b468"/></linearGradient></defs></svg>
+  <div class="qgrid" id="qgrid"></div>
+</main>

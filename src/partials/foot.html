@@ -1,0 +1,27 @@
+<footer class="foot">
+  <div class="foot__main">
+    <div class="foot__id">
+      <a class="foot__lock" href="index.html" aria-label="Midas home"><svg class="foot__mk" aria-hidden="true"><use href="#mk"/></svg><svg class="foot__wm" aria-hidden="true"><use href="#wm"/></svg></a>
+      <p class="foot__tag">The prediction market on LitVM.<br>Call it right. Get paid in USDC.</p>
+      <form class="foot__form" onsubmit="event.preventDefault(); this.classList.add('is-done');">
+        <label class="mono" for="fmail">New markets, first</label>
+        <div class="foot__field"><input id="fmail" type="email" placeholder="you@domain.com" autocomplete="email" required><button type="submit" aria-label="Join"><svg viewBox="0 0 18 18"><path d="M3 9h11M10 4.5L14.5 9 10 13.5"/></svg></button></div>
+        <p class="foot__ok mono">You're on the list.</p>
+      </form>
+    </div>
+    <nav class="foot__cols" aria-label="Footer">
+      <div><p class="mono">Markets</p><a href="markets.html">Standard</a><a href="quick.html">Quick</a><a href="create.html">Create a market</a></div>
+      <div><p class="mono">Rewards</p><a href="points.html">Points</a><a href="leaderboard.html">Leaderboard</a><a href="profile.html">Portfolio</a></div>
+      <div><p class="mono">Learn</p><a href="https://midashand-1.gitbook.io/midaspredict/" target="_blank" rel="noopener">Docs</a><a href="index.html#faq">FAQ</a><a href="https://iq.wiki/wiki/midaspredict" target="_blank" rel="noopener">IQ.wiki</a></div>
+      <div><p class="mono">Community</p><a href="https://x.com/MidasHandxyz" target="_blank" rel="noopener">X</a><a href="https://t.me/midashandxyz" target="_blank" rel="noopener">Telegram</a></div>
+    </nav>
+  </div>
+  <div class="foot__bot">
+    <p class="foot__net mono"><i></i>LitVM testnet<span>Block <b id="blk">1,284,551</b></span><span>Finality 0.4s</span></p>
+    <a class="foot__built" href="https://litvm.com/" target="_blank" rel="noopener"><span class="mono">Built on</span>{{litvm}}</a>
+  </div>
+  <div class="foot__legal">
+    <p>© 2026 Midas Prediction. Prediction markets carry risk; trade only what you can afford to lose. Not available in restricted regions.</p>
+    <p class="mono"><a href="https://midashand-1.gitbook.io/midaspredict/legal/terms-of-service" target="_blank" rel="noopener">Terms</a><a href="https://midashand-1.gitbook.io/midaspredict/legal/privacy-policy" target="_blank" rel="noopener">Privacy</a><a href="https://midashand-1.gitbook.io/midaspredict/legal/risks" target="_blank" rel="noopener">Risks</a></p>
+  </div>
+</footer>

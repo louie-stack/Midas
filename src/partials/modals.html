@@ -1,0 +1,50 @@
+<div class="scrim" id="scrim" hidden></div>
+
+<div class="modal" id="m-wallet" role="dialog" aria-modal="true" aria-labelledby="mwT" hidden>
+  <button class="modal__x" data-close aria-label="Close"><svg viewBox="0 0 14 14"><path d="M3 3l8 8M11 3l-8 8"/></svg></button>
+  <p class="mono modal__k">LitVM testnet</p>
+  <h2 class="modal__t" id="mwT">Connect a wallet</h2>
+  <div class="wl" id="wlList">
+    <button class="wl__i" data-w="MetaMask"><span class="wl__m">M</span><b>MetaMask</b><span class="mono">Browser</span></button>
+    <button class="wl__i" data-w="Rabby"><span class="wl__m">R</span><b>Rabby</b><span class="mono">Browser</span></button>
+    <button class="wl__i" data-w="Coinbase Wallet"><span class="wl__m">C</span><b>Coinbase Wallet</b><span class="mono">Mobile</span></button>
+    <button class="wl__i" data-w="WalletConnect"><span class="wl__m">W</span><b>WalletConnect</b><span class="mono">QR code</span></button>
+  </div>
+  <div class="wl__busy" id="wlBusy" hidden><span class="spin"></span><p>Waiting for <b id="wlName">wallet</b></p><p class="mono">Approve the connection in your wallet</p></div>
+  <p class="modal__f">By connecting you agree to the <a href="https://midashand-1.gitbook.io/midaspredict/legal/terms-of-service" target="_blank" rel="noopener">Terms</a>. New to wallets? <a href="https://midashand-1.gitbook.io/midaspredict/" target="_blank" rel="noopener">Read the guide</a>.</p>
+</div>
+
+<div class="modal" id="m-account" role="dialog" aria-modal="true" aria-labelledby="maT" hidden>
+  <button class="modal__x" data-close aria-label="Close"><svg viewBox="0 0 14 14"><path d="M3 3l8 8M11 3l-8 8"/></svg></button>
+  <div class="acct"><span class="av av--lg" data-av></span><div><h2 class="modal__t" id="maT" data-addr>0x</h2><p class="mono" data-wname>Connected</p></div></div>
+  <dl class="acct__bal"><div><dt class="mono">USDC</dt><dd data-bal="USDC">0.00</dd></div><div><dt class="mono">zkLTC</dt><dd data-bal="zkLTC">0.0000</dd></div></dl>
+  <div class="acct__a">
+    <a class="btn btn--sm btn--ghost" href="profile.html"><span class="btn__fill"></span><span class="btn__t">Portfolio</span></a>
+    <button class="btn btn--sm btn--ghost" data-copy><span class="btn__fill"></span><span class="btn__t">Copy address</span></button>
+    <button class="btn btn--sm btn--ghost" data-disconnect><span class="btn__fill"></span><span class="btn__t">Disconnect</span></button>
+  </div>
+</div>
+
+<div class="modal" id="m-settings" role="dialog" aria-modal="true" aria-labelledby="msT" hidden>
+  <button class="modal__x" data-close aria-label="Close"><svg viewBox="0 0 14 14"><path d="M3 3l8 8M11 3l-8 8"/></svg></button>
+  <p class="mono modal__k">Preferences</p>
+  <h2 class="modal__t" id="msT">Settings</h2>
+  <div class="set">
+    <div class="set__r"><div><b>Show odds as</b><p>Probability or share price</p></div><div class="seg" data-set="odds"><button data-v="pct">74%</button><button data-v="cents">74¢</button></div></div>
+    <div class="set__r"><div><b>Slippage tolerance</b><p>Trades fail if the price moves more than this</p></div><div class="seg" data-set="slip"><button data-v="0.5">0.5%</button><button data-v="1">1%</button><button data-v="2">2%</button></div></div>
+    <div class="set__r"><div><b>Default collateral</b><p>Used when a market accepts both</p></div><div class="seg" data-set="token"><button data-v="USDC">USDC</button><button data-v="zkLTC">zkLTC</button></div></div>
+    <div class="set__r"><div><b>Resolution alerts</b><p>When a market you hold resolves</p></div><button class="tog" data-set="alerts" role="switch"><i></i></button></div>
+    <div class="set__r"><div><b>Reduce motion</b><p>Fewer animations across Midas</p></div><button class="tog" data-set="calm" role="switch"><i></i></button></div>
+  </div>
+</div>
+
+<div class="modal" id="m-faucet" role="dialog" aria-modal="true" aria-labelledby="mfT" hidden>
+  <button class="modal__x" data-close aria-label="Close"><svg viewBox="0 0 14 14"><path d="M3 3l8 8M11 3l-8 8"/></svg></button>
+  <p class="mono modal__k">Testnet faucet</p>
+  <h2 class="modal__t" id="mfT">Get test <span data-ftok>USDC</span></h2>
+  <p class="modal__p">Free test tokens for trading on LitVM testnet. They have no value and reset at mainnet.</p>
+  <div class="fc"><span class="mono">You receive</span><b><span data-famt>1,000</span> <span data-ftok>USDC</span></b><span class="mono fc__cd" data-fcd>Once every 24 hours</span></div>
+  <button class="btn fbtn" data-claim><span class="btn__fill"></span><span class="btn__t">Claim</span></button>
+</div>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>

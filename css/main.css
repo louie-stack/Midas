@@ -70,8 +70,8 @@ body::after { content: ''; position: fixed; inset: 0; z-index: 80; pointer-event
 .brand__mk { height: 36px; width: 31.8px; }
 .brand__wm { height: 14px; width: 75.9px; }
 .nav__links { position: relative; display: flex; gap: 36px; }
-.nav__links a { font: 500 14px/1 var(--sans); color: var(--mute); transition: color .4s; }
-.nav__links a:hover { color: var(--bone); }
+.nav__links > a { font: 500 14px/1 var(--sans); color: var(--mute); transition: color .4s; }
+.nav__links > a:hover { color: var(--bone); }
 .nav__end { position: relative; justify-self: end; display: flex; align-items: center; gap: 26px; }
 .burger { display: none; position: relative; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line2); }
 .burger i { position: absolute; left: 13px; right: 13px; height: 1.5px; background: currentColor; transition: transform .6s var(--ease); }
@@ -90,7 +90,7 @@ body::after { content: ''; position: fixed; inset: 0; z-index: 80; pointer-event
 .nav__net { display: inline-flex; align-items: center; gap: 9px; color: var(--mute); }
 .nav__net i { width: 6px; height: 6px; border-radius: 50%; background: var(--yes); box-shadow: 0 0 10px var(--yes); }
 .nav.is-light { color: var(--pink); }
-.nav.is-light .nav__links a, .nav.is-light .nav__net { color: var(--pmute); }
+.nav.is-light .nav__links > a, .nav.is-light .nav__net { color: var(--pmute); }
 .nav.is-light::before { background: linear-gradient(rgba(235, 228, 214, .97) 45%, transparent); }
 .nav.is-light .btn { color: var(--pink); }
 .nav.is-light .brand { color: var(--pink); --fa: url(#laD); --fb: url(#lbD); --ag: url(#agD); --wmg: #a9843f; }

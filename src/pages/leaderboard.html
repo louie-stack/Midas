@@ -1,0 +1,29 @@
+<!--title: Leaderboard · Midas-->
+<!--desc: The sharpest predictors on Midas, ranked by profit, volume, referrals and points.-->
+<!--page: leaderboard-->
+<!--bodyclass: app-page-->
+<!--scripts: js/ui.js, js/pages/leaderboard.js-->
+
+<main class="pg lb" id="top">
+  <header class="ph">
+    <div>
+      <h1 class="ph__t">Leaderboard</h1>
+      <p class="ph__s">The sharpest predictors on Midas. Points reset each monthly epoch, and the fee pool is shared by everyone who earned them.</p>
+    </div>
+    <div class="ph__r">
+      <div class="ph__stat"><b id="epLeft"></b><span class="mono">Epoch closes</span></div>
+    </div>
+  </header>
+  <div class="bar">
+    <div class="chips" id="by">
+      <button class="chip is-on" data-v="pnl">Profit</button><button class="chip" data-v="volume">Volume</button><button class="chip" data-v="refs">Referrals</button><button class="chip" data-v="points">Points</button>
+    </div>
+    <span class="bar__sp"></span>
+    <div class="seg" id="per"><button data-v="epoch" class="is-on">This epoch</button><button data-v="all">All time</button></div>
+  </div>
+  <div class="pod" id="pod"></div>
+  <section class="panel" style="padding:8px 26px 10px">
+    <div class="tbl-wrap"><table class="tbl" id="tb"><thead><tr><th>Rank</th><th>Trader</th><th data-k="pnl">Profit</th><th data-k="volume">Volume</th><th data-k="preds">Predictions</th><th data-k="refs">Referrals</th><th data-k="points">Points</th></tr></thead><tbody></tbody></table></div>
+  </section>
+  <p class="count mono" id="you"></p>
+</main>
