@@ -53,7 +53,7 @@ window.UI = (() => {
       const rows = m.outcomes.slice(0, 2).map(([n, v], i) => `<a class="mo" href="${url}&o=${i}"><span class="mo__n">${esc(n)}</span><span class="mo__p">${pctHtml(v)}</span><span class="mo__b"><i style="--p:${(v / 100).toFixed(2)}"></i></span><span class="mo__y">Yes</span></a>`).join('');
       body = `<div class="mc__multi">${rows}<a class="mo__more" href="${url}">${m.outcomes.length - 2 > 0 ? '+' + (m.outcomes.length - 2) + ' more outcome' + (m.outcomes.length - 2 > 1 ? 's' : '') : 'View market'}</a></div>`;
     } else {
-      body = `<div class="mc__odds"><span class="mc__p">${pctHtml(p)}<em>chance</em></span>${m.d24 ? `<span class="dl ${m.d24 >= 0 ? 'up' : 'dn'}">${m.d24 >= 0 ? '\u25b2' : '\u25bc'} ${Math.abs(m.d24).toFixed(1)}</span>` : ''}</div>
+      body = `<div class="mc__odds"><span class="mc__p">${pctHtml(p)}<em>${S.set.odds === 'cents' ? 'per Yes share' : 'chance'}</em></span>${m.d24 ? `<span class="dl ${m.d24 >= 0 ? 'up' : 'dn'}">${m.d24 >= 0 ? '\u25b2' : '\u25bc'} ${Math.abs(m.d24).toFixed(1)}</span>` : ''}</div>
         <div class="mc__bar"><i style="--p:${(p / 100).toFixed(3)}"></i></div>
         <div class="mc__btns"><a class="yn yn--y" href="${url}&side=yes">Yes <b>${cents(p)}</b></a><a class="yn yn--n" href="${url}&side=no">No <b>${cents(100 - p)}</b></a></div>`;
     }
@@ -97,7 +97,7 @@ window.UI = (() => {
         <div class="mc__btns"><a class="yn yn--y" href="${url}&side=yes">Yes <b>${cents(p)}</b></a><a class="yn yn--n" href="${url}&side=no">No <b>${cents(100 - p)}</b></a></div>
       </div>
       <div class="mc--f__r">
-        <div class="mc--f__k"><span class="mc__p">${pctHtml(p)}<em>chance</em></span>${m.d24 ? `<span class="dl ${up ? 'up' : 'dn'}">${up ? '\u25b2' : '\u25bc'} ${Math.abs(m.d24).toFixed(1)} this week</span>` : ''}</div>
+        <div class="mc--f__k"><span class="mc__p">${pctHtml(p)}<em>${S.set.odds === 'cents' ? 'per Yes share' : 'chance'}</em></span>${m.d24 ? `<span class="dl ${up ? 'up' : 'dn'}">${up ? '\u25b2' : '\u25bc'} ${Math.abs(m.d24).toFixed(1)} this week</span>` : ''}</div>
         <svg class="mc--f__c" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="fg-${m.id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2bf74" stop-opacity=".22"/><stop offset="1" stop-color="#e2bf74" stop-opacity="0"/></linearGradient></defs>
           <path d="${sp.area}" fill="url(#fg-${m.id})"/><path d="${sp.line}" fill="none" stroke="#e2bf74" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg>
         <p class="mc--f__x"><span>7 days ago</span><span>Now</span></p>
@@ -184,7 +184,7 @@ window.UI = (() => {
   const nameAv = n => { const s = n.replace(/[^A-Za-z0-9]/g, ''); return (s.slice(0, 2) || 'MI').toUpperCase(); };
   const ago = mins => mins < 1 ? 'just now' : mins < 60 ? Math.round(mins) + 'm ago' : mins < 1440 ? Math.round(mins / 60) + 'h ago' : Math.round(mins / 1440) + 'd ago';
 
-  const tight = (root = document) => $$('.ch__big, .tile__n, .pd__pnl, .ph__stat b, .mc__p, .qc__cd, .fc b, .acct__bal dd, .tt__win b', root).forEach(el => {
+  const tight = (root = document) => $$('.sx__c b, .lock__t b, .ch__big, .tile__n, .pd__pnl, .ph__stat b, .mc__p, .qc__cd, .fc b, .acct__bal dd, .tt__win b', root).forEach(el => {
     if (el.dataset.tight === el.textContent) return; el.innerHTML = el.innerHTML.replace(/([,.])(?=\d)/g, '<span class="pn">$1</span>'); el.dataset.tight = el.textContent; });
   new MutationObserver(() => { cancelAnimationFrame(tight.r); tight.r = requestAnimationFrame(() => tight()); }).observe(document.body, { childList: true, subtree: true, characterData: true });
 
