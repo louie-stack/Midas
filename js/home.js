@@ -87,6 +87,7 @@
     const quick = cur === 'quick', L = lists[cur]().slice(0, innerWidth <= 860 ? 4 : 6);
     grid.innerHTML = L.map(x => quick ? UI.qcard(x) : UI.card(x)).join('');
     if (quick) UI.qtick(grid);
+    const more = $('.hx__more .btn'); more.href = quick ? 'quick.html' : 'markets.html'; $('.btn__t', more).textContent = quick ? 'View all quick markets' : 'View all 960 markets';
     if (!reduce) gsap.fromTo(grid.children, { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, duration: .7, ease: 'expo.out', stagger: .04 });
   };
   $$('#homeTabs button').forEach(b => b.addEventListener('click', () => {

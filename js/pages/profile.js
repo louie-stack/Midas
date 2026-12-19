@@ -30,7 +30,7 @@
     const pos = S.pos;
     if (tab === 'pos') {
       $('#tp').innerHTML = pos.length ? `<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Market</th><th>Side</th><th>Shares</th><th>Avg</th><th>Now</th><th>Value</th></tr></thead><tbody>${pos.map(p => { const now = markPx(p), v = p.shares * now, g = v - p.cost;
-        return `<tr><td><span class="pos__q"><img src="${p.img}" alt=""><a href="market.html?m=${p.id}">${UI.esc(p.q)}</a></span></td><td><span class="side side--${p.kind === 'multi' ? 'o' : p.side}">${UI.esc(p.label)}</span></td><td class="num">${M.num(p.shares, 2)}</td><td class="num">${UI.cents(p.avg * 100)}</td><td class="num">${UI.cents(now * 100)}</td>
+        return `<tr><td><span class="pos__q">${UI.glyph(M.byId(p.id) || { q: p.q, ticker: (M.quick.find(x => x.id === p.id) ? M.asset(M.quick.find(x => x.id === p.id).asset).sym : '') })}<a href="market.html?m=${p.id}">${UI.esc(p.q)}</a></span></td><td><span class="side side--${p.kind === 'multi' ? 'o' : p.side}">${UI.esc(p.label)}</span></td><td class="num">${M.num(p.shares, 2)}</td><td class="num">${UI.cents(p.avg * 100)}</td><td class="num">${UI.cents(now * 100)}</td>
           <td class="num">$${v.toFixed(2)}<span class="lvl ${g >= 0 ? 'up' : 'dn'}">${g >= 0 ? '+' : '\u2212'}$${Math.abs(g).toFixed(2)}</span></td></tr>`; }).join('')}</tbody></table></div>`
         : `<div class="empty"><b>No open positions</b>Pick a side on any market and it shows up here.<p style="margin-top:20px">${UI.btn('Browse markets', 'markets.html', 'btn--sm')}</p></div>`;
     } else if (tab === 'act') {
