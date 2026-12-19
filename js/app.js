@@ -156,10 +156,10 @@
     };
     endEl.addEventListener('click', () => { if (parseFloat(endEl.style.opacity) > .5) location.href = 'quick.html'; });
     const loop = t => { if (!active) return; wheel.render(t / 1000); requestAnimationFrame(loop); };
-    ScrollTrigger.create({ trigger: mw, start: 'top top', end: () => '+=' + Math.round(innerHeight * (isM ? 5 : 5.6)), pin: true, scrub: true,
+    ScrollTrigger.create({ trigger: mw, start: 'top top', end: () => '+=' + Math.round(innerHeight * (isM ? 4.2 : 5.6)), pin: true, scrub: true,
       onUpdate: s => { prog = s.progress; apply(prog); },
     });
-    ScrollTrigger.create({ trigger: mw, start: 'top bottom', end: () => '+=' + Math.round(innerHeight * (isM ? 7 : 7.6)),
+    ScrollTrigger.create({ trigger: mw, start: 'top bottom', end: () => '+=' + Math.round(innerHeight * (isM ? 6.2 : 7.6)),
       onToggle: s => { if (s.isActive && !active) { active = true; requestAnimationFrame(loop); } else if (!s.isActive) active = false; } });
     apply(0); wheel.render(0);
     ScrollTrigger.sort(); ScrollTrigger.refresh();

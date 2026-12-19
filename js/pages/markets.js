@@ -88,6 +88,10 @@
   function restart() { clearTimeout(fx.t); dots.style.setProperty('--dur', DUR + 'ms'); dots.classList.remove('run'); void dots.offsetWidth; if (!paused) { dots.classList.add('run'); fx.t = setTimeout(() => show(fx.i + 1, 1), DUR); } }
   $('#fxPrev').addEventListener('click', () => show(fx.i - 1, -1));
   $('#fxNext').addEventListener('click', () => show(fx.i + 1, 1));
+  // swipe between featured markets on touch screens
+  { let sx = null, sy = 0; stage.addEventListener('touchstart', e => { const t = e.touches[0]; sx = t.clientX; sy = t.clientY; }, { passive: true });
+    stage.addEventListener('touchend', e => { if (sx === null) return; const t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy; sx = null;
+      if (Math.abs(dx) > 44 && Math.abs(dx) > Math.abs(dy) * 1.4) show(fx.i + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1); }, { passive: true }); }
   dots.addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b) show(+b.dataset.i, +b.dataset.i < fx.i ? -1 : 1); });
   const fxEl = $('#fx');
   fxEl.addEventListener('pointerenter', () => { paused = true; clearTimeout(fx.t); dots.classList.remove('run'); });

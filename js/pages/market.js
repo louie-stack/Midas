@@ -144,7 +144,7 @@
   function renderTicket() {
     const w = S.wallet, bal = S.bal[K.token] || 0;
     const sides = sidesList();
-    $('#tt').innerHTML = `<div class="tt__tabs"><button data-mode="buy" class="${sel.mode === 'buy' ? 'is-on' : ''}">Buy</button><button data-mode="sell" class="${sel.mode === 'sell' ? 'is-on' : ''}">Sell</button></div>
+    $('#tt').innerHTML = `<div class="tt__grab" aria-hidden="true"></div><p class="tt__mq">${esc(K.title)}</p><div class="tt__tabs"><button data-mode="buy" class="${sel.mode === 'buy' ? 'is-on' : ''}">Buy</button><button data-mode="sell" class="${sel.mode === 'sell' ? 'is-on' : ''}">Sell</button></div>
       <div class="tt__in">
         <div class="tt__oc ${K.kind === 'multi' ? 'tt__oc--multi' : ''}">${sides.map(([v, l]) => `<button class="ob ${sel.side === v ? 'is-on' : ''}" data-s="${K.kind === 'multi' ? 'o' : v}" data-v="${esc(v)}">${esc(l)}<span data-px="${esc(v)}">${UI.cents(priceOf(v) * 100)}</span></button>`).join('')}</div>
         <div class="tt__amt"><div class="tt__row"><span class="tt__tok">${UI.tokChip(K.token)}${sel.mode === 'buy' ? K.token : 'Shares'}</span><input class="tt__val" id="amt" inputmode="decimal" placeholder="0" value="${sel.amt}" aria-label="Amount"></div>
@@ -263,5 +263,28 @@
   if (K.kind === 'quick') { $('#relT').textContent = 'More quick markets'; $('#rel .tlink').href = 'quick.html'; $('#rel .tlink').textContent = 'All quick markets';
     $('#relG').innerHTML = M.markets.filter(x => x.cat === 'Crypto').slice(0, 3).map(x => UI.card(x)).join(''); $('#relT').textContent = 'Longer-dated markets'; }
   else { const rel = M.markets.filter(x => x.id !== m.id).sort((a, b) => (b.cat === m.cat) - (a.cat === m.cat) || b.vol - a.vol).slice(0, 3); $('#relG').innerHTML = rel.map(x => UI.card(x)).join(''); }
+
+  /* ---------- phone: a sticky buy bar, and the ticket rises as a bottom sheet ---------- */
+  if (matchMedia('(max-width: 760px)').matches) {
+    document.body.classList.add('has-mbar');
+    const tt = $('#tt'), back = document.createElement('div'), bar = document.createElement('div');
+    back.className = 'tt-back'; bar.className = 'mbar'; document.body.append(back, bar);
+    tt.setAttribute('role', 'dialog'); tt.setAttribute('aria-label', 'Trade');
+    const open = side => { if (side) { sel.side = side; sel.mode = 'buy'; renderTicket(); drawOutcomes(); }
+      tt.scrollTop = 0; document.body.classList.add('tt-open'); window.__lenis && window.__lenis.stop(); };
+    const close = () => { document.body.classList.remove('tt-open'); window.__lenis && window.__lenis.start(); };
+    back.addEventListener('click', close);
+    addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+    // pull the sheet down to dismiss it
+    let y0 = null;
+    tt.addEventListener('touchstart', e => { y0 = tt.scrollTop <= 0 ? e.touches[0].clientY : null; }, { passive: true });
+    tt.addEventListener('touchmove', e => { if (y0 === null) return; const dy = e.touches[0].clientY - y0; if (dy > 0) { tt.style.transition = 'none'; tt.style.transform = `translateY(${dy}px)`; } }, { passive: true });
+    tt.addEventListener('touchend', e => { if (y0 === null) return; const dy = e.changedTouches[0].clientY - y0; y0 = null; tt.style.transition = ''; tt.style.transform = ''; if (dy > 90) close(); });
+    const drawBar = () => { bar.innerHTML = K.kind === 'multi' ? `<button class="is-t" data-o="">Trade ${esc(sel.side)}</button>`
+      : sidesList().slice(0, 2).map(([v, l], i) => `<button class="${i ? 'is-n' : 'is-y'}" data-o="${esc(v)}"><span>Buy ${esc(l)}</span><b>${UI.cents(priceOf(v) * 100)}</b></button>`).join(''); };
+    bar.addEventListener('click', e => { const b = e.target.closest('button'); if (b) open(b.dataset.o || null); });
+    drawBar(); setInterval(() => { if (!document.hidden && !document.body.classList.contains('tt-open')) drawBar(); }, 1500);
+    $('#oc').addEventListener('click', e => { if (e.target.closest('[data-pick]')) setTimeout(() => { drawBar(); open(); }, 0); });
+  }
   Shell.on(() => { drawChart(); ticketPrices(); });
 })();

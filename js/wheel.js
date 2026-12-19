@@ -209,10 +209,12 @@ window.Wheel = (() => {
       road.size(w, h, Math.min(devicePixelRatio || 1, 2));
       const asp = w / h; S.proj = persp(FOV, asp, .05, 40);
       const dFront = S.cam - S.R, visW = 2 * dFront * Math.tan(FOV / 2) * asp;
-      S.k = Math.min(.8, visW * .74 / CW); S.flatX = asp < 1 ? .5 : .27; S.dirty = true;
+      S.k = Math.min(.8, visW * (asp < 1 ? .9 : .74) / CW); S.py = asp < 1 ? -.1 : 0; S.flatX = asp < 1 ? .5 : .27; S.dirty = true;
     }
     function layout(time) {
-      const p = S.p, w = clamp((p - .28) / .58, 0, 1), rot = lerp(ROT0, ROT1, w), e = ss(.82, .96, p);
+      const p = S.p, w = clamp((p - .28) / .58, 0, 1), e = ss(.82, .96, p); let rot = lerp(ROT0, ROT1, w);
+      /* portrait: the wheel steps, so each card rests in the middle of the phone before the next swings in */
+      if (S.py && rot > 0 && rot < LOCK) { const r = rot / GAP, b = Math.floor(r); rot = (b + ss(.35, .75, r - b)) * GAP; }
       const out = [];
       cards.forEach(c => {
         let a = rot - c.i * GAP, y = -a * .045 + JY[c.i % JY.length] * .55 + Math.sin(time * .6 + c.i * 1.7) * .012, A = ss(Math.PI * .93, Math.PI * .68, Math.abs(a));
@@ -225,6 +227,7 @@ window.Wheel = (() => {
             s = lerp(S.k, fill, e * e * (3 - 2 * e)); dark = S.w < S.h ? ss(.3, .9, e) : 0; y = lerp(y, 0, e); }
         }
         if (A <= .001 || p < .27) return;
+        if (S.py) y = lerp(y + S.py, y, c.d.final ? e : 0);
         out.push({ c, fin: !!c.d.final && e > 0, pos: [R * Math.sin(a), y, R * Math.cos(a)], yaw: a * .55, s, bend, A: A * ss(.27, .33, p), dark, shade: .74 + .26 * Math.cos(a), z: R * Math.cos(a) + (c.d.final ? .01 : 0) });
       });
       return out.sort((a, b) => a.z - b.z);

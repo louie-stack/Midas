@@ -25,7 +25,7 @@
     const body = rows.slice(3).map((r, i) => `<tr><td class="rk">#${i + 4}</td><td><span class="who"><span class="av" data-avn="${UI.esc(r.name)}"></span><span>${UI.esc(r.name)}<span class="lvl">${r.title}</span></span></span></td>
       <td class="num up">${fm('pnl', r.v.pnl)}</td><td class="num">${fm('volume', r.v.volume)}</td><td class="num">${r.v.preds}</td><td class="num">${r.v.refs}</td><td class="num">${fm('points', r.v.points)}</td></tr>`);
     if (S.wallet) body.push(`<tr class="is-me"><td class="rk">#482</td><td><span class="who"><span class="av" data-avn="${S.wallet.addr}"></span><span>You<span class="lvl">${Shell.short(S.wallet.addr)}</span></span></span></td><td class="num up">+$${(S.pos.length * 12.4).toFixed(2)}</td><td class="num">${M.money(S.pos.reduce((a, p) => a + p.cost, 0))}</td><td class="num">${S.pos.length}</td><td class="num">0</td><td class="num">${M.num(Math.floor(S.pos.reduce((a, p) => a + p.cost, 0)))}</td></tr>`);
-    $('#tb tbody').innerHTML = body.join('');
+    $('#tb').dataset.by = st.by; $('#tb tbody').innerHTML = body.join('');
     $$('#tb [data-avn]').forEach(e => Shell.avatar(e, e.dataset.avn));
     $('#you').innerHTML = S.wallet ? 'Your row is highlighted at the bottom' : '<button class="tlink" data-connect>Connect a wallet</button> to see where you rank';
     UI.reveal();

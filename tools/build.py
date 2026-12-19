@@ -28,7 +28,7 @@ def build(src):
         scripts += VENDOR if s == 'vendor' else [s]
     scripts = [s for s in ['js/markets.js', 'js/data.js', 'js/shell.js'] if s not in scripts] + scripts if meta.get('page') != 'home' else scripts
     tags = '\n'.join(f'<script src="{s}?v={ver(s)}"></script>' for s in scripts)
-    css = ''.join(f'<link rel="stylesheet" href="{c}?v={ver(c)}">\n' for c in ['css/fonts.css', 'css/main.css', 'css/ui.css'])
+    css = ''.join(f'<link rel="stylesheet" href="{c}?v={ver(c)}">\n' for c in ['css/fonts.css', 'css/main.css', 'css/ui.css', 'css/m.css'])
     title = meta.get('title', 'Midas')
     desc = meta.get('desc', 'Midas is the prediction market on LitVM. Trade on real-world outcomes and get paid for being right.')
     html = f'''<!DOCTYPE html>

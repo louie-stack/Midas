@@ -449,7 +449,8 @@ body::after { content: ''; position: fixed; inset: 0; z-index: 80; pointer-event
 .mw__end { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 4; background: #070606; opacity: 0; pointer-events: none; }
 @media (max-width: 860px) {
   .mw__lead { left: var(--m); right: var(--m); top: 13svh; transform: none; width: auto; font-size: 27px; }
-  .mw__h { white-space: normal; font-size: 36px; } .mw__h span { display: block; }
+  .mw__h { white-space: normal; font-size: 40px; } .mw__h span { display: block; }
+  .mw__t { justify-content: flex-start; padding-top: 17svh; gap: 16px; }
 }
 
 /* quick: Up / Down */

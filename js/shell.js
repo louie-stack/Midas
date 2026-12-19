@@ -73,7 +73,7 @@ window.Shell = (() => {
   const disconnect = () => { LS.set('wallet', null); close(); renderWallet(); emit(); toast('Wallet disconnected', null, 'info'); };
   const renderWallet = () => {
     const w = S.wallet;
-    $$('[data-wallet]').forEach(b => { const t = $('.btn__t', b); if (w) { b.classList.add('is-conn'); t.innerHTML = `<span class="av av--xs"></span>${short(w.addr)}`; avatar($('.av', t), w.addr); } else { b.classList.remove('is-conn'); t.textContent = 'Connect wallet'; } });
+    $$('[data-wallet]').forEach(b => { const t = $('.btn__t', b); if (w) { b.classList.add('is-conn'); t.innerHTML = `<span class="av av--xs"></span>${short(w.addr)}`; avatar($('.av', t), w.addr); } else { b.classList.remove('is-conn'); t.textContent = matchMedia('(max-width: 760px)').matches ? 'Connect' : 'Connect wallet'; } });
     if (w) { $$('[data-addr]').forEach(e => e.textContent = short(w.addr)); $$('[data-wname]').forEach(e => e.textContent = w.name + ' \u00b7 LitVM testnet'); $$('[data-av]').forEach(e => avatar(e, w.addr));
       const b = S.bal; $$('[data-bal]').forEach(e => { const k = e.dataset.bal; e.textContent = (b[k] || 0).toLocaleString('en-US', { minimumFractionDigits: k === 'USDC' ? 2 : 4, maximumFractionDigits: k === 'USDC' ? 2 : 4 }); }); }
     document.documentElement.classList.toggle('is-conn', !!w);
@@ -100,6 +100,10 @@ window.Shell = (() => {
   const init = () => {
     const page = document.body.dataset.page;
     $$('[data-nav]').forEach(el => { if (el.dataset.nav === page) { el.classList.add('is-cur'); const dd = el.closest('.dd'); dd && dd.classList.add('is-cur'); } });
+    // phone tab bar: the leaderboard lives under Rewards; on the homepage the bar waits until the hero has scrolled away
+    if (page === 'leaderboard') { const t = $('.tabbar [data-nav="points"]'); t && t.classList.add('is-cur'); }
+    const hero = $('#hero');
+    if (hero && 'IntersectionObserver' in window) new IntersectionObserver(([e]) => document.body.classList.toggle('tab-hide', e.intersectionRatio > .35), { threshold: [0, .35, 1] }).observe(hero);
 
     // dropdowns: open on hover (with a short grace period) or click, close on Escape / outside
     const dds = $$('.dd'); let tmr = null;
