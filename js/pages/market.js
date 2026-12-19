@@ -33,11 +33,13 @@
     ? `<a href="markets.html">Markets</a><i>/</i><a href="quick.html">Quick</a><i>/</i><span>${K.a.sym} \u00b7 ${quickQ.frameName}</span>`
     : `<a href="markets.html">Markets</a><i>/</i><span>${K.cat}</span>`;
   const created = K.kind === 'quick' ? 'Rolling round' : m.created;
-  $('#mh').innerHTML = `<div class="mh__img"><img src="${K.img}" alt="" style="object-position:${K.pos || '50% 50%'}"></div>
-    <div><div class="mh__tags">${K.kind === 'quick' ? '<span class="pill pill--live">Live round</span>' : UI.statusPill(m.end)}<span class="pill">${K.kind === 'quick' ? quickQ.frameName : K.cat}</span>${m && m.boosted ? '<span class="pill pill--gold">2\u00d7 points</span>' : ''}</div>
+  const live = K.kind === 'quick' || new Date(m.end) > Date.now();
+  $('#mh').innerHTML = `<div class="mh__g">${K.kind === 'quick' ? UI.glyph({ ticker: K.a.sym }) : UI.glyph(m)}</div>
+    <div><div class="mh__tags"><span class="st ${live ? '' : 'st--off'}">${K.kind === 'quick' ? 'Live round' : live ? 'Active' : 'Closed'}</span><span class="mc__cat">${K.kind === 'quick' ? quickQ.frameName : K.cat}</span>${m && m.boosted ? '<span class="boost">2\u00d7 points</span>' : ''}</div>
     <h1 class="mh__q">${esc(K.title)}</h1>
     <p class="mh__by">${K.kind === 'quick' ? '<span class="av av--xs av--txt">M</span><b>Midas</b><span>\u00b7 a new round every ' + quickQ.frameName.toLowerCase().replace('daily', 'day') + '</span>' : `<span class="av av--xs" id="crAv"></span><b>${esc(m.creator)}</b><span>\u00b7 created ${created}</span>`}</p></div>
-    <div class="mh__act">${UI.bm(K.id)}<button class="bm" id="share" aria-label="Copy link">${UI.ICON.share}</button></div>`;
+    <div class="mh__act">${UI.bm(K.id)}<button class="bm" id="share" aria-label="Copy link">${UI.ICON.share}</button></div>
+    <dl class="kv" id="kv"></dl>`;
   if ($('#crAv')) Shell.avatar($('#crAv'), m.creator);
   $('#share').addEventListener('click', () => { navigator.clipboard && navigator.clipboard.writeText(location.href).catch(() => {}); toast('Link copied', 'Share this market anywhere', 'info'); });
 
@@ -111,7 +113,7 @@
   const drawOutcomes = () => {
     if (K.kind !== 'multi') return; $('#oc').hidden = false;
     $('#oc').innerHTML = K.outs.map((o, i) => `<div class="oc__r ${sel.side === o.name ? 'is-sel' : ''}"><div><b>${esc(o.name)}</b><span class="mono">${M.money(K.vol * o.p / 100 * (.8 + r() * .3))} vol</span></div><span class="oc__p">${fmtOdds(o.p)}</span>
-      <div class="mc__btns">${UI.btn('Yes ' + UI.cents(o.p), '', 'btn--xs', `data-pick="${esc(o.name)}" data-mode="buy"`)}${UI.btn('No ' + UI.cents(100 - o.p), '', 'btn--xs btn--ghost', `data-pick="${esc(o.name)}" data-mode="no"`)}</div></div>`).join('');
+      <div class="mc__btns"><button class="yn yn--y" data-pick="${esc(o.name)}" data-mode="buy">Yes <b>${UI.cents(o.p)}</b></button><button class="yn yn--n" data-pick="${esc(o.name)}" data-mode="no">No <b>${UI.cents(100 - o.p)}</b></button></div></div>`).join('');
     $$('#oc [data-pick]').forEach(b => b.addEventListener('click', () => { sel.side = b.dataset.pick; sel.mode = 'buy'; if (b.dataset.mode === 'no') toast('Buying No on one outcome', 'Pick the outcome you think wins, or sell your Yes shares', 'info'); renderTicket(); drawOutcomes(); if (innerWidth < 960) $('#tt').scrollIntoView({ behavior: 'smooth' }); }));
   };
 

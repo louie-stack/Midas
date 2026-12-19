@@ -5,24 +5,24 @@
 <!--scripts: js/ui.js, js/pages/markets.js-->
 
 <main class="pg" id="top">
-  <header class="ph">
+  <header class="ph ph--app">
     <div>
       <h1 class="ph__t">Markets</h1>
-      <p class="ph__s">If it can be called, it can be traded. Every price is the crowd's probability, and every winning share pays $1.</p>
+      <p class="ph__s">Every price is the crowd's probability. Every winning share pays $1.</p>
     </div>
     <div class="ph__r">
-      <div class="ph__stat"><b id="mCount">960</b><span class="mono">Live markets</span></div>
-      <div class="ph__stat"><b>$9.14B</b><span class="mono">Traded</span></div>
+      <div class="ph__stat"><b id="mCount">960</b><span>Live markets</span></div>
+      <div class="ph__stat"><b>$9.14B</b><span>Traded</span></div>
     </div>
   </header>
 
-  <section aria-label="Boosted markets">
-    <div class="sec-t"><h2>Boosted</h2><span class="mono">2× Midas Points on every trade</span></div>
+  <section class="blk" aria-label="Boosted markets">
+    <div class="sec-t"><h2>Boosted</h2><span class="sec-t__n">2&times; Midas Points on every trade</span></div>
     <div class="feat" id="feat"></div>
   </section>
 
   <section aria-label="All markets">
-    <div class="sec-t"><h2>All markets</h2><span class="mono" id="shown"></span></div>
+    <div class="sec-t"><h2>All markets</h2><label class="srch"><svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg><input id="q" type="search" placeholder="Search markets" autocomplete="off"></label></div>
     <div class="bar" id="bar">
       <div class="chips" id="cats"></div>
       <span class="bar__sp"></span>
@@ -40,7 +40,6 @@
         </div>
       </div>
       <label class="swt"><button class="tog" id="onlyMk" role="switch" aria-checked="false"><i></i></button>Bookmarked</label>
-      <label class="srch"><svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg><input id="q" type="search" placeholder="Search markets" autocomplete="off"></label>
     </div>
     <div class="grid" id="grid"></div>
     <p class="count mono" id="more"></p>

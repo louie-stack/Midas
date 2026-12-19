@@ -18,26 +18,96 @@ window.UI = (() => {
   const statusPill = end => new Date(end) > Date.now() ? '<span class="pill pill--live">Active</span>' : '<span class="pill pill--closed">Closed</span>';
   const cents = p => Math.round(p) + '\u00a2';
 
-  /* standard market card */
+  /* subject glyph: an asset ticker or a line icon, never a photo */
+  const G = {
+    chart: '<path d="M4 16.5l4.5-4.5 3.5 3 7-7.5"/><path d="M14.5 7.5H19V12"/>',
+    layers: '<path d="M12 4l8 4.5-8 4.5-8-4.5z"/><path d="M4 12.5l8 4.5 8-4.5"/><path d="M4 16.5l8 4.5 8-4.5" opacity=".45"/>',
+    trophy: '<path d="M8 4.5h8V9a4 4 0 01-8 0z"/><path d="M8 6.5H5.5a2.5 2.5 0 002.8 3.4M16 6.5h2.5a2.5 2.5 0 01-2.8 3.4"/><path d="M12 13v3.5M9 19.5h6M10 16.5h4"/>',
+    landmark: '<path d="M4 9l8-4.5L20 9"/><path d="M6 10v7.5M10 10v7.5M14 10v7.5M18 10v7.5"/><path d="M4 19.5h16"/>',
+    chip: '<rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 4v3M14 4v3M10 17v3M14 17v3M4 10h3M4 14h3M17 10h3M17 14h3"/>',
+    drop: '<path d="M12 4s5.5 6 5.5 10a5.5 5.5 0 01-11 0C6.5 10 12 4 12 4z"/>',
+    globe: '<circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c2.6 2.3 3.6 5 3.6 8s-1 5.7-3.6 8c-2.6-2.3-3.6-5-3.6-8s1-5.7 3.6-8z"/>',
+    spark: '<path d="M12 4l1.8 6.2L20 12l-6.2 1.8L12 20l-1.8-6.2L4 12l6.2-1.8z"/>',
+    ball: '<circle cx="12" cy="12" r="8"/><path d="M12 8.2l3.4 2.5-1.3 4h-4.2l-1.3-4z"/><path d="M12 4v4.2M15.4 10.7l4.2-1.3M14.1 14.7l2.5 3.6M9.9 14.7l-2.5 3.6M8.6 10.7L4.4 9.4"/>',
+  };
+  const glyph = m => {
+    const q = (m.q || '').toLowerCase();
+    if (m.icon && G[m.icon]) return `<span class="gl" aria-hidden="true"><svg viewBox="0 0 24 24">${G[m.icon]}</svg></span>`;
+    const tick = m.ticker || (/litecoin|\bltc\b|litvm/.test(q) ? 'LTC' : /bitcoin|\bbtc\b|satoshi/.test(q) ? 'BTC' : /ethereum|\beth\b/.test(q) ? 'ETH' : /solana|\bsol\b/.test(q) ? 'SOL' : /\bnear\b/.test(q) ? 'NEAR' : '');
+    if (tick) return `<span class="gl gl--t" aria-hidden="true">${tick}</span>`;
+    const k = /defi|tvl/.test(q) ? 'layers' : /oil|crude/.test(q) ? 'drop' : /champions league|ballon|football|uefa|vs\./.test(q) ? 'ball'
+      : ({ Crypto: 'chart', Sports: 'trophy', Political: 'landmark', Technology: 'chip', Economy: 'chart', Culture: 'spark', News: 'globe' })[m.cat] || 'chart';
+    return `<span class="gl" aria-hidden="true"><svg viewBox="0 0 24 24">${G[k]}</svg></span>`;
+  };
+  const pctHtml = p => fmtOdds(p).replace(/[%\u00a2]/, s => '<small>' + s + '</small>');
+
+  /* standard market card: their anatomy (tags, glyph + question, vol / token / time, odds, actions), our finish */
   const card = (m, o = {}) => {
     const p = M.yesPct(m), multi = m.type === 'multi', url = 'market.html?m=' + m.id;
-    const odds = multi
-      ? `<div class="mc__odds"><span class="mc__p">${fmtOdds(p).replace(/[%\u00a2]/, s => '<small>' + s + '</small>')}</span><span class="mc__lead"><b>${esc(m.outcomes[0][0])}</b>leads ${m.outcomes.length} outcomes</span></div>`
-      : `<div class="mc__odds"><span class="mc__p">${fmtOdds(p).replace(/[%\u00a2]/, s => '<small>' + s + '</small>')}</span>${m.d24 ? `<span class="mc__lead ${m.d24 >= 0 ? 'up' : 'dn'} mono">${m.d24 >= 0 ? '\u25b2 +' : '\u25bc '}${Math.abs(m.d24).toFixed(1)}%</span>` : ''}</div>`;
-    const btns = multi
-      ? `<div class="mc__btns mc__btns--one">${btn('Trade ' + m.outcomes.length + ' outcomes', url, 'btn--xs')}</div>`
-      : `<div class="mc__btns">${btn('Yes ' + cents(p), url + '&side=yes', 'btn--xs')}${btn('No ' + cents(100 - p), url + '&side=no', 'btn--xs btn--ghost')}</div>`;
-    return `<article class="mc ${o.feat ? 'mc--feat' : ''}" data-id="${m.id}">
-      <a class="mc__lnk" href="${url}" aria-label="${esc(m.q)}"></a>
-      <div class="mc__img"><img src="${m.img}" alt="" loading="lazy" style="object-position:${m.pos || '50% 50%'}"></div>
-      <div class="mc__top">${statusPill(m.end)}<span class="pill">${m.cat}</span>${m.boosted ? '<span class="pill pill--gold">2\u00d7 points</span>' : ''}${bm(m.id)}</div>
-      <div class="mc__b">
-        <div>${o.feat ? '<p class="mono lbl">Boosted market</p>' : ''}<h3 class="mc__q">${esc(m.q)}</h3>
-        <p class="mc__meta mono"><span>Vol <b>${M.money(m.vol)}</b></span><span><b>${m.token}</b></span><span>Ends <b data-left="${m.end}">${M.leftTxt(m.end)}</b></span></p></div>
-        <div>${odds}<div class="mc__bar"><i style="--p:${(p / 100).toFixed(2)}"></i></div>${btns}</div>
-      </div>
-    </article>`;
+    const live = new Date(m.end) > Date.now();
+    const top = `<div class="mc__top"><span class="st ${live ? '' : 'st--off'}">${live ? 'Active' : 'Closed'}</span><span class="mc__cat">${esc(m.cat)}</span>${m.boosted ? '<span class="boost">2\u00d7 points</span>' : ''}${bm(m.id)}</div>`;
+    const head = `<div class="mc__h">${glyph(m)}<div><h3 class="mc__q">${esc(m.q)}</h3><p class="mc__by">${esc(m.creator || 'Midas')} \u00b7 ${esc(m.created || 'new')}</p></div></div>`;
+    const meta = `<p class="mc__meta"><span><svg viewBox="0 0 12 12"><path d="M2 10V7M5 10V4M8 10V6M11 10V2"/></svg>${M.money(m.vol)}</span><span>${tokChip(m.token)}${m.token}</span><span><svg viewBox="0 0 12 12"><circle cx="6" cy="6.5" r="4.2"/><path d="M6 4.3v2.4l1.5 1M4.6 1.2h2.8"/></svg><b data-left="${m.end}">${M.leftTxt(m.end)}</b></span></p>`;
+    let body;
+    if (multi) {
+      const rows = m.outcomes.slice(0, 2).map(([n, v], i) => `<a class="mo" href="${url}&o=${i}"><span class="mo__n">${esc(n)}</span><span class="mo__p">${pctHtml(v)}</span><span class="mo__b"><i style="--p:${(v / 100).toFixed(2)}"></i></span><span class="mo__y">Yes</span></a>`).join('');
+      body = `<div class="mc__multi">${rows}<a class="mo__more" href="${url}">${m.outcomes.length - 2 > 0 ? '+' + (m.outcomes.length - 2) + ' more outcome' + (m.outcomes.length - 2 > 1 ? 's' : '') : 'View market'}</a></div>`;
+    } else {
+      body = `<div class="mc__odds"><span class="mc__p">${pctHtml(p)}<em>chance</em></span>${m.d24 ? `<span class="dl ${m.d24 >= 0 ? 'up' : 'dn'}">${m.d24 >= 0 ? '\u25b2' : '\u25bc'} ${Math.abs(m.d24).toFixed(1)}</span>` : ''}</div>
+        <div class="mc__bar"><i style="--p:${(p / 100).toFixed(3)}"></i></div>
+        <div class="mc__btns"><a class="yn yn--y" href="${url}&side=yes">Yes <b>${cents(p)}</b></a><a class="yn yn--n" href="${url}&side=no">No <b>${cents(100 - p)}</b></a></div>`;
+    }
+    return `<article class="mc${multi ? ' mc--multi' : ''}" data-id="${m.id}"><a class="mc__lnk" href="${url}" aria-label="${esc(m.q)}"></a>${top}${head}${meta}${body}</article>`;
   };
+
+
+  /* quick round card: same anatomy as a market card, live price against the price to beat */
+  const fmtPx = (a, v) => '$' + v.toLocaleString('en-US', { minimumFractionDigits: a.dp, maximumFractionDigits: a.dp });
+  const qcard = q => { const a = M.asset(q.asset), url = 'market.html?m=' + q.id;
+    return `<article class="mc mc--q" data-q="${q.id}"><a class="mc__lnk" href="${url}" aria-label="${a.name} up or down, ${q.frameName}"></a>
+      <div class="mc__top"><span class="st">Live round</span><span class="mc__cat">${q.frameName}</span>${bm(q.id)}</div>
+      <div class="mc__h">${glyph({ ticker: a.sym })}<div><h3 class="mc__q mc__q--1">${a.name} up or down</h3><p class="mc__by">A new round every ${q.frameName === 'Daily' ? 'day' : q.frameName}</p></div></div>
+      <p class="mc__meta"><span><svg viewBox="0 0 12 12"><path d="M2 10V7M5 10V4M8 10V6M11 10V2"/></svg>${M.money(q.vol)}</span><span>${tokChip('USDC')}USDC</span><span><svg viewBox="0 0 12 12"><circle cx="6" cy="6.5" r="4.2"/><path d="M6 4.3v2.4l1.5 1M4.6 1.2h2.8"/></svg><b data-cd>--:--</b></span></p>
+      <div class="qx"><div><span>Live price</span><b data-now>--</b></div><div><span>Price to beat</span><b data-beat>--</b></div></div>
+      <div class="qx__bar"><i data-bu></i><i data-bd></i></div>
+      <div class="mc__btns"><a class="yn yn--y" href="${url}&side=up">Up <b data-up>--</b></a><a class="yn yn--n" href="${url}&side=down">Down <b data-dn>--</b></a></div>
+    </article>`; };
+  const qtick = (root = document) => { const now = Date.now() / 1000;
+    $$('[data-q]', root).forEach(el => { const q = M.quick.find(x => x.id === el.dataset.q); if (!q) return; const a = M.asset(q.asset), rd = M.round(q.secs, now, q.off);
+      const beat = M.priceAt(a.id, rd.start), cur = M.priceAt(a.id, now), left = Math.max(0, Math.ceil(rd.end - now));
+      const h = Math.floor(left / 3600), mi = Math.floor(left % 3600 / 60), se = left % 60;
+      $('[data-cd]', el).textContent = h ? `${h}h ${String(mi).padStart(2, '0')}m ${String(se).padStart(2, '0')}s` : `${String(mi).padStart(2, '0')}m ${String(se).padStart(2, '0')}s`;
+      const n = $('[data-now]', el); n.textContent = fmtPx(a, cur); n.className = cur >= beat ? 'up' : 'dn'; $('[data-beat]', el).textContent = fmtPx(a, beat);
+      const u = M.lean(q, cur, beat); $('[data-up]', el).textContent = cents(u); $('[data-dn]', el).textContent = cents(100 - u);
+      $('[data-bu]', el).style.flex = u; $('[data-bd]', el).style.flex = 100 - u; });
+  };
+
+
+  /* feature card (boosted): the card plus a week of odds, drawn from data */
+  const spark = (pts, w = 400, h = 120) => { const n = pts.length, mn = Math.min(...pts) - 4, mx = Math.max(...pts) + 4;
+    const P = pts.map((v, i) => [(i / (n - 1) * w).toFixed(1), (h - (v - mn) / (mx - mn) * h).toFixed(1)]);
+    const d = 'M' + P.map(p => p.join(' ')).join(' L'); return { line: d, area: d + ` L${w} ${h} L0 ${h}Z`, end: P[n - 1] }; };
+  const fcard = m => {
+    const p = M.yesPct(m), url = 'market.html?m=' + m.id, sp = spark(series(m.id + '1W', p, 64)), up = (m.d24 || 0) >= 0;
+    return `<article class="mc mc--f" data-id="${m.id}"><a class="mc__lnk" href="${url}" aria-label="${esc(m.q)}"></a>
+      <div class="mc--f__l">
+        <div class="mc__top"><span class="st">Active</span><span class="mc__cat">${esc(m.cat)}</span><span class="boost">2\u00d7 points</span></div>
+        <div class="mc__h">${glyph(m)}<div><h3 class="mc__q">${esc(m.q)}</h3><p class="mc__by">${esc(m.creator || 'Midas')} \u00b7 ${esc(m.created || '')}</p></div></div>
+        <p class="mc__meta"><span><svg viewBox="0 0 12 12"><path d="M2 10V7M5 10V4M8 10V6M11 10V2"/></svg>${M.money(m.vol)}</span><span>${tokChip(m.token)}${m.token}</span><span><svg viewBox="0 0 12 12"><circle cx="6" cy="6.5" r="4.2"/><path d="M6 4.3v2.4l1.5 1M4.6 1.2h2.8"/></svg><b data-left="${m.end}">${M.leftTxt(m.end)}</b></span></p>
+        <div class="mc__btns"><a class="yn yn--y" href="${url}&side=yes">Yes <b>${cents(p)}</b></a><a class="yn yn--n" href="${url}&side=no">No <b>${cents(100 - p)}</b></a></div>
+      </div>
+      <div class="mc--f__r">
+        <div class="mc--f__k"><span class="mc__p">${pctHtml(p)}<em>chance</em></span>${m.d24 ? `<span class="dl ${up ? 'up' : 'dn'}">${up ? '\u25b2' : '\u25bc'} ${Math.abs(m.d24).toFixed(1)} this week</span>` : ''}</div>
+        <svg class="mc--f__c" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="fg-${m.id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2bf74" stop-opacity=".22"/><stop offset="1" stop-color="#e2bf74" stop-opacity="0"/></linearGradient></defs>
+          <path d="${sp.area}" fill="url(#fg-${m.id})"/><path d="${sp.line}" fill="none" stroke="#e2bf74" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg>
+        <p class="mc--f__x"><span>7 days ago</span><span>Now</span></p>
+      </div>
+    </article>`; };
+
+
+  /* signed-out panel: what you get, shown as an empty preview of the real figures (no imagery) */
+  const lock = (title, text, tiles) => `<section class="panel lock"><div class="lock__c"><span class="gl" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 017 0v2.5"/></svg></span><h2>${title}</h2><p>${text}</p>${btn('Connect wallet', '', '', 'data-connect')}</div>
+    <div class="lock__pv" aria-hidden="true">${tiles.map(([l, v]) => `<div class="lock__t"><span>${l}</span><b>${v}</b><i></i></div>`).join('')}</div></section>`;
 
   /* bookmarks (delegated) */
   document.addEventListener('click', e => {
@@ -118,5 +188,5 @@ window.UI = (() => {
     if (el.dataset.tight === el.textContent) return; el.innerHTML = el.innerHTML.replace(/([,.])(?=\d)/g, '<span class="pn">$1</span>'); el.dataset.tight = el.textContent; });
   new MutationObserver(() => { cancelAnimationFrame(tight.r); tight.r = requestAnimationFrame(() => tight()); }).observe(document.body, { childList: true, subtree: true, characterData: true });
 
-  return { axes, tight, esc, ICON, btn, tokChip, bm, card, statusPill, cents, rng, series, chart, sel, tabs, reveal, nameAv, ago };
+  return { lock, fcard, spark, qcard, qtick, fmtPx, glyph, pctHtml, axes, tight, esc, ICON, btn, tokChip, bm, card, statusPill, cents, rng, series, chart, sel, tabs, reveal, nameAv, ago };
 })();

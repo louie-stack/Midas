@@ -7,7 +7,7 @@
   function draw() {
     const w = S.wallet, c = Catalyst.get();
     if (!w) {
-      $('#me').innerHTML = `<section class="panel lock"><div class="lock__c"><p class="mono" style="color:var(--g2)">Your points</p><h2>Connect your wallet<br>to view your points.</h2><p>See what you have earned this epoch, your estimated reward and where you rank.</p>${UI.btn('Connect wallet', '', '', 'data-connect')}</div><div class="lock__img"><img src="img/touch-full.webp" alt="" style="object-position:38% 70%"></div></section>`;
+      $('#me').innerHTML = UI.lock('Connect your wallet to view your points', 'See what you have earned this epoch, your estimated reward and where you rank.', [['Your points', '\u2014 MP'], ['Estimated reward', '$\u2014'], ['Rank', '#\u2014'], ['Streak', '\u2014 days']]);
     } else {
       const vol = S.pos.reduce((a, p) => a + p.cost, 0) + c.vol, mp = Math.floor(vol + c.streak), share = mp / ISSUED, est = share * POOL;
       $('#me').innerHTML = `<div class="dash">

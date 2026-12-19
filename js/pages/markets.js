@@ -1,7 +1,7 @@
 (() => {
   const { $, $$, S } = Shell; const M = MIDAS;
   const all = M.markets;
-  $('#feat').innerHTML = all.filter(m => m.boosted).map(m => UI.card(m, { feat: true })).join('');
+  $('#feat').innerHTML = all.filter(m => m.boosted).map(UI.fcard).join('');
 
   const cats = ['All', ...new Set(all.map(m => m.cat))];
   const st = { limit: 12, cat: 'All', sort: 'trending', status: 'active', tok: 'all', marks: false, q: '' };
@@ -24,8 +24,7 @@
     const by = { trending: (a, b) => trend(b) - trend(a), new: (a, b) => new Date(b.start) - new Date(a.start), closing: (a, b) => new Date(a.end) - new Date(b.end), d24: (a, b) => Math.abs(b.d24 || 0) - Math.abs(a.d24 || 0), vol: (a, b) => b.vol - a.vol }[st.sort];
     L = L.sort(by); const total = L.length; L = L.slice(0, st.limit);
     $('#grid').innerHTML = L.length ? L.map(m => UI.card(m)).join('') : `<div class="empty"><b>Nothing here yet</b>${st.marks ? 'Bookmark a market and it will show up here.' : 'Try a different search or category.'}</div>`;
-    $('#shown').textContent = total + ' markets';
-    $('#more').innerHTML = total > L.length ? `<button class="btn btn--sm btn--ghost" id="loadMore"><span class="btn__fill"></span><span class="btn__t">Show more</span></button><span class="mono" style="display:block;margin-top:16px">${L.length} of ${total}</span>` : (L.length ? `All ${total} shown` : '');
+    $('#more').innerHTML = total > L.length ? `<button class="btn btn--sm btn--ghost" id="loadMore"><span class="btn__fill"></span><span class="btn__t">Show more</span></button><span style="display:block;margin-top:14px">Showing ${L.length} of ${total}</span>` : (L.length ? `Showing all ${total}` : '');
     $('#loadMore') && $('#loadMore').addEventListener('click', () => { st.limit += 12; draw(true); });
   }
   draw();
