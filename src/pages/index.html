@@ -26,14 +26,15 @@
 
   <!-- 3 PRODUCT STORY (pinned) -->
   <section class="story" id="story">
+    <div class="story__art" aria-hidden="true"><canvas data-px="hand_w" data-pc="Crypto" data-ps="story" data-pd="1" data-pz="1" data-pcell="5"></canvas></div>
     <div class="story__pin" id="storyPin">
       <div class="story__l">
         <h2 class="h2">Trade what<br>you believe.</h2>
         <ol class="steps" id="steps">
-          <li class="is-on"><span class="mono">01</span><div><b>Read the odds</b><p>Every price is the crowd's probability.</p></div></li>
-          <li><span class="mono">02</span><div><b>Pick a side</b><p>Buy Yes or No in one tap.</p></div></li>
-          <li><span class="mono">03</span><div><b>Set your stake</b><p>See your payout before you trade.</p></div></li>
-          <li><span class="mono">04</span><div><b>Get paid in USDC</b><p>Each winning share pays $1.</p></div></li>
+          <li class="is-on"><span class="mono gk">Α<em>01</em></span><div><b>Read the odds</b><p>Every price is the crowd's probability.</p></div></li>
+          <li><span class="mono gk">Β<em>02</em></span><div><b>Pick a side</b><p>Buy Yes or No in one tap.</p></div></li>
+          <li><span class="mono gk">Γ<em>03</em></span><div><b>Set your stake</b><p>See your payout before you trade.</p></div></li>
+          <li><span class="mono gk">Δ<em>04</em></span><div><b>Get paid in USDC</b><p>Each winning share pays $1.</p></div></li>
         </ol>
         <div class="story__prog"><i id="sprog"></i></div>
       </div>
@@ -73,7 +74,7 @@
               <span class="tk__btn" id="tkBtn">Buy Yes</span>
             </aside>
           </div>
-          <div class="toast" id="toast"><i></i><div><b>Order filled</b><span class="mono">271.74 Yes shares · avg 92¢</span></div></div>
+          <div class="toast" id="toast"><i></i><div><b>Order filled</b><span class="mono">271.74 Yes · avg 92¢ · tx 0x9f3a…c21e</span></div></div>
           <div class="focus" id="focus"><i></i><i></i><i></i><i></i></div>
         </div>
       </div>
@@ -171,11 +172,13 @@
 
   <!-- 7 LIVE MARKETS: the real board, as on midashand.xyz -->
   <section class="hx live" id="live">
+    <div class="pxs pxs--home" id="homePx" aria-label="Live prices"></div>
     <header class="hx__h">
       <h2 class="vh">Live markets</h2>
       <div class="seg seg--lg" id="homeTabs" role="tablist">
         <button class="is-on" data-t="trending" role="tab" aria-selected="true">Trending</button><button data-t="boosted" role="tab" aria-selected="false">Boosted</button><button data-t="closing" role="tab" aria-selected="false">Closing soon</button><button data-t="quick" role="tab" aria-selected="false">Quick</button>
       </div>
+      <p class="term mono" id="term" aria-hidden="true"><span><i></i>Oracle online</span><span>Block <b data-blk>1,319,231</b></span><span><b data-utc>--:--:--</b> UTC</span></p>
     </header>
     <div class="grid grid--home" id="homeGrid"></div>
     <div class="hx__more"><a class="btn btn--ghost" href="markets.html"><span class="btn__fill"></span><span class="btn__t">View all 960 markets</span></a></div>
@@ -186,11 +189,11 @@
     <div class="faq__art" aria-hidden="true"><canvas data-px="statue_w" data-pc="Crypto" data-ps="faq" data-pd="1" data-pz="1" data-pcell="5"></canvas></div>
     <div class="faq__l"><h2 class="h2">Questions,<br>answered.</h2><a class="tlink" href="https://midashand-1.gitbook.io/midaspredict/knowledge-base/faqs" target="_blank" rel="noopener">Read the docs</a></div>
     <div class="faq__r">
-        <details class="fq"><summary><span class="fq__n mono">01</span><span class="fq__q">What is Midas Prediction Market?</span><i class="fq__i" aria-hidden="true"></i></summary><div class="fq__a"><p>Midas is a prediction market built natively on LitVM, the trustless, EVM-compatible Layer-2 for Litecoin. You buy shares in what you believe will happen. If you are right, each share pays $1. If you are wrong, you lose your stake.</p></div></details>
-        <details class="fq"><summary><span class="fq__n mono">02</span><span class="fq__q">How do I start trading on Midas?</span><i class="fq__i" aria-hidden="true"></i></summary><div class="fq__a"><p>Connect a wallet, add USDC or zkLTC on LitVM, open a market and buy Yes or No. The minimum trade is $1, and you can sell at the live price any time before the market resolves.</p></div></details>
-        <details class="fq"><summary><span class="fq__n mono">03</span><span class="fq__q">What is the Midas Catalyst program?</span><i class="fq__i" aria-hidden="true"></i></summary><div class="fq__a"><p>Catalyst is the badge that unlocks market creation. Complete four one-time tasks: a 7-day peck-in streak, joining the community, verifying your X account and a trade challenge. Earn it once and create markets forever.</p></div></details>
-        <details class="fq"><summary><span class="fq__n mono">04</span><span class="fq__q">How are markets resolved?</span><i class="fq__i" aria-hidden="true"></i></summary><div class="fq__a"><p>Most markets resolve automatically from aggregated oracle feeds, with AI assistance. A 24 to 48 hour dispute window follows, with decentralized arbitration as the final word. Once a market is closed, the outcome is permanent.</p></div></details>
-        <details class="fq"><summary><span class="fq__n mono">05</span><span class="fq__q">Can I create my own prediction market?</span><i class="fq__i" aria-hidden="true"></i></summary><div class="fq__a"><p>Yes. With the Catalyst badge you write the question, define outcomes and rules, seed at least $500 of liquidity and set a creator fee from 0 to 2%. You earn a cut of every trade in your market.</p></div></details>
+        <details class="fq"><summary><span class="fq__n mono gk">Α<em>01</em></span><span class="fq__q">What is Midas Prediction Market?</span><i class="fq__i" aria-hidden="true"></i></summary><div class="fq__a"><p>Midas is a prediction market built natively on LitVM, the trustless, EVM-compatible Layer-2 for Litecoin. You buy shares in what you believe will happen. If you are right, each share pays $1. If you are wrong, you lose your stake.</p></div></details>
+        <details class="fq"><summary><span class="fq__n mono gk">Β<em>02</em></span><span class="fq__q">How do I start trading on Midas?</span><i class="fq__i" aria-hidden="true"></i></summary><div class="fq__a"><p>Connect a wallet, add USDC or zkLTC on LitVM, open a market and buy Yes or No. The minimum trade is $1, and you can sell at the live price any time before the market resolves.</p></div></details>
+        <details class="fq"><summary><span class="fq__n mono gk">Γ<em>03</em></span><span class="fq__q">What is the Midas Catalyst program?</span><i class="fq__i" aria-hidden="true"></i></summary><div class="fq__a"><p>Catalyst is the badge that unlocks market creation. Complete four one-time tasks: a 7-day peck-in streak, joining the community, verifying your X account and a trade challenge. Earn it once and create markets forever.</p></div></details>
+        <details class="fq"><summary><span class="fq__n mono gk">Δ<em>04</em></span><span class="fq__q">How are markets resolved?</span><i class="fq__i" aria-hidden="true"></i></summary><div class="fq__a"><p>Most markets resolve automatically from aggregated oracle feeds, with AI assistance. A 24 to 48 hour dispute window follows, with decentralized arbitration as the final word. Once a market is closed, the outcome is permanent.</p></div></details>
+        <details class="fq"><summary><span class="fq__n mono gk">Ε<em>05</em></span><span class="fq__q">Can I create my own prediction market?</span><i class="fq__i" aria-hidden="true"></i></summary><div class="fq__a"><p>Yes. With the Catalyst badge you write the question, define outcomes and rules, seed at least $500 of liquidity and set a creator fee from 0 to 2%. You earn a cut of every trade in your market.</p></div></details>
     </div>
   </section>
 

@@ -40,7 +40,7 @@ window.UI = (() => {
   /* ---------- subject art: each market's subject, decoded into an ordered-dither pixel field ----------
      the Greek/gold imagery of the brand, rendered the way a terminal would see it. one palette per category. */
   const ACC = { Crypto: [232, 194, 122], Sports: [95, 220, 184], Political: [142, 166, 255], Technology: [185, 140, 255], Economy: [255, 174, 87], Culture: [255, 151, 184], News: [142, 166, 255], ag: [206, 212, 222] };
-  const SRC = { ltc: [.5, .5], chip: [.5, .45], ballot: [.5, .45], columns: [.5, .35], stadium: [.5, .5], oil: [.5, .45], vault: [.5, .4], scales: [.42, .55], coinhand: [.55, .55], coins: [.5, .55], touch: [.4, .45], statue: [.48, .4], statue_w: [.5, .5], };
+  const SRC = { ltc: [.5, .5], chip: [.5, .45], ballot: [.5, .45], columns: [.5, .35], stadium: [.5, .5], oil: [.5, .45], vault: [.5, .4], scales: [.42, .55], coinhand: [.55, .55], coins: [.5, .55], touch: [.4, .45], statue: [.48, .4], statue_w: [.5, .5], hand_w: [.5, .5], };
   const subj = m => {
     const q = (m.q || '').toLowerCase(), t = m.ticker || '';
     if (t === 'BTC') return 'c:\u20bf'; if (t === 'LTC') return 'ltc'; if (t === 'XAU' || t === 'XAG') return 'vault'; if (t === 'WTI') return 'oil';
@@ -183,6 +183,7 @@ window.UI = (() => {
       const beat = M.priceAt(a.id, rd.start), cur = M.priceAt(a.id, now), left = Math.max(0, Math.ceil(rd.end - now));
       const h = Math.floor(left / 3600), mi = Math.floor(left % 3600 / 60), se = left % 60;
       const cd = $('[data-cd]', el); if (cd) cd.textContent = h ? `${h}h ${String(mi).padStart(2, '0')}m ${String(se).padStart(2, '0')}s` : `${String(mi).padStart(2, '0')}m ${String(se).padStart(2, '0')}s`;
+      const sp = $('.pm__sp--q', el); if (sp) { sp.classList.toggle('is-up', cur >= beat); sp.classList.toggle('is-dn', cur < beat); }
       const n = $('[data-now]', el); if (n) { n.textContent = fmtPx(a, cur); n.classList.toggle('up', cur >= beat); n.classList.toggle('dn', cur < beat); }
       const bt = $('[data-beat]', el); if (bt) bt.textContent = fmtPx(a, beat);
       const u = M.lean(q, cur, beat), up = $('[data-up]', el), dn = $('[data-dn]', el); if (up) up.textContent = cents(u); if (dn) dn.textContent = cents(100 - u);
@@ -217,6 +218,18 @@ window.UI = (() => {
       <div class="pm__foot"><span class="pm__vol">${M.money(m.vol)} vol</span>${trade(m.id, ['Yes', 'No'], [p, 100 - p])}${bm(m.id)}</div>
     </article>`; };
 
+
+  /* ---------- live price strip: the five quick assets, ticking ---------- */
+  const priceStrip = pxs => {
+    if (!pxs) return;
+    pxs.innerHTML = M.assets.map(a => { const q = M.quick.find(x => x.asset === a.id) || {}; return `<a class="pxs__i" href="${q.id ? 'market.html?m=' + q.id : 'quick.html'}" data-pa="${a.id}">${UI.glyph({ ticker: a.sym })}<span class="pxs__s">${a.sym}</span><b data-pp>--</b><em data-pch>--</em><svg viewBox="0 0 60 18" preserveAspectRatio="none" aria-hidden="true"><path data-psp/></svg></a>`; }).join('') + '<a class="pxs__all" href="quick.html">Quick markets</a>';
+    const tickP = () => { const now = Date.now() / 1000;
+      $$('[data-pa]', pxs).forEach(el => { const a = M.asset(el.dataset.pa), cur = M.priceAt(a.id, now), o = M.priceAt(a.id, now - 86400), d = (cur - o) / o * 100, up = d >= 0;
+        $('[data-pp]', el).textContent = UI.fmtPx(a, cur); const c = $('[data-pch]', el); c.textContent = (up ? '+' : '') + d.toFixed(2) + '%'; c.className = up ? 'up' : 'dn';
+        const pts = Array.from({ length: 24 }, (_, i) => { let v = 0; for (let j = 0; j < 9; j++) v += M.priceAt(a.id, now - 86400 + i * 3600 + j * 400); return v / 9; }); pts.push(cur); const mn = Math.min(...pts), mx = Math.max(...pts);
+        const p = $('[data-psp]', el); p.setAttribute('d', 'M' + pts.map((v, i) => (i / 24 * 60).toFixed(1) + ' ' + (17 - (v - mn) / (mx - mn || 1) * 16).toFixed(1)).join(' L')); p.setAttribute('class', up ? 'up' : 'dn'); }); };
+    tickP(); setInterval(() => { if (!document.hidden) tickP(); }, 1000);
+  };
 
   /* signed-out panel: what you get, shown as an empty preview of the real figures (no imagery) */
   const lock = (title, text, tiles) => `<section class="panel lock"><div class="lock__c"><span class="gl" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 017 0v2.5"/></svg></span><h2>${title}</h2><p>${text}</p>${btn('Connect wallet', '', '', 'data-connect')}</div>
@@ -301,5 +314,5 @@ window.UI = (() => {
     if (el.dataset.tight === el.textContent) return; el.innerHTML = el.innerHTML.replace(/([,.])(?=\d)/g, '<span class="pn">$1</span>'); el.dataset.tight = el.textContent; });
   new MutationObserver(() => { cancelAnimationFrame(tight.r); tight.r = requestAnimationFrame(() => tight()); }).observe(document.body, { childList: true, subtree: true, characterData: true });
 
-  return { gauge, OC, ACC, pmHd, pxScan, subj, pmInit, trade, hsh, lock, fcard, spark, qcard, qtick, fmtPx, glyph, pctHtml, axes, tight, esc, ICON, btn, tokChip, bm, card, statusPill, cents, rng, series, chart, sel, tabs, reveal, nameAv, ago };
+  return { priceStrip, gauge, OC, ACC, pmHd, pxScan, subj, pmInit, trade, hsh, lock, fcard, spark, qcard, qtick, fmtPx, glyph, pctHtml, axes, tight, esc, ICON, btn, tokChip, bm, card, statusPill, cents, rng, series, chart, sel, tabs, reveal, nameAv, ago };
 })();

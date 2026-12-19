@@ -25,11 +25,21 @@ window.Wheel = (() => {
     font(x, '500 25px Supreme'); spaced(x, '', 0); x.fillStyle = gold ? '#f6e3ae' : '#efe8da'; x.textAlign = 'center'; x.textBaseline = 'middle';
     x.fillText(label, px + w / 2, py + h / 2 + 1); x.textAlign = 'left'; x.textBaseline = 'alphabetic';
   }
+  /* the card photo, decoded: an ordered-dither field in the category's colour (same engine as the app's subject art) */
+  const BAY = [0, 32, 8, 40, 2, 34, 10, 42, 48, 16, 56, 24, 50, 18, 58, 26, 12, 44, 4, 36, 14, 46, 6, 38, 60, 28, 52, 20, 62, 30, 54, 22, 3, 35, 11, 43, 1, 33, 9, 41, 51, 19, 59, 27, 49, 17, 57, 25, 15, 47, 7, 39, 13, 45, 5, 37, 63, 31, 55, 23, 61, 29, 53, 21];
+  const CACC = { Crypto: [232, 194, 122], Sports: [95, 220, 184], Politics: [142, 166, 255], Political: [142, 166, 255], Tech: [185, 140, 255], Technology: [185, 140, 255], Economy: [255, 174, 87], Culture: [255, 151, 184] };
+  function dither(x, img, cat) {
+    const C = 8, cw = TW / C, ch = TH / C, o = document.createElement('canvas'); o.width = cw; o.height = ch; const ox = o.getContext('2d', { willReadFrequently: true });
+    const s = Math.max(cw / img.naturalWidth, ch / img.naturalHeight), w = img.naturalWidth * s, h = img.naturalHeight * s; ox.drawImage(img, (cw - w) / 2, (ch - h) * .42, w, h);
+    const dd = ox.getImageData(0, 0, cw, ch).data, a = CACC[cat] || CACC.Crypto, N = 5;
+    const mix = (t, wh) => `rgb(${a.map(c => Math.round(c * t + 255 * wh)).join(',')})`, PAL = [null, mix(.2, 0), mix(.42, 0), mix(.72, 0), mix(.82, .14), mix(.55, .45)];
+    for (let j = 0; j < ch; j++) for (let i = 0; i < cw; i++) { const k = (j * cw + i) * 4; let v = (dd[k] * .3 + dd[k + 1] * .59 + dd[k + 2] * .11) / 255; v = Math.pow(Math.min(1, v * 1.15), 1.1);
+      const lv = Math.min(N, Math.floor(v * N + BAY[(j & 7) * 8 + (i & 7)] / 64)); if (!lv) continue; x.fillStyle = PAL[lv]; x.fillRect(i * C, j * C, C - 1.5, C - 1.5); }
+  }
   function drawMarket(cv, d, img) {
     const x = cv.getContext('2d'), P = 56;
     x.fillStyle = '#0b0906'; x.fillRect(0, 0, TW, TH);
-    if (img && img.naturalWidth) { const s = Math.max(TW / img.naturalWidth, TH / img.naturalHeight), w = img.naturalWidth * s, h = img.naturalHeight * s;
-      x.drawImage(img, (TW - w) / 2, (TH - h) * .42, w, h); }
+    if (img && img.naturalWidth) dither(x, img, d.cat);
     let g = x.createLinearGradient(0, 0, 0, TH);
     g.addColorStop(0, 'rgba(8,6,3,.55)'); g.addColorStop(.2, 'rgba(8,6,3,.08)'); g.addColorStop(.45, 'rgba(8,6,3,.25)'); g.addColorStop(.72, 'rgba(8,6,3,.82)'); g.addColorStop(1, 'rgba(8,6,3,.96)');
     x.fillStyle = g; x.fillRect(0, 0, TW, TH);
@@ -38,8 +48,8 @@ window.Wheel = (() => {
     x.fillStyle = 'rgba(236,228,212,.62)'; x.textAlign = 'right'; x.fillText(d.vol.toUpperCase(), TW - P, P + 16); x.textAlign = 'left';
     // odds and buttons along the bottom, the question above them
     const by = TH - P - 4;
-    x.fillStyle = 'rgba(212,144,122,.4)'; x.fillRect(P, by, TW - P * 2, 3);
-    x.fillStyle = '#9fc08c'; x.fillRect(P, by, (TW - P * 2) * d.pct / 100, 3);
+    x.fillStyle = 'rgba(255,122,104,.4)'; x.fillRect(P, by, TW - P * 2, 3);
+    x.fillStyle = '#6ee39a'; x.fillRect(P, by, (TW - P * 2) * d.pct / 100, 3);
     font(x, '300 128px "Geist Mono"'); spaced(x, '', -6);
     x.fillStyle = '#efe8da'; const oy = by - 34; x.fillText(String(d.pct), P - 4, oy);
     const ow = x.measureText(String(d.pct)).width;

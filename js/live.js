@@ -24,6 +24,11 @@
     $$('#homeTabs button').forEach(x => { x.classList.toggle('is-on', x === b); x.setAttribute('aria-selected', x === b); }); draw();
   }));
   draw(); setInterval(() => { if (!document.hidden && cur === 'quick') UI.qtick(grid); }, 1000);
+  UI.priceStrip($('#homePx'));
+  /* terminal line: block height climbs every ~2.5s like LitVM, UTC clock ticks */
+  const term = $('#term'); let blk = 1319231 + Math.floor((Date.now() / 1000 - 1766160000) / 2.5) % 100000;
+  const tickT = () => { if (!term) return; const d = new Date(); $('[data-utc]', term).textContent = d.toISOString().slice(11, 19); };
+  tickT(); setInterval(() => { if (document.hidden) return; tickT(); if (Math.random() < .4) { blk++; $('[data-blk]', term).textContent = blk.toLocaleString('en-US'); } }, 1000);
 
   if (!reduce && window.gsap && window.ScrollTrigger) gsap.from('.live .hx__more', { autoAlpha: 0, y: 22, duration: 1.1, ease: 'expo.out', stagger: .1, scrollTrigger: { trigger: '.live', start: 'top 82%' } });
 })();

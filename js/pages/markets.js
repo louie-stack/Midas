@@ -32,8 +32,11 @@
       <div class="fx__y"><span>100%</span><span>75%</span><span>50%</span><span>25%</span><span>0%</span></div>${dots}${tags}</div><div class="fx__x">${xs}</div>`;
   }
   const FN = ['delphi', 'hoplite', 'oracle.ltc', 'goldfinger', 'pitchside', 'statecraft', 'silverstack', 'seand', 'cryptojeff', 'gfworld', 'alex24b34', 'lester'];
-  const flowRow = (m, k, fresh) => { const r = UI.rng(m.id + 'f' + k + (fresh || '')), p = M.yesPct(m); r(); r(); const y = r() < p / 100, px = Math.round(y ? p : 100 - p) + (r() < .3 ? (r() < .5 ? -1 : 1) : 0);
-    return `<p class="fx__fr${fresh ? ' is-new' : ''}"><span><i class="${y ? 'y' : 'n'}"></i>${FN[Math.floor(r() * FN.length)]} <b class="${y ? 'up' : 'dn'}">${y ? 'YES' : 'NO'}</b></span><span>${px}\u00a2</span><span>$${[25, 50, 100, 200, 250, 500, 1000, 2500][Math.floor(r() * 8)].toLocaleString('en-US')}</span><span data-fa="${fresh ? 0 : 4 + k * 9 + Math.floor(r() * 7)}">${fresh ? 0 : 4 + k * 9}s</span></p>`; };
+  const flowRow = (m, k, fresh) => { const r = UI.rng(m.id + 'f' + k + (fresh || '')); r(); r();
+    let lab, cls, px;
+    if (m.type === 'multi') { const os = m.outcomes.slice(0, 4), t = r() * os.reduce((x, o) => x + o[1], 0); let acc = 0, o = os[0]; for (const q of os) { acc += q[1]; if (t <= acc) { o = q; break; } } lab = esc(o[0].replace(/\s*\(.*\)/, '')); cls = 'm'; px = Math.round(o[1]); }
+    else { const p = M.yesPct(m), y = r() < p / 100; lab = y ? 'YES' : 'NO'; cls = y ? 'up' : 'dn'; px = Math.round(y ? p : 100 - p) + (r() < .3 ? (r() < .5 ? -1 : 1) : 0); }
+    return `<p class="fx__fr${fresh ? ' is-new' : ''}"><span><i class="${cls === 'dn' ? 'n' : cls === 'm' ? 'm' : 'y'}"></i>${FN[Math.floor(r() * FN.length)]} <b class="${cls}">${lab}</b></span><span>${px}\u00a2</span><span>$${[25, 50, 100, 200, 250, 500, 1000, 2500][Math.floor(r() * 8)].toLocaleString('en-US')}</span><span data-fa="${fresh ? 0 : 4 + k * 9 + Math.floor(r() * 7)}">${fresh ? 0 : 4 + k * 9}s</span></p>`; };
   let flowN = 0;
   setInterval(() => { if (document.hidden) return; const f = $('[data-flow]'); if (!f) return;
     $$('[data-fa]', f).forEach(e => { e.dataset.fa = +e.dataset.fa + 1; e.textContent = e.dataset.fa + 's'; });
@@ -46,7 +49,7 @@
     let left;
     if (multi) {
       left = `<div class="fx__os">${m.outcomes.slice(0, 4).map(([n, v], i) => `<a class="fx__o" href="${url}&o=${i}"><i style="--c:${LC[i] || LC[3]}"></i><span class="fx__on">${esc(n)}</span><b>${pctTxt(v)}</b><span class="fx__ob"><span class="fx__yy">Yes ${Math.round(v)}\u00a2</span><span class="fx__nn">No ${100 - Math.round(v)}\u00a2</span></span></a>`).join('')}
-        ${m.outcomes.length > 4 ? `<a class="fx__more" href="${url}">+${m.outcomes.length - 4} more outcomes</a>` : ''}</div>`;
+        ${m.outcomes.length > 4 ? `<a class="fx__more" href="${url}">+${m.outcomes.length - 4} more outcomes</a>` : ''}</div><div class="fx__flow" data-flow><p class="fx__fh"><span>Order flow</span><span>Price</span><span>Size</span><span>Age</span></p>${Array.from({ length: 3 }, (_, k) => flowRow(m, k)).join('')}</div>`;
     } else {
       left = `<div class="fx__k"><span class="fx__p">${Math.round(p)}<small>${S.set.odds === 'cents' ? '\u00a2' : '%'}</small></span><span class="fx__ks">chance${m.d24 ? `<em class="${up ? 'up' : 'dn'}">${up ? '\u25b2' : '\u25bc'} ${Math.abs(m.d24).toFixed(1)} today</em>` : ''}</span></div>
         <div class="fx__side" role="radiogroup"><button class="fx__b fx__b--y is-on" data-side="0" role="radio" aria-checked="true">Yes<b>${Math.round(p)}\u00a2</b></button><button class="fx__b fx__b--n" data-side="1" role="radio" aria-checked="false">No<b>${100 - Math.round(p)}\u00a2</b></button></div>
@@ -94,17 +97,7 @@
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) paused = true;
   show(0, 1);
 
-  /* ---------- live price strip: the five quick assets, ticking ---------- */
-  const pxs = $('#pxs');
-  if (pxs) {
-    pxs.innerHTML = M.assets.map(a => { const q = M.quick.find(x => x.asset === a.id) || {}; return `<a class="pxs__i" href="${q.id ? 'market.html?m=' + q.id : 'quick.html'}" data-pa="${a.id}">${UI.glyph({ ticker: a.sym })}<span class="pxs__s">${a.sym}</span><b data-pp>--</b><em data-pch>--</em><svg viewBox="0 0 60 18" preserveAspectRatio="none" aria-hidden="true"><path data-psp/></svg></a>`; }).join('') + '<a class="pxs__all" href="quick.html">Quick markets</a>';
-    const tickP = () => { const now = Date.now() / 1000;
-      $$('[data-pa]', pxs).forEach(el => { const a = M.asset(el.dataset.pa), cur = M.priceAt(a.id, now), o = M.priceAt(a.id, now - 86400), d = (cur - o) / o * 100, up = d >= 0;
-        $('[data-pp]', el).textContent = UI.fmtPx(a, cur); const c = $('[data-pch]', el); c.textContent = (up ? '+' : '') + d.toFixed(2) + '%'; c.className = up ? 'up' : 'dn';
-        const pts = Array.from({ length: 24 }, (_, i) => { let v = 0; for (let j = 0; j < 9; j++) v += M.priceAt(a.id, now - 86400 + i * 3600 + j * 400); return v / 9; }); pts.push(cur); const mn = Math.min(...pts), mx = Math.max(...pts);
-        const p = $('[data-psp]', el); p.setAttribute('d', 'M' + pts.map((v, i) => (i / 24 * 60).toFixed(1) + ' ' + (17 - (v - mn) / (mx - mn || 1) * 16).toFixed(1)).join(' L')); p.setAttribute('class', up ? 'up' : 'dn'); }); };
-    tickP(); setInterval(() => { if (!document.hidden) tickP(); }, 1000);
-  }
+  UI.priceStrip($('#pxs'));
 
   /* ---------- hot topics ---------- */
   const TOPICS = [['Bitcoin', /bitcoin|\bbtc\b/i], ['Litecoin', /litecoin|\bltc\b|litvm/i], ['NATO', /nato/i], ['AI race', /\bai\b|agi|gpt|lmarena|openai/i], ['Satoshi', /satoshi/i], ['India', /india/i], ['Football', /uefa|ballon|barcelona|haaland/i]];
