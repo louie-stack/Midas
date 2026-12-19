@@ -4,24 +4,40 @@
 <!--bodyclass: app-page-->
 <!--scripts: js/ui.js, js/pages/markets.js-->
 
-<main class="pg" id="top">
-  <header class="ph ph--app">
-    <div>
-      <h1 class="ph__t">Markets</h1>
-      <p class="ph__s">Every price is the crowd's probability. Every winning share pays $1.</p>
-    </div>
-    <div class="ph__r">
-      <div class="ph__stat"><b id="mCount">960</b><span>Live markets</span></div>
-      <div class="ph__stat"><b>$9.14B</b><span>Traded</span></div>
-    </div>
+<main class="pg mx" id="top">
+  <header class="mx__h">
+    <h1 class="mx__t">Markets</h1>
+    <p class="mx__live"><span><i class="pm__live"></i><b id="mxNow">1,284</b> trading now</span><span><b id="mCount">960</b> live markets</span><span><b>$9.14B</b> traded</span></p>
   </header>
+
+  <section class="mx__top" aria-label="Featured markets">
+    <div class="fxc" id="fx" aria-roledescription="carousel">
+      <div class="fx__stage" id="fxStage" aria-live="polite"></div>
+      <div class="fx__nav">
+        <button class="fx__pv" id="fxPrev" aria-label="Previous market"><svg viewBox="0 0 10 10"><path d="M6.4 2L3.4 5l3 3"/></svg><span></span></button>
+        <div class="fx__dots" id="fxDots" role="tablist"></div>
+        <button class="fx__nx" id="fxNext" aria-label="Next market"><span></span><svg viewBox="0 0 10 10"><path d="M3.6 2l3 3-3 3"/></svg></button>
+      </div>
+    </div>
+    <aside class="mx__rail">
+      <section class="rl"><h2 class="rl__t">Hot topics</h2><ol class="hot" id="hot"></ol></section>
+      <section class="rl rl--q" id="qg" aria-label="Quick round"></section>
+    </aside>
+  </section>
+
+  <div class="tape" aria-label="Live trades"><span class="tape__cap"><i class="pm__live"></i>Live trades</span><div class="tape__v"><div class="tape__t" id="tape"></div></div></div>
+
+  <section class="blk" aria-label="Biggest movers">
+    <div class="sec-t"><h2>Biggest movers</h2><span class="sec-t__n">Odds that moved most in the last 24 hours</span></div>
+    <div class="mv" id="movers"></div>
+  </section>
 
   <section class="blk" aria-label="Boosted markets">
     <div class="sec-t"><h2>Boosted</h2><span class="sec-t__n">2&times; Midas Points on every trade</span></div>
     <div class="feat" id="feat"></div>
   </section>
 
-  <section aria-label="All markets">
+  <section aria-label="All markets" id="all">
     <div class="sec-t"><h2>All markets</h2><label class="srch"><svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg><input id="q" type="search" placeholder="Search markets" autocomplete="off"></label></div>
     <div class="bar" id="bar">
       <div class="chips" id="cats"></div>

@@ -19,7 +19,7 @@ window.Catalyst = (() => {
     if (k === 'community') { c.community = true; window.open('https://t.me/midashandxyz', '_blank', 'noopener'); toast('Community joined', 'Welcome in'); }
     if (k === 'x') { c.x = true; toast('X account verified', 'Linked to your Midas profile'); }
     LS.set('cat', c); Shell.emit(); };
-  const badge = `<svg viewBox="216 132 822 931"><use href="#mk"/></svg>`;
+  const badge = `<svg viewBox="8 7 48 50"><use href="#mk"/></svg>`;
   const render = (el, o = {}) => {
     if (!S.wallet) { el.innerHTML = `<div class="badge"><span class="badge__m">${badge}</span><div><b>Midas Catalyst</b><span class="mono">Unlocks market creation</span></div></div>
       <div class="cat">${tasks({ streak: 0, community: false, x: false, vol: 0 }).map(t => item(t, true)).join('')}</div>
