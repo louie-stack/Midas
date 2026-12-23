@@ -31,7 +31,7 @@ window.Shell = (() => {
   const avatarOld = (el, seed) => { seed = seed || 'midas'; const h = hash(seed);
     const raw = /^0x/i.test(seed) ? seed.slice(2, 4) : seed.replace(/[^A-Za-z0-9]/g, '').slice(0, 2);
     if (!el.classList.contains('av--xs')) el.textContent = (raw || 'MI').toUpperCase(); el.classList.add('av--txt', 'av--mono');
-    el.style.background = el.classList.contains('av--xs') ? `radial-gradient(circle at 35% 30%, #f6e3ae, hsl(${34 + h % 14} 55% 42%) 60%, #3a2c14)` : `radial-gradient(120% 120% at 30% 0%, hsl(${28 + h % 22} 45% ${16 + (h >> 5) % 8}%), #100e0b 70%)`; };
+    el.style.background = el.classList.contains('av--xs') ? `radial-gradient(circle at 35% 30%, #ffeab0, hsl(${34 + h % 14} 55% 42%) 60%, #3a2c14)` : `radial-gradient(120% 120% at 30% 0%, hsl(${28 + h % 22} 45% ${16 + (h >> 5) % 8}%), #100e0b 70%)`; };
   const fmtOdds = p => S.set.odds === 'cents' ? Math.round(p) + '\u00a2' : Math.round(p) + '%';
 
   /* ---------- toasts ---------- */

@@ -10,7 +10,7 @@
 
   /* ---------- header: slim, one row, thumb-sized controls ---------- */
   .nav { height: 58px; }
-  .brand { gap: 9px; } .brand__mk { height: 28px; width: 28px; } .brand__wm { height: 13px; width: 70.5px; }
+  .brand__wm { height: 17px; width: 81px; }
   .nav .wbtn { height: 36px; padding: 0 15px; font-size: 13px; }
   .burger { width: 38px; height: 38px; } .burger i { left: 11px; right: 11px; } .burger i:first-child { top: 15.5px; } .burger i:last-child { top: 21px; }
   .app-page .nav::before { opacity: 1; bottom: -18px; }
@@ -117,7 +117,7 @@
   .foot { padding: 52px var(--m) 26px; }
   .foot__main { grid-template-columns: 1fr; gap: 34px; padding-bottom: 36px; }
   .foot__id { gap: 18px; }
-  .foot__mk { height: 40px; width: 40px; } .foot__wm { height: 17px; width: 92.2px; }
+  .foot__wm { height: 30px; width: 143px; }
   .foot__tag { font-size: 15px; }
   .foot__form { margin-top: 4px; }
   .foot__cols { grid-template-columns: 1fr 1fr; gap: 26px 18px; }
@@ -162,22 +162,5 @@
   .band__track--flip .bi.is-out { opacity: 0; transform: translateY(-140%); }
   .band__track--flip .bi__h { display: none; }
 
-  /* markets: a cream panel, one headline, an even swipe row of cards */
-  .no-wheel .markets { padding: 60px 0 40px; margin-top: -28px; border-radius: 28px 28px 0 0; }
-  .no-wheel .m-head { gap: 18px; margin-bottom: 26px; }
-  .no-wheel .m-head .h2 { font-size: 40px; line-height: 1; }
-  .no-wheel .m-head__p { font-size: 15px; margin-top: 12px; }
-  .no-wheel .bento { display: flex; grid-auto-rows: auto; overflow-x: auto; scroll-snap-type: x mandatory; gap: 10px; padding: 0 var(--m) 6px; scroll-padding: 0 var(--m); scrollbar-width: none; overscroll-behavior-x: contain; }
-  .no-wheel .bento::-webkit-scrollbar { display: none; }
-  .no-wheel .bento .t { flex: 0 0 80%; aspect-ratio: 4 / 5; grid-row: auto !important; grid-column: auto !important; scroll-snap-align: start; border-radius: 20px; transform: none !important; opacity: 1 !important; }
-  .no-wheel .bento .t__b { padding: 18px 18px 18px; }
-  .no-wheel .bento .t h3 { font-size: 19px; line-height: 1.2; margin-bottom: 14px; }
-  .no-wheel .bento .t__row b { font-size: 40px !important; }
-  .no-wheel .bento .t__btns { display: flex !important; }
-  .no-wheel .bento .t__cat span:last-child { display: inline !important; }
-  /* the photos read as gold dot-matrix, like the rest of the site */
-  .no-wheel .bento .t::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-    background: radial-gradient(circle at 50% 50%, transparent 38%, rgba(8, 7, 5, .55) 42%) 0 0 / 5px 5px, linear-gradient(180deg, rgba(8, 7, 5, .1) 25%, rgba(8, 7, 5, .92) 82%); }
-  .no-wheel .bento .t__img { filter: grayscale(1) sepia(.55) saturate(1.5) brightness(.9) contrast(1.15); transform: none; }
-  .no-wheel .live { margin-top: 0; padding-top: 56px; background: #070606; }
+  .live { padding-top: 64px; }
 }

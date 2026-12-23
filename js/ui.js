@@ -36,10 +36,10 @@ window.UI = (() => {
   const SYM = { LTC: '\u0141', BTC: '\u20bf', ETH: '\u039e', SOL: 'S', NEAR: 'N', DOGE: '\u00d0' };
   let glDefs = false;
   const glInit = () => { if (glDefs || !document.body) return; glDefs = true;
-    document.body.insertAdjacentHTML('beforeend', '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="glg" gradientUnits="userSpaceOnUse" x1="4" y1="3" x2="20" y2="21"><stop offset="0" stop-color="#f8e7b6"/><stop offset=".55" stop-color="#e2bf74"/><stop offset="1" stop-color="#a8823f"/></linearGradient></defs></svg>'); };
+    document.body.insertAdjacentHTML('beforeend', '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="glg" gradientUnits="userSpaceOnUse" x1="4" y1="3" x2="20" y2="21"><stop offset="0" stop-color="#f8e7b6"/><stop offset=".55" stop-color="#f3c960"/><stop offset="1" stop-color="#a8823f"/></linearGradient></defs></svg>'); };
   /* ---------- subject art: each market's subject, decoded into an ordered-dither pixel field ----------
      the Greek/gold imagery of the brand, rendered the way a terminal would see it. one palette per category. */
-  const ACC = { Crypto: [232, 194, 122], Sports: [95, 220, 184], Political: [142, 166, 255], Technology: [185, 140, 255], Economy: [255, 174, 87], Culture: [255, 151, 184], News: [142, 166, 255], ag: [206, 212, 222] };
+  const ACC = { Crypto: [250, 206, 100], Sports: [95, 220, 184], Political: [142, 166, 255], Technology: [185, 140, 255], Economy: [236, 222, 184], Culture: [255, 151, 184], News: [142, 166, 255], ag: [206, 212, 222] };
   const SRC = { ltc: [.5, .5], chip: [.5, .45], ballot: [.5, .45], columns: [.5, .35], stadium: [.5, .5], oil: [.5, .45], vault: [.5, .4], scales: [.42, .55], coinhand: [.55, .55], coins: [.5, .55], touch: [.4, .45], statue: [.48, .4], statue_w: [.5, .5], hand_w: [.5, .5], };
   const subj = m => {
     const q = (m.q || '').toLowerCase(), t = m.ticker || '';
@@ -114,7 +114,7 @@ window.UI = (() => {
   let pmOn = false;
   const pmInit = () => {
     if (pmOn) return; pmOn = true;
-    document.body.insertAdjacentHTML('beforeend', '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="pmg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2bf74" stop-opacity=".24"/><stop offset="1" stop-color="#e2bf74" stop-opacity="0"/></linearGradient><linearGradient id="pml" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8a6a2e"/><stop offset=".7" stop-color="#e2bf74"/><stop offset="1" stop-color="#f6e3ae"/></linearGradient></defs></svg>');
+    document.body.insertAdjacentHTML('beforeend', '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="pmg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3c960" stop-opacity=".24"/><stop offset="1" stop-color="#f3c960" stop-opacity="0"/></linearGradient><linearGradient id="pml" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8a6a2e"/><stop offset=".7" stop-color="#f3c960"/><stop offset="1" stop-color="#ffeab0"/></linearGradient></defs></svg>');
     document.addEventListener('pointermove', e => { const c = e.target.closest && e.target.closest('.pm'); if (!c) return; const r = c.getBoundingClientRect();
       c.style.setProperty('--mx', (e.clientX - r.left).toFixed(0) + 'px'); c.style.setProperty('--my', (e.clientY - r.top).toFixed(0) + 'px'); }, { passive: true });
     setInterval(() => {
