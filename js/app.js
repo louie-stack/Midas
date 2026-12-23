@@ -3,16 +3,17 @@
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const isM = innerWidth <= 860;
+  const tall = isM || innerWidth / innerHeight < .92;   // portrait tablets use the portrait art too
   const IMG = window.MIDAS_IMG || {};
   gsap.registerPlugin(ScrollTrigger, SplitText);
   window.__ready = false;
 
   /* ---------- hero ---------- */
   const imgD = $('#heroImg'), imgM = $('#heroImgM');
-  const src = isM ? imgM : imgD;
-  if (!isM) imgM.removeAttribute('src');
+  const src = tall ? imgM : imgD;
+  if (!tall) imgM.removeAttribute('src');
   let dec = null;
-  try { dec = Decode.attach($('#heroGL'), src, { align: isM ? [.5, .5] : [.62, .5], beam: isM ? [-.06, .33, .23, .53] : [.36, -.04, .5, .3], matte: isM ? (IMG['matte-m'] || 'img/matte-m.webp') : (IMG.matte || 'img/matte.webp') }); } catch (e) { console.warn(e); }
+  try { dec = Decode.attach($('#heroGL'), src, { align: tall ? [.5, .5] : [.62, .5], beam: tall ? [-.06, .33, .23, .53] : [.36, -.04, .5, .3], matte: tall ? (IMG['matte-m'] || 'img/matte-m.webp') : (IMG.matte || 'img/matte.webp') }); } catch (e) { console.warn(e); }
   if (!dec) { document.documentElement.classList.add('no-gl'); src.hidden = false; }
 
   // giant wordmark, drawn once per size and composited behind the statue in the shader
@@ -26,7 +27,7 @@
     let fs = 100; font(fs);
     const paint = (txt, px, base, f) => { font(f); const g = x.createLinearGradient(0, base - f * .72, 0, base);
       g.addColorStop(0, 'rgba(240,230,210,.96)'); g.addColorStop(1, 'rgba(196,166,116,.5)'); x.fillStyle = g; x.fillText(txt, px, base); };
-    if (isM) {
+    if (tall) {
       const tw = x.measureText('MIDAS').width; fs = fs * W * .9 / tw; font(fs);
       paint('MIDAS', (W - x.measureText('MIDAS').width) / 2, H * .46, fs);
     } else {

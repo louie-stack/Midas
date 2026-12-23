@@ -7,7 +7,7 @@
   const root = $('#markets'); if (!root) return;
   const cards = $$('.tc', root), reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, isM = innerWidth <= 860;
   const clamp = x => Math.min(1, Math.max(0, x)), ss = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); }, lerp = (a, b, t) => a + (b - a) * t;
-  if (reduce) { root.classList.add('is-still'); cards.forEach(c => c.style.setProperty('--g', 1.5)); return; }
+  if (reduce) { root.classList.add('is-still', 'is-risen'); $$('img', root).forEach(i => { i.decoding = 'sync'; i.loading = 'eager'; }); cards.forEach(c => c.style.setProperty('--g', 1.5)); return; }
 
   if (isM) {
     root.classList.add('is-row');
@@ -23,7 +23,7 @@
   const measure = () => {
     const r = pin.getBoundingClientRect(), s = set.getBoundingClientRect(), cw = cards[0].offsetWidth, ch = cards[0].offsetHeight;
     const hx = s.left - r.left + s.width * .418, hy = s.top - r.top + s.height * .468;       // where his fingers rest on a card
-    G = { w: r.width, h: r.height, cw, ch, x: hx - cw, y: Math.min(hy - ch * .5, r.height - ch - 44), pitch: cw + 22, bx: hx - cw * .62 };
+    G = { w: r.width, h: r.height, cw, ch, x: hx - cw, y: Math.min(Math.max(hy - ch * .5, $('.h2', head).getBoundingClientRect().bottom - r.top + 30), r.height - ch - 44), pitch: cw + 22, bx: hx - cw * .62 };
     beam.style.left = G.bx + 'px';
   };
   // t: -1 waiting below, 0 under his hand, 1+ moved aside to the left. Each step travels, then rests.
@@ -31,8 +31,8 @@
   const apply = p => {
     if (!G) return;
     const rise = ss(0, .13, p);
-    halo.style.transform = `translate(-50%, -50%) translateY(${(1 - rise) * 62}%)`; halo.style.opacity = ss(.01, .1, p);
-    statue.style.filter = `brightness(${lerp(.34, 1, rise).toFixed(3)})`;
+    halo.style.transform = `translate(-50%, -50%) translateY(${(1 - rise) * 62}%)`; halo.style.opacity = ss(.035, .11, p);
+    statue.style.opacity = lerp(.3, 1, ss(0, .07, p)).toFixed(3);
     const f = settle(clamp((p - IN + .03) / (1 - IN - .02)) * N) - 1;   // which card is under the hand
     cards.forEach((c, i) => {
       const t = f - i, up = clamp(t + 1), aside = Math.max(0, t);
@@ -46,9 +46,17 @@
     // the light leans toward the card on its way up, then settles on the hand
     const u = clamp(f + 1) , trav = Math.sin(Math.PI * ((f % 1 + 1) % 1));
     const ax = G.x + G.cw * .62, ay = G.y + G.ch * .4, ang = Math.atan2(ax - G.bx, ay + G.h * .12) * 180 / Math.PI;
-    beam.style.transform = `translateX(-50%) rotate(${(-ang + trav * 7).toFixed(2)}deg)`; beam.style.opacity = (.35 * rise + .65 * u * (1 - trav * .45)).toFixed(3);
+    beam.style.transform = `translateX(-50%) rotate(${(-ang + trav * 7).toFixed(2)}deg)`; beam.style.opacity = (.3 * rise + .42 * u * (1 - trav * .45)).toFixed(3);
     head.style.opacity = lerp(.0, 1, ss(.0, .08, p));
   };
+  // once the hero is up, fetch and decode everything here, then draw a few cards behind the opaque hero for a moment:
+  // the GPU has its effects compiled before anyone scrolls this far, and none of it competes with the hero for bandwidth
+  const warm = () => { const im = $$('img', root); im.forEach(i => { i.loading = 'eager'; });
+    Promise.all(im.map(i => i.decode().catch(() => {}))).then(() => { const stage = $('.hero__media'); if (!stage || scrollY > innerHeight * .5) return;
+      const g = document.createElement('div'); g.className = 'touch__warm'; g.setAttribute('aria-hidden', 'true'); g.inert = true;
+      [.35, .9, 1.5].forEach((v, i) => { const c = cards[i].cloneNode(true); c.removeAttribute('href'); c.style.cssText = `--g:${v};transform:translate3d(${40 + i * 300}px,120px,0) rotate(${i - 1}deg);opacity:${1 - i * .2}`; g.append(c); });
+      stage.prepend(g); setTimeout(() => g.remove(), 900); }); };
+  const wait = () => window.__ready ? warm() : setTimeout(wait, 150); wait();
   measure(); addEventListener('resize', () => { measure(); apply(st.progress); });
   const st = ScrollTrigger.create({ trigger: pin, start: 'top top', end: () => '+=' + Math.round(innerHeight * 3.4), pin: true, scrub: true,
     onRefresh: s => { measure(); apply(s.progress); }, onUpdate: s => target = s.progress });

@@ -86,7 +86,7 @@ body::after { content: ''; position: fixed; inset: 0; z-index: 80; pointer-event
 .menu__foot { display: flex; align-items: center; gap: 10px; color: var(--mute); }
 .menu__foot i { width: 6px; height: 6px; border-radius: 50%; background: var(--yes); }
 .menu-open .nav { color: var(--bone); } .menu-open .nav::before { opacity: 0 !important; }
-.nav__net { display: inline-flex; align-items: center; gap: 9px; color: var(--mute); }
+.nav__net { white-space: nowrap; display: inline-flex; align-items: center; gap: 9px; color: var(--mute); }
 .nav__net i { width: 6px; height: 6px; border-radius: 50%; background: var(--yes); box-shadow: 0 0 10px var(--yes); }
 .nav.is-light { color: var(--pink); }
 .nav.is-light .nav__links > a, .nav.is-light .nav__net { color: var(--pmute); }
@@ -291,7 +291,7 @@ body::after { content: ''; position: fixed; inset: 0; z-index: 80; pointer-event
   .nav { height: 64px; grid-template-columns: 1fr auto; } .nav__links, .nav__net { display: none; } .burger { display: block; } .nav__end { gap: 10px; }
   .hero { min-height: 620px; }
   .hero__media video, .hero__media img { object-position: 50% 50%; }
-  .hero::after { background: linear-gradient(rgba(0, 0, 0, .6), transparent 30%, transparent 50%, rgba(0, 0, 0, .9) 82%); }
+  .hero::after { background: linear-gradient(rgba(0, 0, 0, .6), transparent 30%, transparent 46%, rgba(0, 0, 0, .72) 68%, rgba(0, 0, 0, .94) 84%); }
   .hero__k { top: 92px; }
   .hero__bl { bottom: 64px; right: var(--m); }
   .hero__t { font-size: clamp(32px, 9vw, 46px); margin-bottom: 22px; }
@@ -379,16 +379,13 @@ body::after { content: ''; position: fixed; inset: 0; z-index: 80; pointer-event
 /* 4 the touch. The set is a 16:9 stage pinned to the bottom right, so halo, statue and hand always line up */
 .touch { position: relative; background: #000; z-index: 3; }
 .touch__pin { position: relative; height: 100svh; min-height: 660px; overflow: hidden; background: #000; }
-.touch__set { --sw: calc(max(100vw, 177.8svh) * .94); position: absolute; right: 0; bottom: 0; width: var(--sw); aspect-ratio: 2000 / 1126; pointer-events: none; }
+.touch__set { --sw: min(calc(max(100vw, 177.8svh) * .94), 196svh); position: absolute; right: 0; bottom: 0; width: var(--sw); aspect-ratio: 2000 / 1126; pointer-events: none; }
 .touch__set--f { z-index: 4; } .touch__set img { width: 100%; height: 100%; }
 .halo { position: absolute; left: 83.6%; top: 31%; width: 32.5%; aspect-ratio: 1; transform: translate(-50%, -50%); }
-.halo i { position: absolute; inset: 0; border-radius: 50%; }
-.halo__ring { background: conic-gradient(from 212deg, #fff2c6, #f3c960 9%, #a87a22 22%, #6b4c10 34%, #c4942f 46%, #ffe08a 54%, #b48424 66%, #7d5c18 78%, #efc04c 90%, #fff2c6);
-  -webkit-mask: radial-gradient(closest-side, transparent calc(100% - 9px), #000 calc(100% - 8px), #000 calc(100% - 1px), transparent); mask: radial-gradient(closest-side, transparent calc(100% - 9px), #000 calc(100% - 8px), #000 calc(100% - 1px), transparent); }
-.halo .halo__glow { inset: -34%; background: radial-gradient(closest-side, rgba(255, 226, 150, .2), rgba(243, 201, 96, .09) 48%, transparent); }
-.touch__beam { position: absolute; z-index: 3; top: -12svh; width: 74svh; height: 128svh; transform-origin: 50% 0; mix-blend-mode: screen; pointer-events: none; opacity: 0; will-change: transform, opacity;
-  background: conic-gradient(from 166deg at 50% 0, transparent 0deg, rgba(255, 224, 168, .24) 11deg, rgba(255, 236, 196, .36) 14deg, rgba(255, 224, 168, .24) 17deg, transparent 28deg);
-  -webkit-mask: linear-gradient(#000 8%, rgba(0, 0, 0, .5) 45%, transparent 88%); mask: linear-gradient(#000 8%, rgba(0, 0, 0, .5) 45%, transparent 88%); }
+.touch__set .halo img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.touch__set .halo .halo__glow { inset: -45%; width: 190%; height: 190%; max-width: none; }
+.halo { will-change: transform, opacity; } #touchStatue { will-change: opacity; }
+.touch__beam { position: absolute; z-index: 3; top: -6svh; width: 70svh; height: 120svh; max-width: none; transform-origin: 50% 0; pointer-events: none; opacity: 0; will-change: transform, opacity; }
 .touch__h { position: absolute; z-index: 5; left: var(--m); top: clamp(92px, 11.5svh, 150px); }
 .touch__h .tlink { position: absolute; left: 0; top: calc(100svh - clamp(92px, 11.5svh, 150px) - clamp(64px, 9svh, 96px)); white-space: nowrap; }
 .touch__h .h2 { font-size: clamp(40px, 4.3vw, 80px); }
@@ -398,12 +395,11 @@ body::after { content: ''; position: fixed; inset: 0; z-index: 80; pointer-event
 .tc { --g: 0; --r: 20px; position: absolute; left: 0; top: 0; width: clamp(240px, min(22vw, 35.5svh), 420px); aspect-ratio: 4 / 5; border-radius: var(--r); overflow: hidden; background: #0a0907; color: var(--bone); display: flex; flex-direction: column; justify-content: space-between; padding: 20px 22px 22px; will-change: transform; isolation: isolate; }
 .tc__art, .tc__rim { position: absolute; inset: 0; border-radius: inherit; z-index: -1; overflow: hidden; }
 .tc__art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.tc__stone { filter: grayscale(1) brightness(.42) contrast(1.1); }
 .tc__gold { -webkit-mask-image: radial-gradient(circle at 96% 24%, #000 calc(var(--g) * 100% - 14%), transparent calc(var(--g) * 100%)); mask-image: radial-gradient(circle at 96% 24%, #000 calc(var(--g) * 100% - 14%), transparent calc(var(--g) * 100%)); }
-.tc__art::after { content: ''; position: absolute; inset: 0; background: linear-gradient(rgba(0, 0, 0, .5), transparent 22%, transparent 42%, rgba(0, 0, 0, .8) 68%, #050403 92%); }
-.tc__rim { padding: 1px; background: linear-gradient(150deg, rgba(236, 226, 206, .24), rgba(236, 226, 206, .08)); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
-.tc__rim::after { content: ''; position: absolute; inset: 0; background: linear-gradient(200deg, #fff2c6, #f3c960 22%, #a87a22 48%, #ffe08a 70%, #a87a22); opacity: clamp(0, var(--g) * 1.6 - .5, .9); }
-.tc__top { display: flex; justify-content: space-between; color: rgba(239, 232, 218, .72); }
+.tc__art::after { content: ''; position: absolute; inset: 0; background: linear-gradient(rgba(0, 0, 0, .82), rgba(0, 0, 0, .5) 11%, transparent 27%, transparent 42%, rgba(0, 0, 0, .8) 68%, #050403 92%); }
+.tc__rim { border: 1px solid rgba(236, 226, 206, .16); overflow: visible; }
+.tc__rim::after { content: ''; position: absolute; inset: -1px; border-radius: inherit; border: 1px solid var(--g2); border-top-color: #ffe9ae; border-bottom-color: #b48424; opacity: clamp(0, var(--g) * 1.6 - .5, .9); }
+.tc__top { display: flex; justify-content: space-between; color: rgba(239, 232, 218, .9); }
 .tc__top span:first-child { color: var(--g1); }
 .tc__b { display: flex; flex-direction: column; gap: 16px; }
 .tc__q { font: 500 clamp(18px, 1.55vw, 26px)/1.14 var(--disp); letter-spacing: -.01em; text-wrap: balance; }
@@ -411,6 +407,7 @@ body::after { content: ''; position: fixed; inset: 0; z-index: 80; pointer-event
 .tc__n { font: 300 clamp(40px, 3.5vw, 60px)/.82 var(--num); letter-spacing: -.05em; } .tc__n small { font-size: .42em; color: var(--g2); vertical-align: top; margin-left: 3px; letter-spacing: 0; }
 .tc__yn { display: flex; gap: 6px; } .tc__yn span { display: grid; place-items: center; height: 32px; padding: 0 11px; border-radius: 99px; font: 500 12.5px/1 var(--sans); white-space: nowrap; background: rgba(255, 122, 104, .13); color: #ff9a8b; } .tc__yn span:first-child { background: rgba(110, 227, 154, .15); color: var(--yes); }
 @media (min-width: 861px) { .tc:hover .tc__q { color: var(--g1); } .tc__q { transition: color .4s; } }
+.hero__media { isolation: isolate; z-index: 0; } .hero__media .touch__warm { z-index: 0; overflow: hidden; } .hero__media .touch__warm img { object-position: 50% 50%; } .hero__media #heroGL { z-index: 1; }
 .live__t { font-size: clamp(40px, 4.3vw, 80px); }
 
 @property --g { syntax: '<number>'; inherits: true; initial-value: 0; }
@@ -418,7 +415,6 @@ body::after { content: ''; position: fixed; inset: 0; z-index: 80; pointer-event
   .touch__pin { height: auto; min-height: 0; padding: 0 0 72px; display: flex; flex-direction: column; }
   .touch__set { --sw: 152vw; right: -5vw; bottom: auto; top: 96px; }
   .halo { width: 38%; opacity: 0; transform: translate(-50%, 0); transition: transform 1.8s var(--ease), opacity 1.2s; } .is-risen .halo { opacity: 1; transform: translate(-50%, -50%); }
-  .halo__ring { -webkit-mask: radial-gradient(closest-side, transparent calc(100% - 6px), #000 calc(100% - 5px), #000 calc(100% - 1px), transparent); mask: radial-gradient(closest-side, transparent calc(100% - 6px), #000 calc(100% - 5px), #000 calc(100% - 1px), transparent); }
   .touch__beam { display: none; }
   .touch__set--f { z-index: 1; } .touch__set--f::after { content: ''; position: absolute; inset: 45% 0 -1px; background: linear-gradient(transparent, #000 88%); }
   .touch__h { position: relative; top: auto; left: auto; order: 1; padding: calc(96px + 74vw) var(--m) 26px; display: flex; flex-direction: column; align-items: flex-start; gap: 16px; } .touch__h .tlink { position: relative; top: auto; }
@@ -427,5 +423,12 @@ body::after { content: ''; position: fixed; inset: 0; z-index: 80; pointer-event
   .tc { position: relative; flex: 0 0 78%; width: auto; scroll-snap-align: start; padding: 18px; transition: --g 1.5s cubic-bezier(.3, .1, .2, 1) .15s; } .tc.is-gold { --g: 1.5; }
   .tc__q { font-size: 21px; } .tc__n { font-size: 46px; }
 }
-/* reduced motion: a plain row */
-.is-still .touch__cards { position: relative; display: flex; gap: 16px; overflow-x: auto; padding: 46svh var(--m) 60px; } .is-still .tc { position: relative; flex: none; } .is-still .touch__pin { height: auto; }
+/* portrait tablets: a bigger headline fills the dark above him */
+@media (min-width: 861px) and (max-aspect-ratio: 11/10) { .touch__set { --sw: 116vw; } .hero__media { top: -14%; height: 114%; } .hero__t { font-size: 6.4vw; } .touch__h .h2 { font-size: 10.4vw; } .touch__h { top: 13svh; } .touch__h .tlink { top: calc(87svh - 80px); } .nav__net { display: none; } }
+/* reduced motion: the statue, then a plain row of gold cards under him */
+@media (min-width: 861px) {
+  .is-still .touch__pin { height: auto; --sh: calc(min(max(100vw, 177.8svh) * .94, 196svh) * .563); } .is-still .touch__set { top: 0; bottom: auto; } .is-still .touch__beam { display: none; }
+  .is-still .touch__set--f::after { content: ''; position: absolute; inset: 70% 0 -1px; background: linear-gradient(transparent, #000 92%); }
+  .is-still .touch__cards { position: relative; inset: auto; z-index: 5; display: flex; gap: 16px; overflow-x: auto; padding: calc(var(--sh) + 8px) var(--m) 72px; }
+  .is-still .tc { position: relative; flex: none; } .is-still .touch__h .tlink { position: relative; top: auto; display: block; width: max-content; margin-top: 22px; }
+}

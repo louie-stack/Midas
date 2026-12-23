@@ -12,8 +12,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/fonts.css?v=f1556b60">
-<link rel="stylesheet" href="css/main.css?v=dec0dc39">
-<link rel="stylesheet" href="css/ui.css?v=af8dfd75">
+<link rel="stylesheet" href="css/main.css?v=ecd6a680">
+<link rel="stylesheet" href="css/ui.css?v=2fa45057">
 <link rel="stylesheet" href="css/m.css?v=1bcb2490">
 </head>
 <body data-page="home" class="">
@@ -90,7 +90,7 @@
   <!-- 1 HERO: the touch -->
   <section class="hero" id="hero">
     <div class="hero__media">
-      <img id="heroImg" src="img/hero.webp" alt="A gold statue of King Midas reaching into a beam of light" hidden>
+      <img id="heroImg" fetchpriority="high" src="img/hero.webp" alt="A gold statue of King Midas reaching into a beam of light" hidden>
       <img id="heroImgM" src="img/hero-m.webp" alt="" hidden>
       <canvas id="heroGL"></canvas>
     </div>
@@ -163,42 +163,42 @@
   <section class="touch" id="markets">
     <div class="touch__pin" id="touchPin">
       <div class="touch__set" id="touchSet" aria-hidden="true">
-        <div class="halo" id="halo"><i class="halo__glow"></i><i class="halo__ring"></i></div>
+        <div class="halo" id="halo"><img class="halo__glow" src="img/halo-glow.webp" alt="" loading="lazy" decoding="async"><img class="halo__ring" src="img/halo.webp" alt="" loading="lazy" decoding="async"></div>
       </div>
-      <div class="touch__beam" id="touchBeam" aria-hidden="true"></div>
+      <img class="touch__beam" id="touchBeam" src="img/beam.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
       <div class="touch__cards" id="touchCards">
         <a class="tc" href="market.html?m=ltc-100-2026">
-          <span class="tc__art"><img class="tc__stone" src="img/c-ltc.webp" alt="" loading="lazy"><img class="tc__gold" src="img/c-ltc.webp" alt="" loading="lazy"></span>
+          <span class="tc__art"><img class="tc__stone" src="img/s-ltc.webp" alt="" loading="lazy" decoding="async"><img class="tc__gold" src="img/c-ltc.webp" alt="" loading="lazy" decoding="async"></span>
           <span class="tc__rim"></span>
           <span class="tc__top mono"><span>Crypto</span><span>Vol. $64.01M</span></span>
           <span class="tc__b"><b class="tc__q">Litecoin hits $100 before the end of 2026?</b><span class="tc__o"><span class="tc__n">92<small>%</small></span><span class="tc__yn"><span>Yes 92¢</span><span>No 8¢</span></span></span></span>
         </a>
         <a class="tc" href="market.html?m=haaland-ballon-dor">
-          <span class="tc__art"><img class="tc__stone" src="img/c-ball.webp" alt="" loading="lazy"><img class="tc__gold" src="img/c-ball.webp" alt="" loading="lazy"></span>
+          <span class="tc__art"><img class="tc__stone" src="img/s-ball.webp" alt="" loading="lazy" decoding="async"><img class="tc__gold" src="img/c-ball.webp" alt="" loading="lazy" decoding="async"></span>
           <span class="tc__rim"></span>
           <span class="tc__top mono"><span>Sports</span><span>Vol. $6.61M</span></span>
           <span class="tc__b"><b class="tc__q">Erling Haaland wins the 2026 Ballon d'Or?</b><span class="tc__o"><span class="tc__n">65<small>%</small></span><span class="tc__yn"><span>Yes 65¢</span><span>No 35¢</span></span></span></span>
         </a>
         <a class="tc" href="market.html?m=us-nato-withdrawal">
-          <span class="tc__art"><img class="tc__stone" src="img/c-globe.webp" alt="" loading="lazy"><img class="tc__gold" src="img/c-globe.webp" alt="" loading="lazy"></span>
+          <span class="tc__art"><img class="tc__stone" src="img/s-globe.webp" alt="" loading="lazy" decoding="async"><img class="tc__gold" src="img/c-globe.webp" alt="" loading="lazy" decoding="async"></span>
           <span class="tc__rim"></span>
           <span class="tc__top mono"><span>Politics</span><span>Vol. $303.15M</span></span>
           <span class="tc__b"><b class="tc__q">The US formally starts leaving NATO in 2026?</b><span class="tc__o"><span class="tc__n">69<small>%</small></span><span class="tc__yn"><span>Yes 69¢</span><span>No 31¢</span></span></span></span>
         </a>
         <a class="tc" href="market.html?m=gpt-6-2026">
-          <span class="tc__art"><img class="tc__stone" src="img/c-chip.webp" alt="" loading="lazy"><img class="tc__gold" src="img/c-chip.webp" alt="" loading="lazy"></span>
+          <span class="tc__art"><img class="tc__stone" src="img/s-chip.webp" alt="" loading="lazy" decoding="async"><img class="tc__gold" src="img/c-chip.webp" alt="" loading="lazy" decoding="async"></span>
           <span class="tc__rim"></span>
           <span class="tc__top mono"><span>Tech</span><span>Vol. $2.53M</span></span>
           <span class="tc__b"><b class="tc__q">OpenAI releases GPT-6 before 2027?</b><span class="tc__o"><span class="tc__n">58<small>%</small></span><span class="tc__yn"><span>Yes 58¢</span><span>No 42¢</span></span></span></span>
         </a>
         <a class="tc" href="market.html?m=crude-120-or-55">
-          <span class="tc__art"><img class="tc__stone" src="img/c-oil.webp" alt="" loading="lazy"><img class="tc__gold" src="img/c-oil.webp" alt="" loading="lazy"></span>
+          <span class="tc__art"><img class="tc__stone" src="img/s-oil.webp" alt="" loading="lazy" decoding="async"><img class="tc__gold" src="img/c-oil.webp" alt="" loading="lazy" decoding="async"></span>
           <span class="tc__rim"></span>
           <span class="tc__top mono"><span>Economy</span><span>Vol. $503.40k</span></span>
           <span class="tc__b"><b class="tc__q">Oil pumps to $120 before it dumps to $55?</b><span class="tc__o"><span class="tc__n">44<small>%</small></span><span class="tc__yn"><span>Yes 44¢</span><span>No 56¢</span></span></span></span>
         </a>
       </div>
-      <div class="touch__set touch__set--f" aria-hidden="true"><img id="touchStatue" src="img/statue-cut.webp" alt="" loading="lazy"></div>
+      <div class="touch__set touch__set--f" aria-hidden="true"><img id="touchStatue" src="img/statue-cut.webp" alt="" loading="lazy" decoding="async"></div>
       <header class="touch__h"><h2 class="h2">Everything<br>has a price.</h2><a class="tlink" href="markets.html">View all 960 markets</a></header>
     </div>
   </section>
@@ -335,8 +335,8 @@
 <script src="vendor/SplitText.min.js?v=8b363297"></script>
 <script src="vendor/lenis.min.js?v=e4bb975a"></script>
 <script src="js/decode.js?v=c742ae82"></script>
-<script src="js/app.js?v=590498ea"></script>
-<script src="js/touch.js?v=f8dcdfcb"></script>
+<script src="js/app.js?v=cf9df301"></script>
+<script src="js/touch.js?v=86a101c5"></script>
 <script src="js/live.js?v=cefa1129"></script>
 </body>
 </html>
