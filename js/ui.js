@@ -46,7 +46,7 @@ window.UI = (() => {
   const pctHtml = p => fmtOdds(p).replace(/[%\u00a2]/, s => '<small>' + s + '</small>');
 
   /* ---------- the market card: question, odds, a week of history, Yes or No ---------- */
-  const OC = ['#f3c960', '#efe8da', '#8fb3c9', '#b8845a'];
+  const OC = ['#dfbf7a', '#efe8da', '#8fb3c9', '#b8845a'];
   const delta = (v, tail = '') => Math.abs(v) < .05 ? `<span class="dt">No change${tail}</span>` : `<span class="dt ${v > 0 ? 'up' : 'dn'}"><i class="tri"></i>${Math.abs(v).toFixed(1)}${tail ? `<em>${tail}</em>` : ''}</span>`;
   const spark = (pts, w = 200, h = 56) => { const n = pts.length; let mn = Math.min(...pts), mx = Math.max(...pts); const pad = Math.max(0, 8 - (mx - mn)) / 2 + 1; mn -= pad; mx += pad;
     const P = pts.map((v, i) => [(i / (n - 1) * w).toFixed(1), (h - (v - mn) / (mx - mn) * h).toFixed(1)]);

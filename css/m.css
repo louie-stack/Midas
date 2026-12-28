@@ -134,5 +134,5 @@
   .band__track--flip .bi.is-on { opacity: 1; transform: translateY(-50%); }
   .band__track--flip .bi.is-out { opacity: 0; transform: translateY(-140%); }
 
-  .live { padding-top: 64px; }
+  .hero__cta { flex-wrap: wrap; gap: 18px 26px; } .hero__lit { order: -1; flex: 0 0 100%; padding: 0; border: 0; height: auto; }
 }

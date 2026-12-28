@@ -31,6 +31,7 @@
     float ta = uTexRes.x / uTexRes.y;
     vec2 iuv = cover(v); iuv.y = 1. - iuv.y;                               // image space, y down
     vec3 raw = texture(uTex, iuv).rgb;
+    raw = mix(vec3(dot(raw, vec3(.3, .59, .11))), raw, .72);               // calmer gold: less yellow, same brightness
     // statue matte, used soft (as cut): the wordmark and the light meet the gold edge exactly, no halo
     float k = texture(uMatte, iuv).r;
     // an inset version for light that lands on the statue, so it never spills past the rim
@@ -79,7 +80,7 @@
       col = mix(col, tx.rgb * lit * on, tx.a * (1. - k) * uTextOn);
     }
 
-    vec3 warm = vec3(1., .85, .6);
+    vec3 warm = vec3(1., .91, .76);
     col += warm * (beam * .34 + smoke * .16 * breathe) * (1. - k * .8);
 
     // ---- dust: three depths of fine motes, swirling, brightest in the light

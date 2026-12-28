@@ -17,7 +17,7 @@ def ver(path):
     f = ROOT / path
     return hashlib.md5(f.read_bytes()).hexdigest()[:8] if f.exists() else '0'
 
-VENDOR = ['vendor/gsap.min.js', 'vendor/ScrollTrigger.min.js', 'vendor/SplitText.min.js', 'vendor/lenis.min.js']
+VENDOR = ['vendor/gsap.min.js', 'vendor/ScrollTrigger.min.js', 'vendor/lenis.min.js']
 
 def build(src):
     raw = src.read_text(encoding='utf-8')

@@ -5,7 +5,7 @@
   const isM = innerWidth <= 860;
   const tall = isM || innerWidth / innerHeight < .92;   // portrait tablets use the portrait art too
   const IMG = window.MIDAS_IMG || {};
-  gsap.registerPlugin(ScrollTrigger, SplitText);
+  gsap.registerPlugin(ScrollTrigger);
   window.__ready = false;
 
   /* ---------- hero ---------- */
@@ -26,7 +26,8 @@
     const font = f => { x.font = `500 ${f}px "Clash Display"`; if ('letterSpacing' in x) x.letterSpacing = `${-f * .04}px`; };
     let fs = 100; font(fs);
     const paint = (txt, px, base, f) => { font(f); const g = x.createLinearGradient(0, base - f * .72, 0, base);
-      g.addColorStop(0, 'rgba(240,230,210,.96)'); g.addColorStop(1, 'rgba(196,166,116,.5)'); x.fillStyle = g; x.fillText(txt, px, base); };
+      // LitVM's own blues, kept quiet: ice at the top of the letters, teal as they fall into the dark
+      g.addColorStop(0, 'rgba(236,240,240,.96)'); g.addColorStop(.45, 'rgba(172,199,212,.76)'); g.addColorStop(1, 'rgba(72,122,138,.5)'); x.fillStyle = g; x.fillText(txt, px, base); };
     if (tall) {
       const tw = x.measureText('MIDAS').width; fs = fs * W * .9 / tw; font(fs);
       paint('MIDAS', (W - x.measureText('MIDAS').width) / 2, H * .46, fs);
@@ -85,85 +86,28 @@
 
   /* ---------- reveals ---------- */
   if (!reduce) {
-    $$('.h2').filter(h => !h.closest('.story')).forEach(h => { const s = new SplitText(h, { type: 'lines', mask: 'lines' });
-      gsap.from(s.lines, { yPercent: 105, duration: 1.3, ease: 'expo.out', stagger: .08, scrollTrigger: { trigger: h, start: 'top 86%' } }); });
-    $$('.lede, .seg, .m-head .tlink, .qlist li, .foot__id, .foot__cols div, .foot__bot').forEach(el =>
-      gsap.from(el, { autoAlpha: 0, y: 22, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 92%' } }));
-    // story headline: each word lights as the section arrives, and "believe." turns to gold
-    const sh = new SplitText('.story .h2', { type: 'words' }); const last = sh.words[sh.words.length - 1]; last.classList.add('gw');
-    if (!isM) gsap.fromTo(sh.words, { opacity: .14 }, { opacity: 1, stagger: .12, ease: 'none', scrollTrigger: { trigger: '.story', start: 'top 75%', end: 'top 5%', scrub: true } });
-    gsap.fromTo(last, { '--gw': 0 }, { '--gw': 1, ease: 'none', scrollTrigger: { trigger: '.story', start: 'top 20%', end: 'top -10%', scrub: true } });
-        // the golden touch: veins of gold spread out from the fingertip as the section scrolls in
-    const cta = $('.cta'); if (cta) { const IW = 2560, IH = 1440, TX = .345, TY = .735;
-    const place = () => { const w = cta.clientWidth, h = cta.clientHeight, sc = Math.max(w / IW, h / IH), dw = IW * sc, dh = IH * sc;
-      const ox = isM ? .38 : .40, oy = .70; const x = (w - dw) * ox + TX * dw, y = (h - dh) * oy + TY * dh;
-      cta.style.setProperty('--mx', x + 'px'); cta.style.setProperty('--my', y + 'px'); return Math.hypot(Math.max(x, w - x), Math.max(y, h - y)); };
-    let reach = place(); addEventListener('resize', () => { reach = place(); });
-    const tr = { r: 0 };
-    gsap.to(tr, { r: 1, ease: 'none', onUpdate: () => cta.style.setProperty('--r', (tr.r * reach * 1.15) + 'px'),
-      scrollTrigger: { trigger: cta, start: 'top 75%', end: 'bottom bottom', scrub: .8 } });
-    const ct = new SplitText('.cta__t', { type: 'words' });
-    gsap.from(ct.words, { autoAlpha: .12, duration: .6, stagger: .08, ease: 'none', scrollTrigger: { trigger: '.cta', start: 'top 60%', end: 'top 10%', scrub: true } }); }
+    $$('.sx > .h2, .why__g li, .try .app, .steps li, .fq').forEach(el =>
+      gsap.from(el, { autoAlpha: 0, y: 18, duration: .9, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 92%' } }));
   }
 
-  /* ---------- why LitVM: the coin turns from silver to gold, spreading from where the light lands ---------- */
-  const coin = $('#ltcArt');
-  if (reduce) coin.style.setProperty('--r', '140%');
-  else { gsap.fromTo(coin, { '--r': '-12%' }, { '--r': '112%', ease: 'none', scrollTrigger: { trigger: coin, start: isM ? 'top 62%' : 'top 48%', end: isM ? 'bottom 72%' : 'bottom 88%', scrub: .7 } });
-    gsap.from('.ltc__l > div, .ltc__by', { autoAlpha: 0, y: 20, duration: 1, ease: 'expo.out', stagger: .07, scrollTrigger: { trigger: '.ltc__l', start: 'top 88%' } }); }
-
-  /* ---------- product story ---------- */
-  const ltc = M.byId('ltc-100-2027'), pts = M.histOf(ltc, 'All'), nP = pts.length - 1, PX = Math.round(ltc.pct) / 100;
+  /* ---------- try a trade: a working ticket. Same sums as the real one, and it hands the trade over to it ---------- */
+  const ltc = M.byId('ltc-100-2027'), pts = M.histOf(ltc, 'All'), nP = pts.length - 1, PX = ltc.pct / 100;
   const lo = Math.max(0, Math.min(...pts) - 10), hi = Math.min(100, Math.max(...pts) + 6), xy = (p, i) => [i / nP * 640, 200 - (p - lo) / (hi - lo) * 200];
   const line = pts.map((p, i) => (i ? 'L' : 'M') + xy(p, i).map(v => v.toFixed(1)).join(' ')).join(' ');
   $('#chartL').setAttribute('d', line); $('#chartA').setAttribute('d', line + ' L640 200 L0 200 Z');
   $('#mkVol').textContent = M.money(ltc.vol) + ' volume'; $('#app [data-y]').textContent = Math.round(ltc.pct) + '\u00a2'; $('#app [data-n]').textContent = 100 - Math.round(ltc.pct) + '\u00a2';
-  $('#tkFill').textContent = `${(250 / PX).toFixed(2)} Yes shares at ${Math.round(ltc.pct)}\u00a2`;
   const end = xy(pts[nP], nP); $('#chartDot').setAttribute('cx', end[0]); $('#chartDot').setAttribute('cy', end[1]);
-  const L = $('#chartL'); const clip = v => `inset(-10px ${((1 - v) * 100).toFixed(2)}% -10px 0)`;
-  const app = $('#app');
-  const S = { chart: .34, yes: 0, amt: 0, chip: 0, toast: 0 };
-  const money = n => '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-  const render = () => {
-    L.style.clipPath = $('#chartA').style.clipPath = clip(S.chart); $('#chartDot').style.opacity = S.chart > .985 ? 1 : 0;
-    $('#mkPct').textContent = Math.round(pts[Math.round(S.chart * nP)]);
-    $('#tkYes').classList.toggle('is-on', S.yes > .5);
-    const a = Math.round(S.amt / 10) * 10; $('#amt').textContent = '$' + a;
-    const sh = a / PX; $('#tkSh').textContent = sh.toFixed(2); $('#tkPay').textContent = money(sh);
-    $('#chip100').classList.toggle('is-on', S.chip > .5);
-    $('#tkBtn').textContent = S.toast > .5 ? 'Position open' : 'Buy Yes';
-    gsap.set('#toast', { autoAlpha: S.toast, y: (1 - S.toast) * -10 });
+  $('#mkPct').textContent = Math.round(ltc.pct);
+  const T2 = { side: 'yes', amt: 50 }, money = n => '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const ticket = () => {
+    const yes = T2.side === 'yes', px = yes ? PX : 1 - PX, fee = T2.amt * (1 + ltc.fee) / 100, sh = (T2.amt - fee) / px;
+    [['#tkYes', yes], ['#tkNo', !yes]].forEach(([s, on]) => { $(s).classList.toggle('is-on', on); $(s).setAttribute('aria-pressed', on); });
+    $('#amt').textContent = '$' + T2.amt.toLocaleString('en-US'); $('#tkSh').textContent = sh.toFixed(2); $('#tkFee').textContent = money(fee); $('#tkPay').textContent = money(sh);
+    $('#tkBtn .btn__t').textContent = yes ? 'Buy Yes' : 'Buy No'; $('#tkBtn').href = `market.html?m=${ltc.id}&side=${T2.side}${T2.amt ? '&amt=' + T2.amt : ''}`;
   };
-  // spotlight: the part of the app that matches the step stays lit, the rest of the screen settles back
-  const GROUPS = [['.mk__q', '.mk__odds', '.chart', '.tk__side'], ['.tk__amt', '.tk__chips', '.tk__rows'], ['.tk__rows', '.tk__btn', '.toast']];
-  const DIMS = ['.mk__q', '.mk__odds', '.chart', '.tk__side', '.tk__amt', '.tk__chips', '.tk__rows', '.tk__btn'].map(s => $(s, app));
-  DIMS.forEach(el => el.classList.add('dimmable'));
-  const spot = i => { app.classList.add('is-spot'); DIMS.forEach(el => el.classList.remove('lit')); GROUPS[i].forEach(s => { const el = $(s, app); el && el.classList.add('lit'); }); };
-  let cur = -1;
-  const setStep = i => {
-    if (i === cur) return; cur = i;
-    $$('#steps li').forEach((li, j) => li.classList.toggle('is-on', j === i));
-    spot(i);
-  };
-  if (!isM && !reduce) {
-    const tl = gsap.timeline({ defaults: { ease: 'none' }, onUpdate: render });
-    tl.to(S, { chart: 1, duration: .8 })
-      .to(S, { yes: 1, duration: .15 }, .85)
-      .to(S, { amt: 250, chip: 1, duration: .7 }, 1.2)
-      .to(S, { toast: 1, duration: .2 }, 2.15)
-      .to({}, { duration: .45 });
-    ScrollTrigger.create({ trigger: '#storyPin', start: 'top top', end: '+=130%', pin: true, scrub: .6, animation: tl,
-      onUpdate: s => { const p = s.progress, B = [0, .4, .74, 1];
-        $$('#steps li').forEach((li, k) => li.style.setProperty('--f', Math.min(1, Math.max(0, (p - B[k]) / (B[k + 1] - B[k]))).toFixed(3)));
-        setStep(p < .4 ? 0 : p < .74 ? 1 : 2); } });
-    setStep(0);
-  } else {
-    Object.assign(S, { chart: 1, yes: 1, amt: 250, chip: 1, toast: 0 }); render();
-  }
-  render();
-
-
-
+  $('#tkYes').addEventListener('click', () => { T2.side = 'yes'; ticket(); }); $('#tkNo').addEventListener('click', () => { T2.side = 'no'; ticket(); });
+  $$('.tk__chips button').forEach(b => b.addEventListener('click', () => { const n = +b.dataset.add; T2.amt = n ? Math.min(99999, T2.amt + n) : 0; ticket(); }));
+  ticket();
 
   ScrollTrigger.sort(); ScrollTrigger.refresh();
 
