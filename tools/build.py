@@ -23,6 +23,7 @@ def build(src):
     raw = src.read_text(encoding='utf-8')
     meta = dict(re.findall(r'<!--(\w+):\s*(.*?)-->', raw.split('\n\n', 1)[0]))
     body = re.sub(r'\A(?:<!--\w+:.*?-->\s*)+', '', raw)
+    body = body.replace('{{litvm}}', P['litvm'].replace('foot__litvm', 'ltc__litvm'))
     scripts = []
     for s in [x.strip() for x in meta.get('scripts', '').split(',') if x.strip()]:
         scripts += VENDOR if s == 'vendor' else [s]

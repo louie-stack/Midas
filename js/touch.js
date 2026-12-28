@@ -6,6 +6,8 @@
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const root = $('#markets'); if (!root) return;
   const cards = $$('.tc', root), reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, isM = innerWidth <= 860;
+  cards.forEach(c => { const m = MIDAS.byId(c.dataset.m), p = Math.round(MIDAS.yesPct(m)), set = (k, v) => { $(`[data-${k}]`, c).innerHTML = v; };
+    set('cat', m.cat); set('vol', MIDAS.money(m.vol) + ' volume'); set('pct', p + '<small>%</small>'); set('y', `Yes ${p}\u00a2`); set('n', `No ${100 - p}\u00a2`); });
   const clamp = x => Math.min(1, Math.max(0, x)), ss = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); }, lerp = (a, b, t) => a + (b - a) * t;
   if (reduce) { root.classList.add('is-still', 'is-risen'); $$('img', root).forEach(i => { i.decoding = 'sync'; i.loading = 'eager'; }); cards.forEach(c => c.style.setProperty('--g', 1.5)); return; }
 

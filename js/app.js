@@ -58,7 +58,7 @@
      in hand, then the whole hero (image, light, MIDAS, type, nav) arrives in one fade. ---------- */
   const HERO = ['.nav', '.hero__bl', '#heroGL'];
   gsap.set(HERO, { autoAlpha: 0 });
-  const fontsAll = document.fonts.ready.then(() => Promise.all(['500 100px "Clash Display"', '400 40px "Clash Display"', '400 16px "Supreme"', '500 16px "Supreme"', '300 20px "Geist Mono"', '400 11px "Geist Mono"']
+  const fontsAll = document.fonts.ready.then(() => Promise.all(['500 100px "Clash Display"', '400 40px "Clash Display"', '400 16px "Supreme"', '500 16px "Supreme"', '300 40px "Geist"', '500 14px "Geist"']
     .map(f => document.fonts.load(f).catch(() => {}))));
   const imgIn = new Promise(r => { if (!dec || dec.ready) r(); else dec.onready = r; });
   let shown = false;
@@ -74,17 +74,14 @@
   setTimeout(show, 3500);                                   // never hold the page longer than this
   if (dec) window.__dec = dec;
 
-  let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  const M = window.MIDAS;
 
-  /* ---------- band ---------- */
-  const B = [['Litecoin hits $100 in 2026', 'Yes 92¢', 3.2], ['Haaland wins the Ballon d\'Or', 'Yes 65¢', 2.2], ['Crypto market cap hits $2.5T', 'Yes 74¢', 3.1],
-    ['Bitcoin · 15 min', 'Up 52¢', 3.4], ['US starts leaving NATO in 2026', 'Yes 69¢', -1.6], ['GPT-6 before 2027', 'Yes 58¢', -3.5], ['Oil · 24 hours', 'Up 88¢', 1.1], ['DeFi TVL hits $100B', 'Yes 68¢', 1.4], ['Bitcoin dips below $60,000', 'Yes 58¢', -2.4]]
-  const spark = up => { let v = .5, d = 'M0 ' + 8; for (let i = 1; i <= 12; i++) { v += (rnd() - (up ? .4 : .6)) * .35; v = Math.max(0, Math.min(1, v)); d += ` L${(i / 12 * 46).toFixed(1)} ${(14 - v * 12).toFixed(1)}`; } return d; };
-  const GK = '\u0391\u0392\u0393\u0394\u0395\u0396\u0397\u0398\u0399', hx = () => '0x' + Math.floor(rnd() * 65535).toString(16).padStart(4, '0');
-  const bh = B.map((b, i) => { const up = b[2] >= 0; return `<span class="bi"><span class="bi__g">${GK[i]}</span>${b[0]} <span class="bi__p">${b[1]}</span><svg viewBox="0 0 46 16" aria-hidden="true"><path class="${up ? 'up' : 'dn'}" stroke="currentColor" d="${spark(up)}"/></svg><span class="bi__c ${up ? 'up' : 'dn'}">${up ? '▲ +' : '▼ '}${b[2].toFixed(1)}%</span><span class="bi__h">${hx()}</span></span>`; }).join('');
+  /* ---------- band: live odds, read from the same data as the market pages ---------- */
+  const tick = m => { const d = M.change(m); return `<a class="bi" href="market.html?m=${m.id}">${m.short}<b>${Math.round(m.pct)}%</b>${Math.abs(d) >= .1 ? UI.delta(d) : ''}</a>`; };
+  const bh = ['ltc-100-2027', 'parthenon-marbles', 'litvm-mainnet', 'man-city-title', 'btc-250k-2027', 'trump-impeached', 'mars-2030', 'ltc-over-sol', 'eth-3112-may', 'hottest-year-2026'].map(M.byId).filter(m => m && M.isLive(m)).map(tick).join('');
   if (isM) { const band = $('#band'); band.innerHTML = bh; band.classList.add('band__track--flip'); const items = $$('.bi', band); let bi = 0; items[0].classList.add('is-on');
     setInterval(() => { if (document.hidden) return; const prev = items[bi]; prev.classList.replace('is-on', 'is-out'); setTimeout(() => prev.classList.toggle('is-out', false), 700); bi = (bi + 1) % items.length; items[bi].classList.add('is-on'); }, 2600); }
-  else $('#band').innerHTML = bh + bh;
+  else $('#band').innerHTML = bh + bh.replace(/<a /g, '<a tabindex="-1" aria-hidden="true" ');
 
   /* ---------- reveals ---------- */
   if (!reduce) {
@@ -109,24 +106,30 @@
     gsap.from(ct.words, { autoAlpha: .12, duration: .6, stagger: .08, ease: 'none', scrollTrigger: { trigger: '.cta', start: 'top 60%', end: 'top 10%', scrub: true } }); }
   }
 
+  /* ---------- why LitVM: the coin turns from silver to gold, spreading from where the light lands ---------- */
+  const coin = $('#ltcArt');
+  if (reduce) coin.style.setProperty('--r', '140%');
+  else { gsap.fromTo(coin, { '--r': '-12%' }, { '--r': '112%', ease: 'none', scrollTrigger: { trigger: coin, start: isM ? 'top 62%' : 'top 48%', end: isM ? 'bottom 72%' : 'bottom 88%', scrub: .7 } });
+    gsap.from('.ltc__l > div, .ltc__by', { autoAlpha: 0, y: 20, duration: 1, ease: 'expo.out', stagger: .07, scrollTrigger: { trigger: '.ltc__l', start: 'top 88%' } }); }
+
   /* ---------- product story ---------- */
-  const pts = []; let v = .58;
-  for (let i = 0; i < 90; i++) { const goal = .58 + .34 * Math.pow(i / 89, 1.4); v += (goal - v) * .18 + (rnd() - .5) * .03; pts.push(Math.min(.95, v)); } pts[89] = .92;
-  const xy = (p, i) => [i / 89 * 640, 200 - (p - .3) / .7 * 200];
-  const line = pts.map((p, i) => xy(p, i)).map((q, i) => (i ? 'L' : 'M') + q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join(' ');
+  const ltc = M.byId('ltc-100-2027'), pts = M.histOf(ltc, 'All'), nP = pts.length - 1, PX = Math.round(ltc.pct) / 100;
+  const lo = Math.max(0, Math.min(...pts) - 10), hi = Math.min(100, Math.max(...pts) + 6), xy = (p, i) => [i / nP * 640, 200 - (p - lo) / (hi - lo) * 200];
+  const line = pts.map((p, i) => (i ? 'L' : 'M') + xy(p, i).map(v => v.toFixed(1)).join(' ')).join(' ');
   $('#chartL').setAttribute('d', line); $('#chartA').setAttribute('d', line + ' L640 200 L0 200 Z');
-  const end = xy(.92, 89); $('#chartDot').setAttribute('cx', end[0]); $('#chartDot').setAttribute('cy', end[1]);
-  const L = $('#chartL'), len = L.getTotalLength(); L.style.strokeDasharray = len;
+  $('#mkVol').textContent = M.money(ltc.vol) + ' volume'; $('#app [data-y]').textContent = Math.round(ltc.pct) + '\u00a2'; $('#app [data-n]').textContent = 100 - Math.round(ltc.pct) + '\u00a2';
+  $('#tkFill').textContent = `${(250 / PX).toFixed(2)} Yes shares at ${Math.round(ltc.pct)}\u00a2`;
+  const end = xy(pts[nP], nP); $('#chartDot').setAttribute('cx', end[0]); $('#chartDot').setAttribute('cy', end[1]);
+  const L = $('#chartL'); const clip = v => `inset(-10px ${((1 - v) * 100).toFixed(2)}% -10px 0)`;
   const app = $('#app');
-  const S = { chart: 0, pct: 50, yes: 0, amt: 0, chip: 0, toast: 0 };
+  const S = { chart: .34, yes: 0, amt: 0, chip: 0, toast: 0 };
   const money = n => '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const render = () => {
-    L.style.strokeDashoffset = len * (1 - S.chart);
-    $('#chartA').style.opacity = Math.max(0, S.chart * 1.6 - .6); $('#chartDot').style.opacity = S.chart > .97 ? 1 : 0;
-    $('#mkPct').textContent = Math.round(S.pct);
+    L.style.clipPath = $('#chartA').style.clipPath = clip(S.chart); $('#chartDot').style.opacity = S.chart > .985 ? 1 : 0;
+    $('#mkPct').textContent = Math.round(pts[Math.round(S.chart * nP)]);
     $('#tkYes').classList.toggle('is-on', S.yes > .5);
     const a = Math.round(S.amt / 10) * 10; $('#amt').textContent = '$' + a;
-    const sh = a / .92; $('#tkSh').textContent = sh.toFixed(2); $('#tkPay').textContent = money(sh);
+    const sh = a / PX; $('#tkSh').textContent = sh.toFixed(2); $('#tkPay').textContent = money(sh);
     $('#chip100').classList.toggle('is-on', S.chip > .5);
     $('#tkBtn').textContent = S.toast > .5 ? 'Position open' : 'Buy Yes';
     gsap.set('#toast', { autoAlpha: S.toast, y: (1 - S.toast) * -10 });
@@ -144,7 +147,7 @@
   };
   if (!isM && !reduce) {
     const tl = gsap.timeline({ defaults: { ease: 'none' }, onUpdate: render });
-    tl.to(S, { chart: 1, pct: 92, duration: .8 })
+    tl.to(S, { chart: 1, duration: .8 })
       .to(S, { yes: 1, duration: .15 }, .85)
       .to(S, { amt: 250, chip: 1, duration: .7 }, 1.2)
       .to(S, { toast: 1, duration: .2 }, 2.15)
@@ -155,13 +158,10 @@
         setStep(p < .4 ? 0 : p < .74 ? 1 : 2); } });
     setStep(0);
   } else {
-    Object.assign(S, { chart: 1, pct: 92, yes: 1, amt: 250, chip: 1, toast: 0 }); render();
+    Object.assign(S, { chart: 1, yes: 1, amt: 250, chip: 1, toast: 0 }); render();
   }
   render();
 
-  // big monospaced figures: commas and points sit tight, as in a set ledger, not one full cell each
-  const tightPunct = el => { el.innerHTML = el.innerHTML.replace(/([,.])(?=\d)/g, '<span class="pn">$1</span>'); };
-  $$('.mk__odds b, .tk__amt b').forEach(tightPunct);
 
 
 

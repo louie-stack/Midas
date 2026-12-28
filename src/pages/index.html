@@ -14,6 +14,7 @@
     </div>
     <div class="hero__bl">
       <h1 class="hero__t" id="heroTitle">Predict the future.<br>Get paid for <span class="nw">being right.</span></h1>
+      <p class="hero__s">On LitVM, trades are final in 0.4 seconds, fees are near zero, and Litecoin and EVM liquidity is native.</p>
       <div class="hero__cta">
         <a class="btn" href="markets.html"><span class="btn__fill"></span><span class="btn__t">Visit markets</span><svg class="btn__arr" viewBox="0 0 18 18"><path d="M3 9h11M10 4.5L14.5 9 10 13.5"/></svg></a>
         <a class="tlink" href="https://midashand-1.gitbook.io/midaspredict/" target="_blank" rel="noopener">Learn more</a>
@@ -22,17 +23,31 @@
   </section>
 
   <!-- 2 GOLD BAND -->
-  <div class="band" aria-label="Live markets"><p class="band__cap mono"><i></i>Live</p><div class="band__view"><div class="band__track" id="band"></div></div></div>
+  <div class="band" aria-label="Live markets"><div class="band__view"><div class="band__track" id="band"></div></div></div>
 
-  <!-- 3 PRODUCT STORY (pinned) -->
+  <!-- 3 WHY LITVM: a silver Litecoin turns to gold as the section arrives -->
+  <section class="ltc" id="litvm">
+    <div class="ltc__art" id="ltcArt" aria-hidden="true"><img src="img/coin-silver.webp" alt="" loading="lazy" decoding="async" width="1500" height="1380"><img class="ltc__gold" src="img/coin-gold.webp" alt="" loading="lazy" decoding="async" width="1500" height="1380"></div>
+    <div class="ltc__c">
+      <h2 class="h2">Litecoin, with<br>the golden touch.</h2>
+      <dl class="ltc__l">
+        <div><dt>Final in 0.4 seconds</dt><dd>Take a price and it is yours. Get out just as fast when the odds move.</dd></div>
+        <div><dt>Near-zero network fees</dt><dd>Back a view with a few dollars and fees won't eat the win.</dd></div>
+        <div><dt>Native Litecoin and EVM liquidity</dt><dd>Trade with zkLTC or USDC, from the EVM wallet you already use.</dd></div>
+      </dl>
+      <a class="ltc__by" href="https://litvm.com/" target="_blank" rel="noopener"><span>Built on</span>{{litvm}}</a>
+    </div>
+  </section>
+
+  <!-- 4 PRODUCT STORY (pinned) -->
   <section class="story" id="story">
     <div class="story__pin" id="storyPin">
       <div class="story__l">
         <h2 class="h2">Trade what<br>you believe.</h2>
         <ol class="steps" id="steps">
-          <li class="is-on"><span class="mono gk">Α<em>01</em></span><div><b>Pick a side</b><p>The price is the crowd's odds. Buy Yes or No.</p></div></li>
-          <li><span class="mono gk">Β<em>02</em></span><div><b>Set your stake</b><p>See your payout before you trade.</p></div></li>
-          <li><span class="mono gk">Γ<em>03</em></span><div><b>Get paid in USDC</b><p>Each winning share pays $1.</p></div></li>
+          <li class="is-on"><span class="mono gk">Α</span><div><b>Pick a side</b><p>The price is the crowd's odds. Buy Yes or No.</p></div></li>
+          <li><span class="mono gk">Β</span><div><b>Set your stake</b><p>See your payout before you trade.</p></div></li>
+          <li><span class="mono gk">Γ</span><div><b>Get paid in USDC</b><p>Each winning share pays $1.</p></div></li>
         </ol>
       </div>
       <div class="story__r">
@@ -40,15 +55,15 @@
           <div class="app__bar">
             <span class="app__logo" aria-label="Midas"><svg class="a__wm"><use href="#wm"/></svg></span>
             <span class="app__search"><svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg>Search markets</span>
-            <span class="app__bal mono">1,240.50 USDC</span>
+            <span class="app__bal">1,240.50 USDC</span>
             <span class="app__av"></span>
           </div>
           <div class="app__main">
             <div class="mk">
-              <p class="mk__crumb mono">Crypto <i>/</i> Litecoin</p>
-              <h3 class="mk__q">Will Litecoin hit $100 before the end of 2026?</h3>
-              <p class="mk__meta mono"><span>Vol. $64.01M</span><span>Ends 31 Dec 2026</span></p>
-              <div class="mk__odds" id="fOdds"><b id="mkPct">92</b><small>% chance</small><span class="mono up">▲ 3.2%</span></div>
+              
+              <h3 class="mk__q">Will Litecoin trade above $100 by October 15, 2027?</h3>
+              <p class="mk__meta"><span id="mkVol"></span><span>Ends Oct 2027</span></p>
+              <div class="mk__odds" id="fOdds"><b><span id="mkPct">79</span>%</b><small>chance</small></div>
               <div class="chart">
                 <svg viewBox="0 0 640 200" preserveAspectRatio="none">
                   <defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3c960" stop-opacity=".3"/><stop offset="1" stop-color="#f3c960" stop-opacity="0"/></linearGradient></defs>
@@ -59,19 +74,19 @@
             </div>
             <aside class="tk">
               <div class="tk__side" id="fSide">
-                <button class="tk__yes" id="tkYes">Yes <span class="mono">92¢</span></button>
-                <button class="tk__no">No <span class="mono">8¢</span></button>
+                <button class="tk__yes" id="tkYes">Yes<span data-y>79¢</span></button>
+                <button class="tk__no">No<span data-n>21¢</span></button>
               </div>
-              <div class="tk__amt" id="fAmt"><span class="mono">Amount</span><b id="amt">$0</b></div>
-              <div class="tk__chips mono"><span>+$10</span><span>+$50</span><span id="chip100">+$100</span><span>Max</span></div>
-              <dl class="tk__rows mono" id="fPay">
+              <div class="tk__amt" id="fAmt"><span>Amount</span><b id="amt">$0</b></div>
+              <div class="tk__chips"><span>+$10</span><span>+$50</span><span id="chip100">+$100</span><span>Max</span></div>
+              <dl class="tk__rows" id="fPay">
                 <div><dt>Shares</dt><dd id="tkSh">0.00</dd></div>
                 <div class="pay"><dt>Payout if right</dt><dd id="tkPay">$0.00</dd></div>
               </dl>
               <span class="tk__btn" id="tkBtn">Buy Yes</span>
             </aside>
           </div>
-          <div class="toast" id="toast"><i></i><div><b>Order filled</b><span class="mono">271.74 Yes · avg 92¢ · tx 0x9f3a…c21e</span></div></div>
+          <div class="toast" id="toast"><i></i><div><b>Order filled</b><span id="tkFill"></span></div></div>
         </div>
       </div>
     </div>
@@ -85,39 +100,39 @@
       </div>
       <img class="touch__beam" id="touchBeam" src="img/beam.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
       <div class="touch__cards" id="touchCards">
-        <a class="tc" href="market.html?m=ltc-100-2026">
+        <a class="tc" href="market.html?m=ltc-100-2027" data-m="ltc-100-2027">
           <span class="tc__art"><img class="tc__stone" src="img/s-ltc.webp" alt="" loading="lazy" decoding="async"><img class="tc__gold" src="img/c-ltc.webp" alt="" loading="lazy" decoding="async"></span>
           <span class="tc__rim"></span>
-          <span class="tc__top mono"><span>Crypto</span><span>Vol. $64.01M</span></span>
-          <span class="tc__b"><b class="tc__q">Litecoin hits $100 before the end of 2026?</b><span class="tc__o"><span class="tc__n">92<small>%</small></span><span class="tc__yn"><span>Yes 92¢</span><span>No 8¢</span></span></span></span>
+          <span class="tc__top"><span data-cat></span><span data-vol></span></span>
+          <span class="tc__b"><b class="tc__q">Litecoin above $100 by October 2027?</b><span class="tc__o"><span class="tc__n" data-pct></span><span class="tc__yn"><span data-y></span><span data-n></span></span></span></span>
         </a>
-        <a class="tc" href="market.html?m=haaland-ballon-dor">
+        <a class="tc" href="market.html?m=man-city-title" data-m="man-city-title">
           <span class="tc__art"><img class="tc__stone" src="img/s-ball.webp" alt="" loading="lazy" decoding="async"><img class="tc__gold" src="img/c-ball.webp" alt="" loading="lazy" decoding="async"></span>
           <span class="tc__rim"></span>
-          <span class="tc__top mono"><span>Sports</span><span>Vol. $6.61M</span></span>
-          <span class="tc__b"><b class="tc__q">Erling Haaland wins the 2026 Ballon d'Or?</b><span class="tc__o"><span class="tc__n">65<small>%</small></span><span class="tc__yn"><span>Yes 65¢</span><span>No 35¢</span></span></span></span>
+          <span class="tc__top"><span data-cat></span><span data-vol></span></span>
+          <span class="tc__b"><b class="tc__q">Manchester City win the 2026-27 league?</b><span class="tc__o"><span class="tc__n" data-pct></span><span class="tc__yn"><span data-y></span><span data-n></span></span></span></span>
         </a>
-        <a class="tc" href="market.html?m=us-nato-withdrawal">
+        <a class="tc" href="market.html?m=parthenon-marbles" data-m="parthenon-marbles">
+          <span class="tc__art"><img class="tc__stone" src="img/s-temple.webp" alt="" loading="lazy" decoding="async"><img class="tc__gold" src="img/c-temple.webp" alt="" loading="lazy" decoding="async"></span>
+          <span class="tc__rim"></span>
+          <span class="tc__top"><span data-cat></span><span data-vol></span></span>
+          <span class="tc__b"><b class="tc__q">The Parthenon Marbles go home to Greece?</b><span class="tc__o"><span class="tc__n" data-pct></span><span class="tc__yn"><span data-y></span><span data-n></span></span></span></span>
+        </a>
+        <a class="tc" href="market.html?m=hottest-year-2026" data-m="hottest-year-2026">
           <span class="tc__art"><img class="tc__stone" src="img/s-globe.webp" alt="" loading="lazy" decoding="async"><img class="tc__gold" src="img/c-globe.webp" alt="" loading="lazy" decoding="async"></span>
           <span class="tc__rim"></span>
-          <span class="tc__top mono"><span>Politics</span><span>Vol. $303.15M</span></span>
-          <span class="tc__b"><b class="tc__q">The US formally starts leaving NATO in 2026?</b><span class="tc__o"><span class="tc__n">69<small>%</small></span><span class="tc__yn"><span>Yes 69¢</span><span>No 31¢</span></span></span></span>
+          <span class="tc__top"><span data-cat></span><span data-vol></span></span>
+          <span class="tc__b"><b class="tc__q">2026 is the hottest year on record?</b><span class="tc__o"><span class="tc__n" data-pct></span><span class="tc__yn"><span data-y></span><span data-n></span></span></span></span>
         </a>
-        <a class="tc" href="market.html?m=gpt-6-2026">
+        <a class="tc" href="market.html?m=openai-vs-opus" data-m="openai-vs-opus">
           <span class="tc__art"><img class="tc__stone" src="img/s-chip.webp" alt="" loading="lazy" decoding="async"><img class="tc__gold" src="img/c-chip.webp" alt="" loading="lazy" decoding="async"></span>
           <span class="tc__rim"></span>
-          <span class="tc__top mono"><span>Tech</span><span>Vol. $2.53M</span></span>
-          <span class="tc__b"><b class="tc__q">OpenAI releases GPT-6 before 2027?</b><span class="tc__o"><span class="tc__n">58<small>%</small></span><span class="tc__yn"><span>Yes 58¢</span><span>No 42¢</span></span></span></span>
-        </a>
-        <a class="tc" href="market.html?m=crude-120-or-55">
-          <span class="tc__art"><img class="tc__stone" src="img/s-oil.webp" alt="" loading="lazy" decoding="async"><img class="tc__gold" src="img/c-oil.webp" alt="" loading="lazy" decoding="async"></span>
-          <span class="tc__rim"></span>
-          <span class="tc__top mono"><span>Economy</span><span>Vol. $503.40k</span></span>
-          <span class="tc__b"><b class="tc__q">Oil pumps to $120 before it dumps to $55?</b><span class="tc__o"><span class="tc__n">44<small>%</small></span><span class="tc__yn"><span>Yes 44¢</span><span>No 56¢</span></span></span></span>
+          <span class="tc__top"><span data-cat></span><span data-vol></span></span>
+          <span class="tc__b"><b class="tc__q">OpenAI model rivals Claude Opus 4.7?</b><span class="tc__o"><span class="tc__n" data-pct></span><span class="tc__yn"><span data-y></span><span data-n></span></span></span></span>
         </a>
       </div>
       <div class="touch__set touch__set--f" aria-hidden="true"><img id="touchStatue" src="img/statue-cut.webp" alt="" loading="lazy" decoding="async"></div>
-      <header class="touch__h"><h2 class="h2">Everything<br>has a price.</h2><a class="tlink" href="markets.html">View all 960 markets</a></header>
+      <header class="touch__h"><h2 class="h2">Everything<br>has a price.</h2><a class="tlink" href="markets.html">View all markets</a></header>
     </div>
   </section>
 
@@ -126,21 +141,21 @@
     <header class="hx__h">
       <h2 class="h2 live__t">Open now.</h2>
       <div class="seg seg--lg" id="homeTabs" role="tablist">
-        <button class="is-on" data-t="trending" role="tab" aria-selected="true">Trending</button><button data-t="boosted" role="tab" aria-selected="false">Boosted</button><button data-t="closing" role="tab" aria-selected="false">Closing soon</button><button data-t="quick" role="tab" aria-selected="false">Quick</button>
+        <button class="is-on" data-t="featured" role="tab" aria-selected="true">Featured</button><button data-t="trending" role="tab" aria-selected="false">Trending</button><button data-t="closing" role="tab" aria-selected="false">Closing soon</button><button data-t="quick" role="tab" aria-selected="false">Quick</button>
       </div>
     </header>
     <div class="grid grid--home" id="homeGrid"></div>
-    <div class="hx__more"><a class="btn btn--ghost" href="markets.html"><span class="btn__fill"></span><span class="btn__t">View all 960 markets</span></a></div>
+    <div class="hx__more"><a class="btn btn--ghost" href="markets.html"><span class="btn__fill"></span><span class="btn__t">View all markets</span></a></div>
   </section>
 
   <!-- 6 FAQ -->
   <section class="faq" id="faq">
     <div class="faq__l"><h2 class="h2">Questions,<br>answered.</h2><a class="tlink" href="https://midashand-1.gitbook.io/midaspredict/knowledge-base/faqs" target="_blank" rel="noopener">Read the docs</a></div>
     <div class="faq__r">
-        <details class="fq"><summary><span class="fq__n mono gk">Α<em>01</em></span><span class="fq__q">What is Midas?</span><i class="fq__i" aria-hidden="true"></i></summary><div class="fq__a"><p>Midas is a prediction market built natively on LitVM, the trustless, EVM-compatible Layer-2 for Litecoin. You buy shares in what you believe will happen. If you are right, each share pays $1. If you are wrong, you lose your stake.</p></div></details>
-        <details class="fq"><summary><span class="fq__n mono gk">Β<em>02</em></span><span class="fq__q">How do I start trading on Midas?</span><i class="fq__i" aria-hidden="true"></i></summary><div class="fq__a"><p>Connect a wallet, add USDC or zkLTC on LitVM, open a market and buy Yes or No. The minimum trade is $1, and you can sell at the live price any time before the market resolves.</p></div></details>
-        <details class="fq"><summary><span class="fq__n mono gk">Γ<em>03</em></span><span class="fq__q">How are markets resolved?</span><i class="fq__i" aria-hidden="true"></i></summary><div class="fq__a"><p>Most markets resolve automatically from aggregated oracle feeds, with AI assistance. A 24 to 48 hour dispute window follows, with decentralized arbitration as the final word. Once a market is closed, the outcome is permanent.</p></div></details>
-        <details class="fq"><summary><span class="fq__n mono gk">Δ<em>04</em></span><span class="fq__q">Can I create my own prediction market?</span><i class="fq__i" aria-hidden="true"></i></summary><div class="fq__a"><p>Yes. With the Catalyst badge you write the question, define outcomes and rules, seed at least $500 of liquidity and set a creator fee from 0 to 2%. You earn a cut of every trade in your market.</p></div></details>
+        <details class="fq"><summary><span class="fq__n gk">Α</span><span class="fq__q">What is Midas?</span><i class="fq__i" aria-hidden="true"></i></summary><div class="fq__a"><p>Midas is a prediction market built natively on LitVM, the trustless, EVM-compatible Layer-2 for Litecoin. You buy shares in what you believe will happen. If you are right, each share pays $1. If you are wrong, you lose your stake.</p></div></details>
+        <details class="fq"><summary><span class="fq__n gk">Β</span><span class="fq__q">How do I start trading on Midas?</span><i class="fq__i" aria-hidden="true"></i></summary><div class="fq__a"><p>Connect a wallet, add USDC or zkLTC on LitVM, open a market and buy Yes or No. The minimum trade is $1, and you can sell at the live price any time before the market resolves.</p></div></details>
+        <details class="fq"><summary><span class="fq__n gk">Γ</span><span class="fq__q">How are markets resolved?</span><i class="fq__i" aria-hidden="true"></i></summary><div class="fq__a"><p>Most markets resolve automatically from aggregated oracle feeds, with AI assistance. A 24 to 48 hour dispute window follows, with decentralized arbitration as the final word. Once a market is closed, the outcome is permanent.</p></div></details>
+        <details class="fq"><summary><span class="fq__n gk">Δ</span><span class="fq__q">Can I create my own prediction market?</span><i class="fq__i" aria-hidden="true"></i></summary><div class="fq__a"><p>Yes. With the Catalyst badge you write the question, define outcomes and rules, seed at least $500 of liquidity and set a creator fee from 0 to 2%. You earn a cut of every trade in your market.</p></div></details>
     </div>
   </section>
 

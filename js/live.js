@@ -5,18 +5,20 @@
   if (!$('#homeGrid')) return;
   /* ---------- markets: tabs over real markets ---------- */
   const M = window.MIDAS, grid = $('#homeGrid');
+  const byVol = k => [...M.open()].sort((a, b) => b[k] - a[k]);
+  const pick = ids => ids.map(M.byId).filter(m => m && M.isLive(m));
   const lists = {
-    trending: () => [...M.markets].sort((a, b) => (b.trend || 0) - (a.trend || 0) || b.vol - a.vol),
-    boosted: () => M.markets.filter(m => m.boosted).concat([...M.markets].filter(m => !m.boosted).sort((a, b) => b.vol - a.vol)),
-    closing: () => M.markets.filter(m => new Date(m.end) > Date.now()).sort((a, b) => new Date(a.end) - new Date(b.end)),
-    quick: () => ['q-btc-15m', 'q-ltc-15m', 'q-gold-1d', 'q-btc-1h', 'q-oil-1d', 'q-silver-15m'].map(id => M.quick.find(q => q.id === id)).filter(Boolean),
+    featured: () => pick(['ltc-over-sol', 'litvm-mainnet', 'altcoin-season', 'mars-2030', 'madrid-city', 'btc-250k-2027', 'trump-impeached', 'eth-3112-may']),
+    trending: () => byVol('vol24'),
+    closing: () => [...M.open()].filter(m => new Date(m.end) - Date.now() > 36e5).sort((a, b) => new Date(a.end) - new Date(b.end)),
+    quick: () => ['q-btc-15m', 'q-ltc-15m', 'q-gold-1h', 'q-btc-1h', 'q-oil-1d', 'q-silver-1h'].map(id => M.quick.find(q => q.id === id)).filter(Boolean),
   };
-  let cur = 'trending';
+  let cur = 'featured';
   const draw = () => {
     const quick = cur === 'quick', L = lists[cur]().slice(0, innerWidth <= 860 ? 4 : 6);
     grid.innerHTML = L.map(x => quick ? UI.qcard(x) : UI.card(x)).join('');
     if (quick) UI.qtick(grid);
-    const more = $('.hx__more .btn'); more.href = quick ? 'quick.html' : 'markets.html'; $('.btn__t', more).textContent = quick ? 'View all quick markets' : 'View all 960 markets';
+    const more = $('.hx__more .btn'); more.href = quick ? 'quick.html' : 'markets.html'; $('.btn__t', more).textContent = quick ? 'View all quick markets' : 'View all markets';
     if (!reduce) gsap.fromTo(grid.children, { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, duration: .7, ease: 'expo.out', stagger: .04 });
   };
   $$('#homeTabs button').forEach(b => b.addEventListener('click', () => {

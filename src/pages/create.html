@@ -15,29 +15,29 @@
     <form class="cr__f" id="f" novalidate>
       <p class="note"><i></i><span><b>Testnet hours.</b> Market creation pauses at weekends (UTC) and resumes Monday 00:00 UTC. On mainnet it runs around the clock.</span></p>
 
-      <section class="fs"><div class="fs__h"><span class="mono">01</span><h2>The question</h2><p>Specific, dated and checkable. "Will Bitcoin moon?" is not a market.</p></div>
+      <section class="fs"><div class="fs__h"><span class="gk">Α</span><h2>The question</h2><p>Specific, dated and checkable. "Will Bitcoin moon?" is not a market.</p></div>
         <div class="fs__b">
           <div class="fld"><label for="fq">Question</label><input class="inp inp--q" id="fq" maxlength="120" placeholder="Will Litecoin close above $120 on 31 March 2027?"><span class="hint" id="fqH">0 / 120</span></div>
           <div class="r2">
-            <div class="fld"><label for="fc">Category</label><select class="inp" id="fc"><option>Crypto</option><option>Sports</option><option>Political</option><option>Economy</option><option>Technology</option><option>Culture</option></select></div>
-            <div class="fld"><label for="fimg">Icon</label><select class="inp" id="fimg"><option value="">Automatic, from the question</option><option value="chart">Chart</option><option value="layers">Layers (DeFi)</option><option value="trophy">Trophy</option><option value="ball">Ball</option><option value="landmark">Government</option><option value="chip">Technology</option><option value="drop">Commodity</option><option value="globe">World</option><option value="spark">Culture</option></select></div>
+            <div class="fld"><label for="fc">Category</label><select class="inp" id="fc"><option>Crypto</option><option>Sports</option><option>Politics</option><option>Economy</option><option>Technology</option><option>Culture</option><option>Science</option></select></div>
+            <div class="fld"><label for="fimg">Icon</label><select class="inp" id="fimg"><option value="">Automatic, from the question</option><option value="coins">Coins</option><option value="ltc">Litecoin</option><option value="btc">Bitcoin</option><option value="laurel">Laurel</option><option value="ball">Ball</option><option value="column">Temple</option><option value="scales">Scales</option><option value="gear">Gear</option><option value="lyre">Lyre</option><option value="sun">Sun</option><option value="orbit">Orbit</option><option value="globe">World</option></select></div>
           </div>
         </div></section>
 
-      <section class="fs"><div class="fs__h"><span class="mono">02</span><h2>Outcomes</h2><p>Only one can be true, and one must be.</p></div>
+      <section class="fs"><div class="fs__h"><span class="gk">Β</span><h2>Outcomes</h2><p>Only one can be true, and one must be.</p></div>
         <div class="fs__b">
           <div class="seg" id="ftype" style="align-self:flex-start"><button type="button" data-v="bin" class="is-on">Yes / No</button><button type="button" data-v="multi">Multiple outcomes</button></div>
           <div class="ocl" id="ocl" hidden></div>
           <button type="button" class="addo" id="addo" hidden>+ Add outcome</button>
         </div></section>
 
-      <section class="fs"><div class="fs__h"><span class="mono">03</span><h2>Observation window</h2><p>Bound both ends. Data from before the start does not count unless your rules say so.</p></div>
+      <section class="fs"><div class="fs__h"><span class="gk">Γ</span><h2>Observation window</h2><p>Bound both ends. Data from before the start does not count unless your rules say so.</p></div>
         <div class="fs__b">
           <div class="r2"><div class="fld"><label for="fs">Starts (UTC)</label><input class="inp" id="fs" type="datetime-local"></div><div class="fld"><label for="fe">Ends (UTC)</label><input class="inp" id="fe" type="datetime-local"></div></div>
           <span class="hint" id="feH"></span>
         </div></section>
 
-      <section class="fs"><div class="fs__h"><span class="mono">04</span><h2>Resolution</h2><p>Two or three public sources, and rules that answer every edge case.</p></div>
+      <section class="fs"><div class="fs__h"><span class="gk">Δ</span><h2>Resolution</h2><p>Two or three public sources, and rules that answer every edge case.</p></div>
         <div class="fs__b">
           <div class="fld"><label for="fsrc">Resolution sources</label><input class="inp" id="fsrc" placeholder="Binance LTC/USDT daily close, Coinbase LTC/USD as backup"></div>
           <div class="fld"><label for="fr">Rules</label><textarea class="inp" id="fr" placeholder="Yes if the LTC/USD daily candle on Binance closes above $120.00 at 00:00 UTC on 1 April 2027. Wicks do not count. If Binance is unavailable, Coinbase is used."></textarea></div>
@@ -47,7 +47,7 @@
           <div class="fld"><label for="fn">Creator notes</label><textarea class="inp" id="fn" style="min-height:80px" placeholder="Why this market matters, in a line or two."></textarea></div>
         </div></section>
 
-      <section class="fs"><div class="fs__h"><span class="mono">05</span><h2>Liquidity and fee</h2><p>Seed at least $500. You earn points equal to your seed, doubled if boosted.</p></div>
+      <section class="fs"><div class="fs__h"><span class="gk">Ε</span><h2>Liquidity and fee</h2><p>Seed at least $500. You earn points equal to your seed, doubled if boosted.</p></div>
         <div class="fs__b">
           <div class="fld"><label for="fl">Seed liquidity</label><div class="tt__amt"><div class="tt__row"><span class="tt__tok"><span class="tok">$</span>USDC</span><input class="tt__val" id="fl" inputmode="decimal" value="500"></div></div>
             <input class="rng" id="flr" type="range" min="500" max="10000" step="100" value="500"><span class="hint" id="flH"></span></div>

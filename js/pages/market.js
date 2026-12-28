@@ -1,24 +1,24 @@
 (() => {
   const { $, $$, S, LS, fmtOdds, toast } = Shell; const M = MIDAS;
   const qs = new URLSearchParams(location.search);
-  const id = qs.get('m') || 'crypto-cap-2-5t';
+  const id = qs.get('m') || 'ltc-100-2027';
   const quickQ = M.quick.find(q => q.id === id);
   const m = quickQ ? null : (M.byId(id) || M.markets[0]);
   const esc = UI.esc;
   const r = UI.rng(id);
-  const NAMES = M.leaderboard.map(l => l.name).concat(['silverstack', 'pitchside', 'barrelboy', 'ltcmaxi', 'oracle_ix', 'goldfinger', 'stater', 'delphi99', 'pactolus', 'kingm']);
+  /* sample traders for the holders and activity tables: test addresses, not real people */
+  const NAMES = Array.from({ length: 22 }, () => { const h = () => Math.floor(r() * 65536).toString(16).padStart(4, '0'); return '0x' + h() + '\u2026' + h(); });
   const pick = () => NAMES[Math.floor(r() * NAMES.length)];
 
   /* ---------- model ---------- */
   let K; // what the page is about
   if (quickQ) {
     const a = M.asset(quickQ.asset);
-    K = { kind: 'quick', id, title: `${a.name} up or down`, sub: quickQ.frameName + ' round', cat: 'Quick', img: { btc: 'img/c-a.webp', ltc: 'img/t-ltc.webp', gold: 'img/t-vault.webp', silver: 'img/d-a.webp', oil: 'img/t-oil.webp' }[a.id],
-      token: 'USDC', fee: 0, vol: quickQ.vol, up: quickQ.up, a, secs: quickQ.secs, sides: [['up', 'Up'], ['down', 'Down']] };
+    K = { kind: 'quick', id, title: `${a.name} up or down`, sub: UI.roundName(quickQ), cat: 'Quick', token: 'USDC', fee: 0, vol: quickQ.vol, up: 50, a, secs: quickQ.secs, sides: [['up', 'Up'], ['down', 'Down']] };
     document.title = `${a.name} up or down, ${quickQ.frameName} \u00b7 Midas`;
   } else {
     const multi = m.type === 'multi';
-    K = { kind: multi ? 'multi' : 'bin', id: m.id, title: m.q, cat: m.cat, img: m.img, pos: m.pos, token: m.token, fee: m.fee, vol: m.vol, m,
+    K = { kind: multi ? 'multi' : 'bin', id: m.id, title: m.q, cat: m.cat, token: m.token, fee: m.fee, vol: m.vol, m,
       outs: multi ? m.outcomes.map(o => ({ name: o[0], p: o[1] })) : null, pct: multi ? null : m.pct };
     document.title = m.q + ' \u00b7 Midas';
   }
@@ -34,8 +34,8 @@
     : `<a href="markets.html">Markets</a><i>/</i><span>${K.cat}</span>`;
   const created = K.kind === 'quick' ? 'Rolling round' : m.created;
   const live = K.kind === 'quick' || new Date(m.end) > Date.now();
-  $('#mh').innerHTML = `<div class="mh__g">${K.kind === 'quick' ? UI.glyph({ ticker: K.a.sym }) : UI.glyph(m)}</div>
-    <div><div class="mh__tags"><span class="st ${live ? '' : 'st--off'}">${K.kind === 'quick' ? 'Live round' : live ? 'Active' : 'Closed'}</span><span class="mc__cat">${K.kind === 'quick' ? quickQ.frameName : K.cat}</span>${m && m.boosted ? '<span class="boost">2\u00d7 points</span>' : ''}</div>
+  $('#mh').innerHTML = `<div class="mh__g">${K.kind === 'quick' ? UI.glyph(K.a, 'gl--lg') : UI.glyph(m, 'gl--lg')}</div>
+    <div><div class="mh__tags"><span class="st ${live ? '' : 'st--off'}">${K.kind === 'quick' ? 'Live round' : live ? 'Active' : 'Closed'}</span><span class="mc__cat">${K.kind === 'quick' ? UI.roundName(quickQ) : K.cat}</span>${m && m.boosted ? '<span class="boost">2\u00d7 points</span>' : ''}</div>
     <h1 class="mh__q">${esc(K.title)}</h1>
     <p class="mh__by">${K.kind === 'quick' ? '<span class="av av--xs av--txt">M</span><b>Midas</b><span>\u00b7 a new round every ' + quickQ.frameName.toLowerCase().replace('daily', 'day') + '</span>' : `<span class="av av--xs" id="crAv"></span><b>${esc(m.creator)}</b><span>\u00b7 created ${created}</span>`}</p></div>
     <div class="mh__act">${UI.bm(K.id)}<button class="bm" id="share" aria-label="Copy link">${UI.ICON.share}</button></div>
@@ -45,7 +45,7 @@
 
   /* ---------- key figures ---------- */
   const kv = () => {
-    if (K.kind === 'quick') { const rd = M.round(K.secs, undefined, quickQ.off);
+    if (K.kind === 'quick') { const rd = M.round(K.secs, undefined);
       $('#kv').innerHTML = `<div><dt class="mono">Round volume</dt><dd>${M.money(K.vol)}</dd></div><div><dt class="mono">Token</dt><dd>USDC</dd></div>
         <div><dt class="mono">Price to beat</dt><dd id="kvBeat">${fmtP(M.priceAt(K.a.id, rd.start))}</dd></div><div><dt class="mono">Live price</dt><dd id="kvNow"></dd></div><div><dt class="mono">Round ends</dt><dd id="kvEnd"></dd></div>`; return; }
     $('#kv').innerHTML = `<div><dt class="mono">Total volume</dt><dd id="kvVol">${M.money(K.vol)}</dd></div><div><dt class="mono">Token</dt><dd>${K.token}</dd></div>
@@ -56,24 +56,24 @@
   kv();
 
   /* ---------- chart ---------- */
-  const COLORS = [...UI.OC, '#9b9285'];
-  const TF = K.kind === 'quick' ? [] : [['1h', '1H', 60], ['1d', '1D', 96], ['1w', '1W', 84], ['1m', '1M', 90], ['all', 'All', 140]];
-  let tf = '1w';
-  const labelsFor = (k, n) => { const now = Date.now(), span = { '1h': 36e5, '1d': 864e5, '1w': 6048e5, '1m': 2592e6, all: now - new Date(m.start) }[k];
+  const COLORS = UI.OC;
+  const TF = K.kind === 'quick' ? [] : [['1d', '1D'], ['1w', '1W'], ['1m', '1M'], ['all', 'All']], KEY = { '1d': '1D', '1w': '1W', '1m': '1M', all: 'All' };
+  let tf = '1m';
+  const labelsFor = (k, n) => { const now = Date.now(), span = { '1h': 36e5, '1d': 864e5, '1w': 6048e5, '1m': 2592e6, all: now - new Date(m.first) }[k];
     return [0, 1, 2, 3, 4].map(i => { const d = new Date(now - span + span * i / 4);
       return k === '1h' || k === '1d' ? d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }) : k === '1w' ? d.toLocaleDateString('en-GB', { weekday: 'short' }) : d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }); }); };
-  const tipFor = k => (i, n) => { const now = Date.now(), span = { '1h': 36e5, '1d': 864e5, '1w': 6048e5, '1m': 2592e6, all: now - new Date(m.start) }[k]; const d = new Date(now - span + span * i / (n - 1));
+  const tipFor = k => (i, n) => { const now = Date.now(), span = { '1h': 36e5, '1d': 864e5, '1w': 6048e5, '1m': 2592e6, all: now - new Date(m.first) }[k]; const d = new Date(now - span + span * i / (n - 1));
     return d.toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }); };
   const drawChart = () => {
     if (K.kind === 'quick') return drawQuick();
-    const n = TF.find(t => t[0] === tf)[2];
-    let lines;
-    if (K.kind === 'bin') { const pts = UI.series(K.id + tf, K.pct, n); lines = [{ name: 'Yes', color: pts[n - 1] >= pts[0] ? '#6ee39a' : '#ff7a68', fill: true, pts }]; }
-    else lines = K.outs.slice(0, 4).map((o, i) => ({ name: o.name, color: COLORS[i], fill: i === 0, pts: UI.series(K.id + tf + i, o.p, n) }));
+    // the recorded odds history; a trade made here moves the last point
+    const path = (i, v) => { const h = M.histOf(m, KEY[tf], i).slice(); h[h.length - 1] = v; return h; };
+    const lines = K.kind === 'bin' ? [{ name: 'Yes', color: COLORS[0], fill: true, pts: path(0, K.pct) }] : K.outs.slice(0, 4).map((o, i) => ({ name: o.name, color: COLORS[i], pts: path(i, o.p) }));
+    const n = lines[0].pts.length;
     UI.chart($('#chSvg'), lines, { labels: labelsFor(tf, n), tipLabel: tipFor(tf), fmt: v => fmtOdds(v) });
     const lead = K.kind === 'bin' ? K.pct : K.outs[0].p, first = lines[0].pts[0], d = lead - first;
     $('#chBig').innerHTML = fmtOdds(lead).replace(/[%\u00a2]/, s => s) + `<small>${K.kind === 'bin' ? 'chance of Yes' : esc(K.outs[0].name)}</small>`;
-    $('#chD').innerHTML = `<span class="${d >= 0 ? 'up' : 'dn'}">${d >= 0 ? '\u25b2 +' : '\u25bc '}${Math.abs(d).toFixed(1)} pts</span> <span style="color:var(--dim)">${{ '1h': 'past hour', '1d': 'past day', '1w': 'past week', '1m': 'past month', all: 'since launch' }[tf]}</span>`;
+    $('#chD').innerHTML = UI.delta(d, ` ${{ '1d': 'today', '1w': 'this week', '1m': 'this month', all: 'since launch' }[tf]}`);
     $('#chLeg').innerHTML = lines.length > 1 ? lines.map(L => `<span style="color:${L.color}"><i></i><em style="font-style:normal;color:var(--mute)">${esc(L.name)} ${fmtOdds(L.pts[L.pts.length - 1])}</em></span>`).join('') : '';
   };
   if (TF.length) { $('#tf').innerHTML = TF.map(t => `<button data-v="${t[0]}" class="${t[0] === tf ? 'is-on' : ''}">${t[1]}</button>`).join('');
@@ -82,7 +82,7 @@
 
   /* quick: live price across the round, against the price to beat */
   function drawQuick() {
-    const now = Date.now() / 1000, rd = M.round(K.secs, now, quickQ.off), beat = M.priceAt(K.a.id, rd.start), cur = M.priceAt(K.a.id, now);
+    const now = Date.now() / 1000, rd = M.round(K.secs, now), beat = M.priceAt(K.a.id, rd.start), cur = M.priceAt(K.a.id, now);
     const N = 160, pts = []; const el = now - rd.start, frac = el / K.secs;
     for (let i = 0; i < N; i++) { const t = rd.start + K.secs * i / (N - 1); pts.push(t <= now ? M.priceAt(K.a.id, t) : null); }
     const have = pts.filter(v => v !== null); let lo = Math.min(beat, ...have), hi = Math.max(beat, ...have); const pad = (hi - lo) * .35 || beat * .0008; lo -= pad; hi += pad;
@@ -90,7 +90,7 @@
     const W = 1000, H = 300, PB = 22, PR = Math.round(1000 * (K.a.price > 1000 ? 80 : 58) / ($("#chSvg").clientWidth || 800)), X = i => i / (N - 1) * (W - PR), Yv = v => (1 - (v - lo) / (hi - lo)) * (H - PB);
     const d = have.map((v, i) => (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Yv(v).toFixed(1)).join(' ');
     const ticks = [0, .25, .5, .75, 1].map(k => lo + (hi - lo) * k);
-    const up = cur >= beat, col = up ? '#9fc08c' : '#d4907a';
+    const up = cur >= beat, col = up ? '#6ee39a' : '#ff7a68';
     const lab = [0, .25, .5, .75, 1].map(k => new Date((rd.start + K.secs * k) * 1000).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }));
     $('#chSvg').innerHTML = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><defs><linearGradient id="chq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity=".16"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient></defs>
       <g class="ch__grid">${ticks.map(t => `<line x1="0" x2="${W - PR}" y1="${Yv(t)}" y2="${Yv(t)}"/>`).join('')}</g>
@@ -99,12 +99,12 @@
       <line x1="${X(n - 1)}" x2="${X(n - 1)}" y1="0" y2="${H - PB}" stroke="rgba(236,226,206,.12)" vector-effect="non-scaling-stroke"/></svg>` + UI.axes(ticks.map(t => [Yv(t) / H, fmtP(t)]), lab, (W - PR) / W);
     const diff = cur - beat;
     $('#chBig').innerHTML = `${fmtP(cur)}<small>${K.a.sym} live</small>`;
-    $('#chD').innerHTML = `<span class="${up ? 'up' : 'dn'}">${up ? '\u25b2 +' : '\u25bc '}${fmtP(Math.abs(diff)).slice(1)} (${(diff / beat * 100).toFixed(3)}%)</span> <span style="color:var(--dim)">vs price to beat ${fmtP(beat)}</span>`;
+    $('#chD').innerHTML = `<span class="dt ${up ? 'up' : 'dn'}"><i class="tri"></i>${fmtP(Math.abs(diff))}<em> ${up ? 'above' : 'below'} the price to beat</em></span>`;
     $('#chLeg').innerHTML = `<span style="color:#f3c960"><i style="background:none;border-top:1.5px dashed"></i><em style="font-style:normal;color:var(--mute)">Price to beat</em></span><span style="color:${col}"><i></i><em style="font-style:normal;color:var(--mute)">${K.a.name}</em></span>`;
-    const left = Math.max(0, Math.ceil(rd.end - now)); const mm = Math.floor(left / 3600), mi = Math.floor(left % 3600 / 60), se = left % 60;
-    if ($('#kvNow')) { $('#kvNow').innerHTML = `<span class="${up ? 'up' : 'dn'}">${fmtP(cur)}</span>`; $('#kvBeat').textContent = fmtP(beat); $('#kvEnd').textContent = (mm ? mm + 'h ' : '') + String(mi).padStart(2, '0') + 'm ' + String(se).padStart(2, '0') + 's'; }
+    const left = Math.max(0, Math.ceil(rd.end - now));
+    if ($('#kvNow')) { $('#kvNow').innerHTML = `<span class="${up ? 'up' : 'dn'}">${fmtP(cur)}</span>`; $('#kvBeat').textContent = fmtP(beat); $('#kvEnd').textContent = UI.cdTxt(left); }
     // crowd leans with the move
-    K.up = M.lean(quickQ, cur, beat);
+    K.up = M.lean(quickQ, cur, beat, now);
   }
   drawChart();
   if (K.kind === 'quick') setInterval(() => { if (!document.hidden) { drawQuick(); ticketPrices(); } }, 1000);
@@ -137,7 +137,8 @@
   }
 
   /* ---------- trade ticket ---------- */
-  const sel = { mode: 'buy', side: K.kind === 'bin' ? (qs.get('side') === 'no' ? 'no' : 'yes') : K.kind === 'multi' ? K.outs[0].name : (qs.get('side') === 'down' ? 'down' : 'up'), amt: '' };
+  const sel = { mode: 'buy', side: K.kind === 'bin' ? (qs.get('side') === 'no' ? 'no' : 'yes') : K.kind === 'multi' ? K.outs[0].name : (qs.get('side') === 'down' ? 'down' : 'up'), amt: /^\d{1,6}$/.test(qs.get('amt') || '') ? qs.get('amt') : '' };
+  if (K.kind === 'multi' && K.outs[+qs.get('o')]) sel.side = K.outs[+qs.get('o')].name;
   const sidesList = () => K.kind === 'bin' ? [['yes', 'Yes'], ['no', 'No']] : K.kind === 'multi' ? K.outs.map(o => [o.name, o.name]) : K.sides;
   const held = side => S.pos.filter(p => p.id === K.id && p.side === side).reduce((a, p) => a + p.shares, 0);
   const feeRate = () => (1 + K.fee) / 100;
@@ -182,7 +183,7 @@
     }
     $('#ttDl').innerHTML = rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
     $('#ttWin').innerHTML = win;
-    $('#ttBtn').innerHTML = !w ? UI.btn('Connect wallet', '', '', 'data-connect') : UI.btn(why || cta, '', '', `id="go" ${ok ? '' : 'disabled'}`);
+    $('#ttBtn').innerHTML = !w ? UI.btn('Connect wallet', '', 'btn--gold', 'data-connect') : UI.btn(why || cta, '', 'btn--gold', `id="go" ${ok ? '' : 'disabled'}`);
     $('#go') && $('#go').addEventListener('click', trade);
     const mine = S.pos.filter(p => p.id === K.id);
     $('#ttPos').innerHTML = mine.length ? `<div class="tt__pos">Your position: ${[...new Set(mine.map(p => p.side))].map(sd => `<b>${held(sd).toFixed(2)} ${esc(sideLabel(sd))}</b>`).join(' \u00b7 ')}</div>` : '';
@@ -195,7 +196,7 @@
       const a = parseFloat(sel.amt), px = priceOf(sel.side), label = sideLabel(sel.side); let pos = S.pos;
       if (sel.mode === 'buy') {
         const sh = (a - a * feeRate()) / px;
-        pos.push({ id: K.id, kind: K.kind, side: sel.side, label, shares: sh, cost: a, avg: px, t: Date.now(), q: K.title, img: K.img, token: K.token, end: m ? m.end : null });
+        pos.push({ id: K.id, kind: K.kind, side: sel.side, label, shares: sh, cost: a, avg: px, t: Date.now(), q: K.title, token: K.token, end: m ? m.end : null });
         Shell.addBal(K.token, -a); nudge(sel.side, +1);
         { const c = LS.get('cat', null); if (c) { c.vol = (c.vol || 0) + a; LS.set('cat', c); } }
         LS.set('acts', [{ t: Date.now(), type: 'Buy', q: K.title, id: K.id, label, shares: sh, amt: a }, ...S.acts].slice(0, 60));
@@ -220,23 +221,15 @@
   renderTicket(); drawOutcomes();
 
   /* ---------- comments / holders / activity ---------- */
-  const CM = [
-    ['rdhxlzrdyy', 'Letsgo', 18 * 1440, 'yes'],
-    [pick(), 'Volume has picked up a lot this week. Holding my side to the close.', 3 * 1440 + 200, 'yes'],
-    [pick(), 'Rules are tight, which is why I trust this one. Source is clear.', 2 * 1440, null],
-    [pick(), 'The crowd is overpricing this. Took the other side at a discount.', 900, 'no'],
-    [pick(), 'Bought the dip. Odds feel too low for how things are trending.', 140, 'yes'],
-  ];
-  if (K.kind === 'quick') CM.splice(0, CM.length, [pick(), 'Momentum into the close, taking Up.', 6, 'up'], [pick(), 'These rounds are addictive.', 18, null], [pick(), 'Faded the spike, Down it is.', 31, 'down']);
-  let comments = CM.map(([n, t, mins, s]) => ({ n, t, mins, s, likes: Math.floor(r() * 24), liked: false }));
-  const acts = Array.from({ length: 14 }, (_, i) => { const sd = sidesList()[Math.floor(r() * sidesList().length)][0]; return { who: pick(), side: sd, label: sideLabel(sd), sh: 20 + r() * 1800, px: priceOf(sd), mins: i * (3 + r() * 20) + r() * 3 }; });
+  const comments = [];
+  const acts = Array.from({ length: 14 }, (_, i) => { const sd = sidesList()[Math.floor(r() * sidesList().length)][0]; return { who: pick(), side: sd, label: sideLabel(sd), sh: 20 + r() * 1800, px: Math.max(.01, Math.min(.99, priceOf(sd) + (i ? (r() - .5) * .03 : 0))), mins: i * (3 + r() * 20) + r() * 3 }; });
   let tab = 'cm';
   const sideCls = sd => 'side side--' + (K.kind === 'multi' ? 'o' : sd);
   function drawSoc() {
-    $('#nCm').textContent = comments.length;
+    $('#nCm').textContent = comments.length || '';
     if (tab === 'cm') {
       $('#socP').innerHTML = `<div class="cm-new"><textarea id="cmT" placeholder="${S.wallet ? 'Say what you think, and why' : 'Connect to comment'}" ${S.wallet ? '' : 'readonly data-connect'}></textarea>${UI.btn('Post', '', 'btn--sm', S.wallet ? 'id="cmGo"' : 'data-connect')}</div>` +
-        comments.map((c, i) => `<div class="cm"><span class="av av--txt">${UI.nameAv(c.n)}</span><div><div class="cm__h"><b>${esc(c.n)}</b>${c.s ? `<span class="pill ${'pill--' + (c.s === 'yes' || c.s === 'up' ? 'live' : 'closed')}">${sideLabel(c.s)} holder</span>` : ''}<span class="mono">${UI.ago(c.mins)}</span></div><p>${esc(c.t)}</p>
+        (comments.length ? '' : '<div class="empty"><b>No comments yet</b>Be the first to say why you think it goes your way.</div>') + comments.map((c, i) => `<div class="cm"><span class="av av--txt">${UI.nameAv(c.n)}</span><div><div class="cm__h"><b>${esc(c.n)}</b>${c.s ? `<span class="pill ${'pill--' + (c.s === 'yes' || c.s === 'up' ? 'live' : 'closed')}">${sideLabel(c.s)} holder</span>` : ''}<span class="mono">${UI.ago(c.mins)}</span></div><p>${esc(c.t)}</p>
           <div class="cm__a"><button data-like="${i}" class="${c.liked ? 'is-on' : ''}">\u2661 ${c.likes + (c.liked ? 1 : 0)}</button><button data-reply="${i}">Reply</button></div></div></div>`).join('');
       $('#cmGo') && $('#cmGo').addEventListener('click', () => { const v = $('#cmT').value.trim(); if (!v) return; comments.unshift({ n: Shell.short(S.wallet.addr), t: v, mins: 0, s: null, likes: 0 }); drawSoc(); toast('Comment posted'); });
       $$('[data-like]').forEach(b => b.addEventListener('click', () => { const c = comments[b.dataset.like]; c.liked = !c.liked; drawSoc(); }));
@@ -257,12 +250,12 @@
   // the market keeps trading while you watch
   setInterval(() => { if (document.hidden) return; const sd = sidesList()[Math.floor(Math.random() * Math.min(2, sidesList().length))][0];
     addAct({ who: pick(), side: sd, label: sideLabel(sd), sh: 10 + Math.random() * 600, px: priceOf(sd) });
-    if (K.kind !== 'quick' && Math.random() < .5) { K.vol += 50 + Math.random() * 900; const v = $('#kvVol'); v && (v.textContent = M.money(K.vol)); } }, 6500);
+ }, 6500);
 
   /* ---------- related ---------- */
   if (K.kind === 'quick') { $('#relT').textContent = 'More quick markets'; $('#rel .tlink').href = 'quick.html'; $('#rel .tlink').textContent = 'All quick markets';
-    $('#relG').innerHTML = M.markets.filter(x => x.cat === 'Crypto').slice(0, 3).map(x => UI.card(x)).join(''); $('#relT').textContent = 'Longer-dated markets'; }
-  else { const rel = M.markets.filter(x => x.id !== m.id).sort((a, b) => (b.cat === m.cat) - (a.cat === m.cat) || b.vol - a.vol).slice(0, 3); $('#relG').innerHTML = rel.map(x => UI.card(x)).join(''); }
+    $('#relG').innerHTML = M.open().filter(x => x.cat === 'Crypto').slice(0, 3).map(x => UI.card(x)).join(''); $('#relT').textContent = 'Longer-dated markets'; }
+  else { const rel = M.open().filter(x => x.id !== m.id).sort((a, b) => (b.cat === m.cat) - (a.cat === m.cat) || b.vol - a.vol).slice(0, 3); $('#relG').innerHTML = rel.map(x => UI.card(x)).join(''); }
 
   /* ---------- phone: a sticky buy bar, and the ticket rises as a bottom sheet ---------- */
   if (matchMedia('(max-width: 760px)').matches) {

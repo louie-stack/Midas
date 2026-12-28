@@ -13,25 +13,14 @@ window.Shell = (() => {
     get bal() { return LS.get('bal', { USDC: 0, zkLTC: 0 }); },
     get set() { return Object.assign({ odds: 'pct', slip: '1', token: 'USDC', alerts: true, calm: false }, LS.get('set', {})); },
     get pos() { return LS.get('pos', []); },
-    get marks() { return LS.get('marks', ['crypto-cap-2-5t', 'ltc-100-2026']); },
+    get marks() { return LS.get('marks', ['ltc-100-2027', 'litvm-mainnet']); },
     get acts() { return LS.get('acts', []); },
   };
   const short = a => a.slice(0, 6) + '\u2026' + a.slice(-4);
   const hash = s => { let h = 2166136261; for (const c of s) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
-  /* monogram avatar: initials in gold on a dark tile, a faint warm tint per person */
-  /* identicon: a mirrored 5x5 pixel sigil per trader, two tones from the category palette on black (cypherpunk ID) */
-  const IDP = [['#e8c27a', '#7a5f2c'], ['#5fdcb8', '#23624f'], ['#8ea6ff', '#34427a'], ['#b98cff', '#4c3478'], ['#ffae57', '#7a4c1c'], ['#ff97b8', '#7a3a50']];
-  const idSvg = seed => { let h = hash(seed || 'midas'); const [c1, c2] = IDP[h % IDP.length]; let d1 = '', d2 = '';
-    for (let y = 0; y < 5; y++) for (let x = 0; x < 3; x++) { h = Math.imul(h ^ (h >>> 13), 2654435761) >>> 0; const on = h % 100;
-      if (on < 38 && !(x === 2 && y === 2)) continue; const r = (xx => `M${xx + 1} ${y + 1}h1v1h-1z`); const seg = r(x) + (x < 2 ? r(4 - x) : '');
-      if (on < 82) d1 += seg; else d2 += seg; }
-    return `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 7' shape-rendering='crispEdges'><rect width='7' height='7' fill='#0d0c0a'/><path fill='${c1}' d='${d1}'/><path fill='${c2}' d='${d2}'/></svg>`)}") center / cover`; };
-  const avatar = (el, seed) => { seed = seed || 'midas'; el.textContent = ''; el.dataset.idd = '1'; el.classList.add('av--id'); el.style.background = idSvg(seed); };
-  new MutationObserver(() => { document.querySelectorAll('.av.av--txt:not([data-idd])').forEach(el => { const host = el.closest('.who, .cm, .pd__who, .mh__by'); const nm = host ? (host.querySelector('b') || host).textContent : el.textContent; avatar(el, (nm || el.textContent).trim()); }); }).observe(document.documentElement, { childList: true, subtree: true });
-  const avatarOld = (el, seed) => { seed = seed || 'midas'; const h = hash(seed);
-    const raw = /^0x/i.test(seed) ? seed.slice(2, 4) : seed.replace(/[^A-Za-z0-9]/g, '').slice(0, 2);
-    if (!el.classList.contains('av--xs')) el.textContent = (raw || 'MI').toUpperCase(); el.classList.add('av--txt', 'av--mono');
-    el.style.background = el.classList.contains('av--xs') ? `radial-gradient(circle at 35% 30%, #ffeab0, hsl(${34 + h % 14} 55% 42%) 60%, #3a2c14)` : `radial-gradient(120% 120% at 30% 0%, hsl(${28 + h % 22} 45% ${16 + (h >> 5) % 8}%), #100e0b 70%)`; };
+  /* avatar: two letters on a quiet disc; a faint warm tint per person tells neighbours apart */
+  const avatar = (el, seed) => { seed = seed || 'midas'; const h = hash(seed), raw = /^0x/i.test(seed) ? seed.slice(2, 4) : seed.replace(/[^A-Za-z0-9]/g, '').slice(0, 2);
+    el.textContent = (raw || 'MI').toUpperCase(); el.classList.add('av--txt'); el.style.setProperty('--h', 26 + h % 26); };
   const fmtOdds = p => S.set.odds === 'cents' ? Math.round(p) + '\u00a2' : Math.round(p) + '%';
 
   /* ---------- toasts ---------- */
@@ -59,15 +48,11 @@ window.Shell = (() => {
     const hex = '0123456789abcdef'; let a = '0x'; const h = hash(name + Date.now()); let x = h; for (let i = 0; i < 40; i++) { x = Math.imul(x ^ (x >>> 13), 1103515245) + 12345 >>> 0; a += hex[x % 16]; }
     LS.set('wallet', { addr: a, name }); if (!LS.get('balInit', false)) { LS.set('bal', { USDC: 1240.5, zkLTC: 0.4 }); LS.set('balInit', true);
       const now = Date.now(), d = 864e5;
-      LS.set('pos', [
-        { id: 'ltc-100-2026', kind: 'bin', side: 'yes', label: 'Yes', shares: 210, cost: 176.4, avg: .84, t: now - 9 * d, q: 'Will Litecoin hit $100 before the end of 2026?', img: 'img/t-ltc.webp', token: 'USDC', end: '2026-12-31T23:59:00Z' },
-        { id: 'haaland-ballon-dor', kind: 'bin', side: 'yes', label: 'Yes', shares: 95, cost: 55.1, avg: .58, t: now - 21 * d, q: "Will Erling Haaland win the 2026 Ballon d'Or?", img: 'img/t-stadium.webp', token: 'USDC', end: '2026-12-31T23:59:00Z' },
-        { id: 'gpt-6-2026', kind: 'bin', side: 'no', label: 'No', shares: 120, cost: 57.6, avg: .48, t: now - 4 * d, q: 'Will OpenAI release GPT-6 before January 1, 2027?', img: 'img/t-chip.webp', token: 'USDC', end: '2026-12-31T23:59:00Z' }]);
-      LS.set('acts', [{ t: now - 4 * d, type: 'Buy', q: 'Will OpenAI release GPT-6 before January 1, 2027?', id: 'gpt-6-2026', label: 'No', shares: 120, amt: 57.6 },
-        { t: now - 9 * d, type: 'Buy', q: 'Will Litecoin hit $100 before the end of 2026?', id: 'ltc-100-2026', label: 'Yes', shares: 210, amt: 176.4 },
-        { t: now - 21 * d, type: 'Buy', q: "Will Erling Haaland win the 2026 Ballon d'Or?", id: 'haaland-ballon-dor', label: 'Yes', shares: 95, amt: 55.1 }]);
+      const P = [['ltc-100-2027', 'yes', 240, .72, 9], ['parthenon-marbles', 'yes', 150, .66, 21], ['mars-2030', 'no', 120, .55, 4]].map(([id, side, shares, avg, ago]) => { const m = MIDAS.byId(id);
+        return { id, kind: 'bin', side, label: side === 'yes' ? 'Yes' : 'No', shares, cost: Math.round(shares * avg * 100) / 100, avg, t: now - ago * d, q: m.q, token: 'USDC', end: m.end }; });
+      LS.set('pos', P); LS.set('acts', [...P].sort((x, y) => y.t - x.t).map(p => ({ t: p.t, type: 'Buy', q: p.q, id: p.id, label: p.label, shares: p.shares, amt: p.cost })));
       LS.set('cat', { streak: 4, last: new Date(now - d).toISOString().slice(0, 10), community: true, x: false, vol: 6240 }); }
-    close(true); renderWallet(); emit(); toast('Wallet connected', name + ' \u00b7 ' + short(a));
+    close(true); renderWallet(); emit(); toast('Wallet connected', name + ' ' + short(a));
     const p = pending; pending = null; p && setTimeout(p, 50);
   };
   const disconnect = () => { LS.set('wallet', null); close(); renderWallet(); emit(); toast('Wallet disconnected', null, 'info'); };
@@ -156,9 +141,6 @@ window.Shell = (() => {
       const s = S.set; if (b.classList.contains('tog')) s[b.dataset.set] = !s[b.dataset.set]; else s[b.parentElement.dataset.set] = b.dataset.v; LS.set('set', s); setView(); emit(); });
     document.addEventListener('keydown', e => { if (e.key === 'Escape') { close(); hideAll(); setMenu(false); } });
 
-    // footer block height ticks along
-    const blk = $('#blk'); if (blk) { let n = 1284551 + Math.floor((Date.now() / 1000 - 1.7663e9) / 2.4) % 90000; blk.textContent = n.toLocaleString('en-US');
-      setInterval(() => { if (document.hidden) return; n += 1; blk.textContent = n.toLocaleString('en-US'); }, 2400); }
 
     renderWallet(); setView();
   };

@@ -1,88 +1,23 @@
-/* Midas: shared data. Markets, leaderboard and figures follow midashand.xyz as captured on 19 Dec 2026.
-   Multi-outcome splits beyond the leading outcome, holders, comments and activity are illustrative. */
+/* Midas: shared data. Markets, odds and odds history come from midashand.xyz's public API (js/markets.js, captured
+   28 Dec 2026). Leaderboard figures were captured on 19 Dec 2026. Holders and trade activity are illustrative. */
 window.MIDAS = (() => {
-  const Y = 2026;
-  const stats = { tvl: '$4.58B', volume: '$9.14B', markets: 960, users: '262,731' };
 
-  const markets = window.MIDAS_MARKETS || [
-    { id: 'crypto-cap-2-5t', cat: 'Crypto', q: 'Will total crypto market cap hit $2.5 trillion in December 2026?', img: 'img/d-a.webp', pos: '50% 60%',
-      vol: 12.73e6, token: 'USDC', pct: 74, d24: 3.1, boosted: true, created: '18 days ago', start: '2026-12-01T15:37:00Z', end: '2026-12-31T23:59:00Z', creator: 'alex24b34', fee: 1,
-      rule: 'Total crypto market cap reaches or exceeds $2.5 trillion at any point on or before 2026-12-31 23:59 UTC.',
-      source: 'CoinGecko global market cap, cross-checked with CoinMarketCap',
-      notes: 'Total crypto market cap sits near $2.1T on Dec 1 after a rough autumn. Can the bulls push it back to $2.5T before year-end? Stake your belief and trade the December rebound.' },
-    { id: 'defi-tvl-100b', cat: 'Crypto', q: 'Will total DeFi TVL hit $100B by the end of 2026?', img: 'img/t-vault.webp', pos: '50% 50%',
-      vol: 1.72e6, token: 'USDC', pct: 67, d24: 1.4, boosted: true, created: 'about 2 months ago', start: '2026-10-15T12:00:00Z', end: '2026-12-31T23:59:00Z', creator: 'gfworld', fee: 1,
-      rule: 'Total value locked across DeFi, as reported by DefiLlama, is at or above $100B at any point between market creation and 2026-12-31 23:59 UTC.',
-      source: 'DefiLlama total TVL (excluding liquid staking double counts)',
-      notes: 'TVL has climbed back with the majors. This market asks whether DeFi clears the $100B line again before the year closes.' },
-    { id: 'ltc-80-dec', cat: 'Crypto', q: 'Will Litecoin (LTC) close above $80 on any UTC day by Dec 31, 2026?', img: 'img/t-ltc.webp', pos: '50% 45%',
-      vol: 37.88e3, token: 'zkLTC', pct: 82, d24: -0.8, created: '7 months ago', start: '2026-05-20T00:00:00Z', end: '2026-12-31T23:59:00Z', creator: 'silverstack', fee: 0.5,
-      rule: 'Yes if any LTC/USD daily candle closes above $80.00 (UTC close) between market creation and 2026-12-31 23:59 UTC.',
-      source: 'Binance LTC/USDT daily close, with Coinbase LTC/USD as backup',
-      notes: 'A clean daily-close market: wicks do not count, only the UTC close.' },
-    { id: 'haaland-ballon-dor', cat: 'Sports', q: "Will Erling Haaland win the 2026 Ballon d'Or?", img: 'img/t-stadium.webp', pos: '50% 50%',
-      vol: 6.61e6, token: 'USDC', pct: 65, d24: 2.2, created: '8 months ago', start: '2026-04-10T09:00:00Z', end: '2026-12-31T23:59:00Z', creator: 'pitchside', fee: 1,
-      rule: "Yes if Erling Haaland is officially announced as the winner of the 2026 men's Ballon d'Or by France Football.",
-      source: "France Football official announcement",
-      notes: 'Goals, trophies and a summer tournament. Is this finally his year?' },
-    { id: 'us-nato-withdrawal', cat: 'Political', q: 'Will the US formally initiate withdrawal from NATO in 2026?', img: 'img/t-columns.webp', pos: '50% 40%',
-      vol: 303.15e6, token: 'USDC', pct: 69, d24: -1.6, created: '8 months ago', start: '2026-04-02T14:00:00Z', end: '2026-12-31T23:59:00Z', creator: 'statecraft', fee: 1,
-      rule: 'Yes if the United States delivers formal notice of denunciation under Article 13 of the North Atlantic Treaty before 2026-12-31 23:59 UTC.',
-      source: 'US Department of State and NATO official statements',
-      notes: 'Formal notice only. Speeches, threats and votes do not count on their own.' },
-    { id: 'ltc-100-2026', cat: 'Crypto', q: 'Will Litecoin hit $100 before the end of 2026?', img: 'img/t-ltc.webp', pos: '50% 70%',
-      vol: 64.01e6, token: 'USDC', pct: 92, d24: 3.2, created: '2 months ago', start: '2026-10-12T10:00:00Z', end: '2026-12-31T23:59:00Z', creator: 'lester', fee: 1,
-      rule: 'Yes if LTC trades at or above $100.00 on Binance LTC/USDT at any time between market creation and 2026-12-31 23:59 UTC.',
-      source: 'Binance LTC/USDT, Coinbase LTC/USD as backup',
-      notes: 'The silver to Bitcoin\u2019s gold. Triple digits before the year is out?' },
-    { id: 'btc-below-60k', cat: 'Crypto', q: 'Is the BTC low in? Will Bitcoin dip below $60,000 before 2027?', img: 'img/c-a.webp', pos: '50% 50%',
-      vol: 4.31e6, token: 'USDC', pct: 58, d24: -2.4, created: '4 months ago', start: '2026-08-18T08:00:00Z', end: '2026-12-31T23:59:00Z', creator: 'cryptojeff', fee: 1,
-      rule: 'Yes if BTC trades below $60,000 on Coinbase BTC/USD at any time between market creation and 2026-12-31 23:59 UTC.',
-      source: 'Coinbase BTC/USD, Binance BTC/USDT as backup',
-      notes: 'One more flush, or was that the bottom?' },
-    { id: 'lmarena-top-ai', cat: 'Technology', q: 'Which company will have the #1 AI model on LMArena at end of 2026?', img: 'img/t-chip.webp', pos: '50% 50%',
-      vol: 1.84e6, token: 'USDC', type: 'multi', created: '6 months ago', start: '2026-06-20T12:00:00Z', end: '2027-01-05T23:59:00Z', creator: 'vitos104', fee: 1,
-      outcomes: [['Anthropic (Claude)', 48], ['Google (Gemini)', 31], ['OpenAI', 15], ['xAI', 4], ['Other', 2]],
-      rule: 'Resolves to the organisation whose model holds the #1 overall rank on the LMArena text leaderboard at 2026-12-31 23:59 UTC. Ties resolve to the model released first.',
-      source: 'lmarena.ai text leaderboard, archived snapshot',
-      notes: 'The leaderboard has changed hands all year. Who holds the crown on New Year\u2019s Eve?' },
-    { id: 'altcoin-season', cat: 'Crypto', q: 'Will altcoin season begin in late 2026, Q1 2027, or neither?', img: 'img/b-a.webp', pos: '50% 50%',
-      vol: 95.42e3, token: 'USDC', type: 'multi', created: '5 months ago', start: '2026-07-14T12:00:00Z', end: '2027-03-31T23:59:00Z', creator: 'ekko', fee: 1,
-      outcomes: [['Q1 2027', 65], ['Neither', 26], ['Late 2026', 9]],
-      rule: 'Altcoin season begins when the Blockchain Center Altcoin Season Index reads 75 or higher on any day. Resolves to the period in which that first happens.',
-      source: 'Blockchain Center Altcoin Season Index',
-      notes: 'The rotation everyone is waiting for. When does it actually start?' },
-    { id: 'crude-120-or-55', cat: 'Economy', q: "Crude oil's next move: pumps to $120 or dumps to $55 first by year-end 2026?", img: 'img/t-oil.webp', pos: '50% 50%',
-      vol: 503.4e3, token: 'USDC', type: 'multi', created: '6 months ago', start: '2026-06-28T12:00:00Z', end: '2026-12-31T23:59:00Z', creator: 'barrelboy', fee: 1,
-      outcomes: [['Pump to $120 first', 44], ['Dump to $55 first', 41], ['Neither by year-end', 15]],
-      rule: 'Resolves to whichever level WTI front-month futures touch first between market creation and 2026-12-31 23:59 UTC. If neither, resolves Neither.',
-      source: 'NYMEX WTI front-month settlement and intraday high/low',
-      notes: 'Supply shock or demand slump. Pick the first door oil walks through.' },
-    { id: 'btc-132k-apr', cat: 'Crypto', q: 'Will Bitcoin (BTC) trade \u2265 $132,000 USD at any time before 2027-04-17?', img: 'img/touch-full.webp', pos: '38% 70%',
-      vol: 204.77e3, token: 'USDC', pct: 82, d24: 0.9, created: '8 months ago', start: '2026-04-17T12:00:00Z', end: '2027-04-17T12:00:00Z', creator: 'draw', fee: 1,
-      rule: 'Yes if BTC trades at or above $132,000 on Coinbase BTC/USD at any time between market creation and 2027-04-17 12:00 UTC.',
-      source: 'Coinbase BTC/USD, Binance BTC/USDT as backup',
-      notes: 'A one-year window for a new high.' },
-    { id: 'gpt-6-2026', cat: 'Technology', q: 'Will OpenAI release GPT-6 before January 1, 2027?', img: 'img/t-chip.webp', pos: '30% 30%',
-      vol: 2.53e6, token: 'USDC', pct: 58, d24: -3.5, created: '6 months ago', start: '2026-06-22T12:00:00Z', end: '2026-12-31T23:59:00Z', creator: 'nova02', fee: 1,
-      rule: 'Yes if OpenAI makes a model publicly available under the name GPT-6 (API or ChatGPT) before 2027-01-01 00:00 UTC. Announcements without access do not count.',
-      source: 'OpenAI official blog and release notes',
-      notes: 'Named releases only. A preview behind a waitlist does not count.' },
-  ];
+  const markets = window.MIDAS_MARKETS;
 
   /* quick markets: rolling up-or-down rounds */
+  /* prices as of 28 Dec 2026 (T0); vol is a typical day's move, used for the simulated tick and the round odds */
+  const T0 = Date.UTC(2026, 11, 28, 10) / 1000;
   const assets = [
-    { id: 'btc', name: 'Bitcoin', sym: 'BTC', price: 94218.4, vol: 0.0009, dp: 2 },
-    { id: 'ltc', name: 'Litecoin', sym: 'LTC', price: 96.42, vol: 0.0016, dp: 2 },
-    { id: 'gold', name: 'Gold', sym: 'XAU', price: 4381.6, vol: 0.0004, dp: 2 },
-    { id: 'silver', name: 'Silver', sym: 'XAG', price: 58.24, vol: 0.0009, dp: 3 },
-    { id: 'oil', name: 'Crude oil', sym: 'WTI', price: 71.38, vol: 0.0008, dp: 2 },
+    { id: 'btc', name: 'Bitcoin', sym: 'BTC', icon: 'btc', price: 48265, vol: .022, dp: 2 },
+    { id: 'ltc', name: 'Litecoin', sym: 'LTC', icon: 'ltc', price: 40.73, vol: .03, dp: 2 },
+    { id: 'gold', name: 'Gold', sym: 'XAU', icon: 'ingot', price: 3616, vol: .009, dp: 2 },
+    { id: 'silver', name: 'Silver', sym: 'XAG', icon: 'ingot', price: 41.94, vol: .017, dp: 2 },
+    { id: 'oil', name: 'Crude oil', sym: 'WTI', icon: 'drop', price: 81.24, vol: .02, dp: 2 },
   ];
   const frames = [['5m', '5 min', 300], ['15m', '15 min', 900], ['1h', '1 hour', 3600], ['4h', '4 hours', 14400], ['1d', 'Daily', 86400]];
   const quick = [];
   const qv = { btc: [500, 1800, 4200, 9600, 18680], ltc: [500, 900, 1400, 2600, 4230], gold: [500, 700, 1200, 2100, 4410], silver: [500, 600, 900, 1500, 2970], oil: [500, 650, 1100, 2400, 5170] };
-  const qup = { btc: [50, 52, 55, 58, 64], ltc: [50, 47, 53, 61, 99], gold: [50, 54, 57, 63, 76], silver: [50, 49, 51, 50, 52], oil: [50, 46, 58, 71, 88] };
-  assets.forEach((a, ai) => frames.forEach((f, k) => quick.push({ id: 'q-' + a.id + '-' + f[0], asset: a.id, frame: f[0], frameName: f[1], secs: f[2], off: (ai * 97 + k * 211 + ai * k * 61) % f[2], vol: qv[a.id][k], up: qup[a.id][k] })));
+  assets.forEach(a => frames.forEach((f, k) => quick.push({ id: 'q-' + a.id + '-' + f[0], asset: a.id, frame: f[0], frameName: f[1], secs: f[2], off: 0, vol: qv[a.id][k]})));
 
   const leaderboard = [
     ['Art008', 'Expert Predictor', 8.24e6, 11.19e6, 5, 0, 11185389.55],
@@ -120,7 +55,7 @@ window.MIDAS = (() => {
 
   /* helpers */
   const money = (n, dp) => { const a = Math.abs(n), s = n < 0 ? '-' : '';
-    if (a >= 1e9) return s + '$' + (a / 1e9).toFixed(2) + 'B'; if (a >= 1e6) return s + '$' + (a / 1e6).toFixed(2) + 'M'; if (a >= 1e3) return s + '$' + (a / 1e3).toFixed(dp ?? 2) + 'k';
+    if (a >= 1e9) return s + '$' + (a / 1e9).toFixed(2) + 'B'; if (a >= 1e6) return s + '$' + (a / 1e6).toFixed(a >= 1e8 ? 0 : a >= 1e7 ? 1 : 2) + 'M'; if (a >= 1e3) return s + '$' + (a / 1e3).toFixed(dp ?? (a >= 1e5 ? 0 : 1)) + 'K';
     return s + '$' + a.toFixed(dp ?? 2); };
   const num = (n, dp = 0) => n.toLocaleString('en-US', { minimumFractionDigits: dp, maximumFractionDigits: dp });
   const left = (end, now = Date.now()) => { let s = Math.max(0, Math.floor((new Date(end) - now) / 1000)); const d = Math.floor(s / 86400); s -= d * 86400; const h = Math.floor(s / 3600); s -= h * 3600; const m = Math.floor(s / 60); s -= m * 60; return { d, h, m, s, done: d + h + m + s === 0 }; };
@@ -130,13 +65,24 @@ window.MIDAS = (() => {
   const asset = id => assets.find(a => a.id === id);
   const fmtDate = iso => new Date(iso).toLocaleString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'UTC' }) + ' UTC';
 
-  /* deterministic live prices: every page shows the same tick for the same second */
-  const priceAt = (id, t) => { const a = asset(id), k = { btc: 1.3, ltc: 2.1, gold: .7, silver: 1.7, oil: 2.9 }[id] || 1, v = a.vol;
-    const w = Math.sin(t / 3600 * k + k) * 6 + Math.sin(t / 911 + k * 2) * 3 + Math.sin(t / 233 + k * 3) * 1.6 + Math.sin(t / 61 + k) * .8 + Math.sin(t / 13.7 + k * 5) * .35 + Math.sin(t / 3.1 + k) * .12;
-    return a.price * (1 + w * v); };
-  const round = (secs, now = Date.now() / 1000, off = 0) => { const s = Math.floor((now - off) / secs) * secs + off; return { start: s, end: s + secs }; };
-  /* how the crowd leans in a quick round: follows the move since the open, within reason */
-  const lean = (q, cur, beat) => { const a = asset(q.asset), z = ((cur - beat) / beat) / (a.vol * 5); return Math.round(Math.max(6, Math.min(94, q.up + 34 * Math.tanh(z)))); };
+  /* simulated live prices. Layers of smooth noise, each slower layer moving further, which is how a real price wanders.
+     Deterministic, so every page shows the same tick for the same second, and equal to the real price at T0. */
+  const hash = n => { let h = n | 0; h = Math.imul(h ^ (h >>> 15), 2246822519); h = Math.imul(h ^ (h >>> 13), 3266489917); return ((h ^ (h >>> 16)) >>> 0) / 2147483648 - 1; };
+  const LAYERS = Array.from({ length: 13 }, (_, i) => { const p = 4 * Math.pow(2.31, i); return [p, Math.sqrt(p / 86400) * .62]; });
+  const drift = (seed, t) => LAYERS.reduce((sum, [p, a], k) => { const x = t / p, i = Math.floor(x), f = x - i, s = f * f * (3 - 2 * f), q = seed * 7919 + k * 104729; return sum + a * (hash(i + q) * (1 - s) + hash(i + 1 + q) * s); }, 0);
+  const SEED = { btc: 11, ltc: 23, gold: 37, silver: 41, oil: 59 }, base = {};
+  const priceAt = (id, t) => { const a = asset(id), k = SEED[id]; if (!(id in base)) base[id] = drift(k, T0); return a.price * Math.exp(a.vol * (drift(k, t) - base[id])); };
+  const round = (secs, now = Date.now() / 1000) => { const s = Math.floor(now / secs) * secs; return { start: s, end: s + secs }; };
+  /* fair odds that a round closes Up: how far the price has moved, against how far it can still move before the close */
+  const cdf = z => { const t = 1 / (1 + .2316419 * Math.abs(z)), d = .3989423 * Math.exp(-z * z / 2), p = d * t * (.3193815 + t * (-.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274)))); return z > 0 ? 1 - p : p; };
+  const lean = (q, cur, beat, now = Date.now() / 1000) => { const a = asset(q.asset), left = Math.max(2, round(q.secs, now).end - now); return Math.round(Math.max(3, Math.min(97, 100 * cdf(Math.log(cur / beat) / (a.vol * Math.sqrt(left / 86400)))))); };
 
-  return { priceAt, round, lean, Y, stats, markets, assets, frames, quick, leaderboard, faq, links, money, num, left, leftTxt, yesPct, byId, asset, fmtDate };
+  /* one odds history per market; every chart, sparkline and change figure reads from here */
+  const histOf = (m, range = '1W', i = 0) => m.type === 'multi' ? m.hist[range][i] : m.hist[range];
+  const change = (m, range = '1D', i = 0) => { const h = histOf(m, range, i); return Math.round((h[h.length - 1] - h[0]) * 10) / 10; };
+  const isLive = m => new Date(m.end) > Date.now();
+  const open = () => markets.filter(isLive);
+  const days = end => { const t = left(end); return t.done ? 'Closed' : t.d >= 60 ? 'Ends ' + new Date(end).toLocaleDateString('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' }) : t.d > 1 ? t.d + ' days left' : t.d === 1 ? '1 day left' : t.h ? t.h + 'h ' + t.m + 'm left' : t.m + 'm left'; };
+
+  return { priceAt, round, lean, histOf, change, isLive, open, days, markets, assets, frames, quick, leaderboard, faq, links, money, num, left, leftTxt, yesPct, byId, asset, fmtDate };
 })();
