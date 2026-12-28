@@ -87,7 +87,7 @@
   /* ---------- reveals ---------- */
   if (!reduce) {
     $$('.sx > .h2, .why__g li, .try .app, .steps li, .fq').forEach(el =>
-      gsap.from(el, { autoAlpha: 0, y: 18, duration: .9, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 92%' } }));
+      gsap.from(el, { opacity: 0, y: 18, duration: .9, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 92%' } }));
   }
 
   /* ---------- try a trade: a working ticket. Same sums as the real one, and it hands the trade over to it ---------- */
