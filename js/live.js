@@ -18,7 +18,7 @@
     const quick = cur === 'quick', L = lists[cur]().slice(0, innerWidth <= 860 ? 4 : 6);
     grid.innerHTML = L.map(x => quick ? UI.qcard(x) : UI.card(x)).join('');
     if (quick) UI.qtick(grid);
-    const more = $('.hx__more .btn'); more.href = quick ? 'quick.html' : 'markets.html'; $('.btn__t', more).textContent = quick ? 'View all quick markets' : 'View all markets';
+    const more = $('#liveMore'); more.href = quick ? 'quick.html' : 'markets.html'; more.textContent = quick ? 'View all quick markets' : 'View all markets';
     if (!reduce) gsap.fromTo(grid.children, { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, duration: .7, ease: 'expo.out', stagger: .04 });
   };
   $$('#homeTabs button').forEach(b => b.addEventListener('click', () => {
@@ -26,5 +26,4 @@
     $$('#homeTabs button').forEach(x => { x.classList.toggle('is-on', x === b); x.setAttribute('aria-selected', x === b); }); draw();
   }));
   draw(); setInterval(() => { if (!document.hidden && cur === 'quick') UI.qtick(grid); }, 1000);
-  if (!reduce && window.gsap && window.ScrollTrigger) gsap.from('.live .hx__more', { autoAlpha: 0, y: 22, duration: 1.1, ease: 'expo.out', stagger: .1, scrollTrigger: { trigger: '.live', start: 'top 82%' } });
 })();

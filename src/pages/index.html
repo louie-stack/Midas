@@ -38,11 +38,10 @@
   <!-- 4 LIVE MARKETS: the real board -->
   <section class="sx live" id="live">
     <h2 class="h2">Open markets.</h2>
-    <div class="live__tabs"><div class="seg seg--lg" id="homeTabs" role="tablist">
+    <div class="live__bar"><div class="seg seg--lg" id="homeTabs" role="tablist">
         <button class="is-on" data-t="featured" role="tab" aria-selected="true">Featured</button><button data-t="trending" role="tab" aria-selected="false">Trending</button><button data-t="closing" role="tab" aria-selected="false">Closing soon</button><button data-t="quick" role="tab" aria-selected="false">Quick</button>
-      </div></div>
+      </div><a class="tlink" id="liveMore" href="markets.html">View all markets</a></div>
     <div class="grid grid--home" id="homeGrid"></div>
-    <div class="hx__more"><a class="btn btn--ghost" href="markets.html"><span class="btn__fill"></span><span class="btn__t">View all markets</span></a></div>
   </section>
 
   <!-- 5 TRY A TRADE: a working ticket on a real market -->
@@ -56,7 +55,7 @@
           <div class="mk__odds" id="fOdds"><b><span id="mkPct">79</span>%</b><small>chance</small></div>
           <div class="chart">
             <svg viewBox="0 0 640 200" preserveAspectRatio="none">
-              <defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dfbf7a" stop-opacity=".3"/><stop offset="1" stop-color="#dfbf7a" stop-opacity="0"/></linearGradient></defs>
+              <defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ecb93f" stop-opacity=".3"/><stop offset="1" stop-color="#ecb93f" stop-opacity="0"/></linearGradient></defs>
               <g class="chart__grid"><path d="M0 50H640M0 100H640M0 150H640"/></g>
               <path class="chart__a" id="chartA"/><path class="chart__l" id="chartL"/><circle class="chart__dot" id="chartDot" r="4"/>
             </svg>

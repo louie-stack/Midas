@@ -94,13 +94,13 @@
     const lab = [0, .25, .5, .75, 1].map(k => new Date((rd.start + K.secs * k) * 1000).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }));
     $('#chSvg').innerHTML = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><defs><linearGradient id="chq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity=".16"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient></defs>
       <g class="ch__grid">${ticks.map(t => `<line x1="0" x2="${W - PR}" y1="${Yv(t)}" y2="${Yv(t)}"/>`).join('')}</g>
-      <line x1="0" x2="${W - PR}" y1="${Yv(beat)}" y2="${Yv(beat)}" stroke="#dfbf7a" stroke-dasharray="5 6" vector-effect="non-scaling-stroke" opacity=".8"/>
+      <line x1="0" x2="${W - PR}" y1="${Yv(beat)}" y2="${Yv(beat)}" stroke="#ecb93f" stroke-dasharray="5 6" vector-effect="non-scaling-stroke" opacity=".8"/>
       <path d="${d} L${X(n - 1)} ${H - PB} L0 ${H - PB}Z" fill="url(#chq)"/><path class="ch__ln" d="${d}" stroke="${col}"/>
       <line x1="${X(n - 1)}" x2="${X(n - 1)}" y1="0" y2="${H - PB}" stroke="rgba(236,226,206,.12)" vector-effect="non-scaling-stroke"/></svg>` + UI.axes(ticks.map(t => [Yv(t) / H, fmtP(t)]), lab, (W - PR) / W);
     const diff = cur - beat;
     $('#chBig').innerHTML = `${fmtP(cur)}<small>${K.a.sym} live</small>`;
     $('#chD').innerHTML = `<span class="dt ${up ? 'up' : 'dn'}"><i class="tri"></i>${fmtP(Math.abs(diff))}<em> ${up ? 'above' : 'below'} the price to beat</em></span>`;
-    $('#chLeg').innerHTML = `<span style="color:#dfbf7a"><i style="background:none;border-top:1.5px dashed"></i><em style="font-style:normal;color:var(--mute)">Price to beat</em></span><span style="color:${col}"><i></i><em style="font-style:normal;color:var(--mute)">${K.a.name}</em></span>`;
+    $('#chLeg').innerHTML = `<span style="color:#ecb93f"><i style="background:none;border-top:1.5px dashed"></i><em style="font-style:normal;color:var(--mute)">Price to beat</em></span><span style="color:${col}"><i></i><em style="font-style:normal;color:var(--mute)">${K.a.name}</em></span>`;
     const left = Math.max(0, Math.ceil(rd.end - now));
     if ($('#kvNow')) { $('#kvNow').innerHTML = `<span class="${up ? 'up' : 'dn'}">${fmtP(cur)}</span>`; $('#kvBeat').textContent = fmtP(beat); $('#kvEnd').textContent = UI.cdTxt(left); }
     // crowd leans with the move

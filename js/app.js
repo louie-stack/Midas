@@ -26,8 +26,8 @@
     const font = f => { x.font = `500 ${f}px "Clash Display"`; if ('letterSpacing' in x) x.letterSpacing = `${-f * .04}px`; };
     let fs = 100; font(fs);
     const paint = (txt, px, base, f) => { font(f); const g = x.createLinearGradient(0, base - f * .72, 0, base);
-      // LitVM's own blues, kept quiet: ice at the top of the letters, teal as they fall into the dark
-      g.addColorStop(0, 'rgba(236,240,240,.96)'); g.addColorStop(.45, 'rgba(172,199,212,.76)'); g.addColorStop(1, 'rgba(72,122,138,.5)'); x.fillStyle = g; x.fillText(txt, px, base); };
+      // solid gold falling into black
+      g.addColorStop(0, 'rgba(255,214,98,1)'); g.addColorStop(.5, 'rgba(240,176,44,1)'); g.addColorStop(1, 'rgba(150,96,12,.92)'); x.fillStyle = g; x.fillText(txt, px, base); };
     if (tall) {
       const tw = x.measureText('MIDAS').width; fs = fs * W * .9 / tw; font(fs);
       paint('MIDAS', (W - x.measureText('MIDAS').width) / 2, H * .46, fs);
