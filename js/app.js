@@ -27,7 +27,7 @@
     let fs = 100; font(fs);
     const paint = (txt, px, base, f) => { font(f); const g = x.createLinearGradient(0, base - f * .72, 0, base);
       // solid gold falling into black
-      g.addColorStop(0, 'rgba(255,214,98,1)'); g.addColorStop(.5, 'rgba(240,176,44,1)'); g.addColorStop(1, 'rgba(150,96,12,.92)'); x.fillStyle = g; x.fillText(txt, px, base); };
+      g.addColorStop(0, 'rgba(250,206,96,1)'); g.addColorStop(.42, 'rgba(232,170,48,1)'); g.addColorStop(1, 'rgba(112,68,8,1)'); x.fillStyle = g; x.fillText(txt, px, base); };
     if (tall) {
       const tw = x.measureText('MIDAS').width; fs = fs * W * .9 / tw; font(fs);
       paint('MIDAS', (W - x.measureText('MIDAS').width) / 2, H * .46, fs);
@@ -91,13 +91,17 @@
   }
 
   /* ---------- try a trade: a working ticket. Same sums as the real one, and it hands the trade over to it ---------- */
-  const ltc = M.byId('ltc-100-2027'), pts = M.histOf(ltc, 'All'), nP = pts.length - 1, PX = ltc.pct / 100;
-  const lo = Math.max(0, Math.min(...pts) - 10), hi = Math.min(100, Math.max(...pts) + 6), xy = (p, i) => [i / nP * 640, 200 - (p - lo) / (hi - lo) * 200];
-  const line = pts.map((p, i) => (i ? 'L' : 'M') + xy(p, i).map(v => v.toFixed(1)).join(' ')).join(' ');
-  $('#chartL').setAttribute('d', line); $('#chartA').setAttribute('d', line + ' L640 200 L0 200 Z');
+  const ltc = M.byId('ltc-100-2027'), PX = ltc.pct / 100; let tf = '1M';
   $('#mkVol').textContent = M.money(ltc.vol) + ' volume'; $('#app [data-y]').textContent = Math.round(ltc.pct) + '\u00a2'; $('#app [data-n]').textContent = 100 - Math.round(ltc.pct) + '\u00a2';
-  const end = xy(pts[nP], nP); $('#chartDot').setAttribute('cx', end[0]); $('#chartDot').setAttribute('cy', end[1]);
   $('#mkPct').textContent = Math.round(ltc.pct);
+  const plot = () => {
+    const pts = M.histOf(ltc, tf), n = pts.length, min = Math.max(0, Math.floor((Math.min(...pts) - 4) / 10) * 10), max = Math.min(100, Math.ceil((Math.max(...pts) + 4) / 10) * 10), mid = (min + max) / 2;
+    const t1 = Date.now(), t0 = tf === 'All' ? +new Date(ltc.start) : t1 - (tf === '1W' ? 7 : 30) * 864e5, day = f => new Date(t0 + (t1 - t0) * f).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+    UI.chart($('#mkChart'), [{ name: 'Yes', color: '#ecb93f', fill: true, pts }], { min, max, ticks: [min, mid, max], labels: (isM ? [0, .5, 1] : [0, .25, .5, .75, 1]).map(day), tipLabel: k => day(k / (n - 1)), fmt: v => Math.round(v) + '%' });
+    $('#mkCh').innerHTML = UI.delta(ltc.pct - pts[0], { '1W': ' this week', '1M': ' this month', All: ' since launch' }[tf]);
+  };
+  $$('#mkTf button').forEach(b => b.addEventListener('click', () => { tf = b.dataset.v; $$('#mkTf button').forEach(x => x.classList.toggle('is-on', x === b)); plot(); }));
+  plot(); let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(plot, 150); });
   const T2 = { side: 'yes', amt: 50 }, money = n => '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const ticket = () => {
     const yes = T2.side === 'yes', px = yes ? PX : 1 - PX, fee = T2.amt * (1 + ltc.fee) / 100, sh = (T2.amt - fee) / px;

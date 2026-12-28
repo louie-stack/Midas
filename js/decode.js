@@ -76,7 +76,11 @@
       float flick = step(.5, fract(hc * 13. + floor(uTime * 14.) * .37));
       lit *= 1. + uWave * (band * (.55 + .45 * hc) * .9 - wake * step(.86, hc) * flick * .45);
       lit *= 1. + uWave * step(.965, hc) * .14 * (.5 + .5 * sin(uTime * 1.3 + hc * 40.));
-      col = mix(col, tx.rgb * lit * on, tx.a * (1. - k) * uTextOn);
+      // the statue stands in front of the letters: a soft shadow falls on them from the hand and beard
+      float sd = 0., jr = h21(gl_FragCoord.xy) * 6.283;
+      if (tx.a > .01) for (int i = 0; i < 20; i++) { float r = sqrt((float(i) + .5) / 20.), th = float(i) * 2.39996 + jr; sd += texture(uMatte, iuv + vec2(cos(th), sin(th) * ta) * r * .016 + vec2(.005, -.009)).r; }
+      vec2 vt = v - .5; float vgt = mix(.6, 1., clamp(1. - dot(vt * vec2(1.05, 1.2), vt * vec2(1.05, 1.2)) * 1.15, 0., 1.));
+      col = mix(col, tx.rgb * lit * (1. - .72 * sd / 20.) / vgt * on, tx.a * (1. - k) * uTextOn);
     }
 
     vec3 warm = vec3(1., .87, .64);
