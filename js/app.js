@@ -26,8 +26,8 @@
     const font = f => { x.font = `500 ${f}px "Clash Display"`; if ('letterSpacing' in x) x.letterSpacing = `${-f * .04}px`; };
     let fs = 100; font(fs);
     const paint = (txt, px, base, f) => { font(f); const g = x.createLinearGradient(0, base - f * .72, 0, base);
-      // solid gold falling into black
-      g.addColorStop(0, 'rgba(250,206,96,1)'); g.addColorStop(.42, 'rgba(232,170,48,1)'); g.addColorStop(1, 'rgba(112,68,8,1)'); x.fillStyle = g; x.fillText(txt, px, base); };
+      // the original champagne (v1 to v11), restored 29 Dec at Louie's request
+      g.addColorStop(0, 'rgba(240,230,210,.96)'); g.addColorStop(1, 'rgba(196,166,116,.5)'); x.fillStyle = g; x.fillText(txt, px, base); };
     if (tall) {
       const tw = x.measureText('MIDAS').width; fs = fs * W * .9 / tw; font(fs);
       paint('MIDAS', (W - x.measureText('MIDAS').width) / 2, H * .46, fs);
@@ -86,7 +86,7 @@
 
   /* ---------- reveals ---------- */
   if (!reduce) {
-    $$('.sx > .h2, .why__g li, .try .app, .steps li, .fq').forEach(el =>
+    $$('.sx > .h2, .stgw, .try .app, .steps li, .fq').forEach(el =>
       gsap.from(el, { opacity: 0, y: 18, duration: .9, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 92%' } }));
   }
 
@@ -112,6 +112,7 @@
   $('#tkYes').addEventListener('click', () => { T2.side = 'yes'; ticket(); }); $('#tkNo').addEventListener('click', () => { T2.side = 'no'; ticket(); });
   $$('.tk__chips button').forEach(b => b.addEventListener('click', () => { const n = +b.dataset.add; T2.amt = n ? Math.min(99999, T2.amt + n) : 0; ticket(); }));
   ticket();
+  $('#filmTry').addEventListener('click', () => { T2.side = 'yes'; T2.amt = 50; ticket(); });   // the film's own trade
 
   ScrollTrigger.sort(); ScrollTrigger.refresh();
 

@@ -1,7 +1,7 @@
 <!--title: Midas · Predict the future. Get paid for being right.-->
 <!--desc: Midas is the prediction market on LitVM. Trade on real-world outcomes and get paid in USDC for being right.-->
 <!--page: home-->
-<!--scripts: js/markets.js, js/data.js, js/shell.js, js/ui.js, vendor, js/decode.js, js/app.js, js/live.js-->
+<!--scripts: js/markets.js, js/data.js, js/shell.js, js/ui.js, vendor, js/decode.js, js/app.js, js/film.js, js/live.js-->
 
 <main id="top">
 
@@ -15,7 +15,7 @@
     <div class="hero__bl">
       <h1 class="hero__t" id="heroTitle">Predict the future.<br>Get paid for <span class="nw">being right.</span></h1>
       <div class="hero__cta">
-        <a class="btn" href="markets.html"><span class="btn__fill"></span><span class="btn__t">Visit markets</span><svg class="btn__arr" viewBox="0 0 18 18"><path d="M3 9h11M10 4.5L14.5 9 10 13.5"/></svg></a>
+        <a class="btn" href="markets.html"><span class="btn__fill"></span><span class="btn__t">Visit markets</span><svg class="ico btn__arr" viewBox="0 0 256 256" aria-hidden="true"><path d="m224.49 136.49l-72 72a12 12 0 0 1-17-17L187 140H40a12 12 0 0 1 0-24h147l-51.49-51.52a12 12 0 0 1 17-17l72 72a12 12 0 0 1-.02 17.01"/></svg></a>
         <a class="tlink" href="https://midashand-1.gitbook.io/midaspredict/" target="_blank" rel="noopener">Learn more</a>
         <a class="hero__lit" href="#litvm" aria-label="LitVM native">{{litvm}}<span>native</span></a>
       </div>
@@ -25,14 +25,20 @@
   <!-- 2 GOLD BAND -->
   <div class="band" aria-label="Live markets"><div class="band__view"><div class="band__track" id="band"></div></div></div>
 
-  <!-- 3 WHY LITVM: three plain reasons -->
-  <section class="sx why" id="litvm">
-    <h2 class="h2">Built for Litecoin.</h2>
-    <ul class="why__g">
-      <li><i class="why__i" aria-hidden="true"><svg viewBox="0 0 120 120"><path class="lo" d="M83.0 99.8L88.0 108.5M78.7 102.0L82.8 111.2M74.2 103.7L77.3 113.3M69.6 105.0L71.6 114.8M64.8 105.7L65.9 115.7M60.0 106.0L60.0 116.0M55.2 105.7L54.1 115.7M50.4 105.0L48.4 114.8M45.8 103.7L42.7 113.3M41.3 102.0L37.2 111.2M37.0 99.8L32.0 108.5M33.0 97.2L27.1 105.3M29.2 94.2L22.5 101.6M25.8 90.8L18.4 97.5M22.8 87.0L14.7 92.9M20.2 83.0L11.5 88.0M18.0 78.7L8.8 82.8M16.3 74.2L6.7 77.3M15.0 69.6L5.2 71.6M14.3 64.8L4.3 65.9M14.0 60.0L4.0 60.0M14.3 55.2L4.3 54.1M15.0 50.4L5.2 48.4M16.3 45.8L6.7 42.7M18.0 41.3L8.8 37.2M20.2 37.0L11.5 32.0M22.8 33.0L14.7 27.1M25.8 29.2L18.4 22.5M29.2 25.8L22.5 18.4M33.0 22.8L27.1 14.7M37.0 20.2L32.0 11.5M41.3 18.0L37.2 8.8M45.8 16.3L42.7 6.7M50.4 15.0L48.4 5.2M55.2 14.3L54.1 4.3"/><path d="M60.0 14.0L60.0 4.0M64.8 14.3L65.9 4.3M69.6 15.0L71.6 5.2M74.2 16.3L77.3 6.7M78.7 18.0L82.8 8.8M83.0 20.2L88.0 11.5M87.0 22.8L92.9 14.7M90.8 25.8L97.5 18.4M94.2 29.2L101.6 22.5M97.2 33.0L105.3 27.1M99.8 37.0L108.5 32.0M102.0 41.3L111.2 37.2M103.7 45.8L113.3 42.7M105.0 50.4L114.8 48.4M105.7 55.2L115.7 54.1M106.0 60.0L116.0 60.0M105.7 64.8L115.7 65.9M105.0 69.6L114.8 71.6M103.7 74.2L113.3 77.3M102.0 78.7L111.2 82.8M99.8 83.0L108.5 88.0M97.2 87.0L105.3 92.9M94.2 90.8L101.6 97.5M90.8 94.2L97.5 101.6M87.0 97.2L92.9 105.3"/><path d="M60 60V26M60 60L74.1 79.4"/><circle class="fl" cx="60" cy="60" r="2.6"/></svg></i><h3>Final in 0.4 seconds</h3><p>Take a price and it is yours. Get out just as fast when the odds move.</p></li>
-      <li><i class="why__i" aria-hidden="true"><svg viewBox="0 0 120 120"><path class="lo" d="M64.8 14.3L65.9 4.3M69.6 15.0L71.6 5.2M74.2 16.3L77.3 6.7M78.7 18.0L82.8 8.8M83.0 20.2L88.0 11.5M87.0 22.8L92.9 14.7M90.8 25.8L97.5 18.4M94.2 29.2L101.6 22.5M97.2 33.0L105.3 27.1M99.8 37.0L108.5 32.0M102.0 41.3L111.2 37.2M103.7 45.8L113.3 42.7M105.0 50.4L114.8 48.4M105.7 55.2L115.7 54.1M106.0 60.0L116.0 60.0M105.7 64.8L115.7 65.9M105.0 69.6L114.8 71.6M103.7 74.2L113.3 77.3M102.0 78.7L111.2 82.8M99.8 83.0L108.5 88.0M97.2 87.0L105.3 92.9M94.2 90.8L101.6 97.5M90.8 94.2L97.5 101.6M87.0 97.2L92.9 105.3M83.0 99.8L88.0 108.5M78.7 102.0L82.8 111.2M74.2 103.7L77.3 113.3M69.6 105.0L71.6 114.8M64.8 105.7L65.9 115.7M60.0 106.0L60.0 116.0M55.2 105.7L54.1 115.7M50.4 105.0L48.4 114.8M45.8 103.7L42.7 113.3M41.3 102.0L37.2 111.2M37.0 99.8L32.0 108.5M33.0 97.2L27.1 105.3M29.2 94.2L22.5 101.6M25.8 90.8L18.4 97.5M22.8 87.0L14.7 92.9M20.2 83.0L11.5 88.0M18.0 78.7L8.8 82.8M16.3 74.2L6.7 77.3M15.0 69.6L5.2 71.6M14.3 64.8L4.3 65.9M14.0 60.0L4.0 60.0M14.3 55.2L4.3 54.1M15.0 50.4L5.2 48.4M16.3 45.8L6.7 42.7M18.0 41.3L8.8 37.2M20.2 37.0L11.5 32.0M22.8 33.0L14.7 27.1M25.8 29.2L18.4 22.5M29.2 25.8L22.5 18.4M33.0 22.8L27.1 14.7M37.0 20.2L32.0 11.5M41.3 18.0L37.2 8.8M45.8 16.3L42.7 6.7M50.4 15.0L48.4 5.2M55.2 14.3L54.1 4.3"/><path d="M60.0 14.0L60.0 4.0"/><circle class="lo" cx="60" cy="60" r="33"/><path d="M60 45v30M67.5 51.5c-1.4-2.7-4.2-4-7.5-4-4.2 0-7.4 2.1-7.4 5.8 0 8 15.4 4.200 15.400 12.6 0 3.900-3.500 6.200-8 6.200-3.700 0-6.800-1.500-8.200-4.500"/></svg></i><h3>Near-zero network fees</h3><p>Back a view with a few dollars and network costs won't eat the win.</p></li>
-      <li><i class="why__i" aria-hidden="true"><svg viewBox="0 0 160 120"><circle cx="58" cy="60" r="44"/><circle class="lo" cx="102" cy="60" r="44"/><path d="M47 38l-8.500 40H63M35 63l20-8"/><path class="lo" d="M120 36l-14 24 14 8.500 14-8.500zM106 65.500l14 19.500 14-19.500-14 8.300z"/></svg></i><h3>Native Litecoin and EVM</h3><p>Trade with zkLTC or USDC, from the EVM wallet you already use.</p></li>
-    </ul>
+  <!-- 3 THE FILM: arrives silent, freezes on "Who wins?", carries on with sound when pressed (js/film.js) -->
+  <section class="filmsec" id="litvm" aria-labelledby="filmH">
+    <h2 class="vh" id="filmH">How Midas works</h2>
+    <div class="film" id="film">
+      <video id="filmV" src="video/midas-explainer.mp4" poster="img/film-poster.webp" width="1920" height="1080" preload="none" playsinline controls aria-label="How Midas works, a one minute film"></video>
+      <div class="film__cta"><button class="btn btn--gold" id="filmPlay" type="button"><span class="btn__fill"></span><svg class="ico" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M72 40v176a8 8 0 0 0 12.2 6.8l144-88a8 8 0 0 0 0-13.6l-144-88A8 8 0 0 0 72 40"/></svg><span class="btn__t">See how it works</span></button></div>
+      <div class="film__cta film__end" id="filmEnd"><a class="btn btn--gold" id="filmTry" href="#story"><span class="btn__fill"></span><span class="btn__t">Try this trade</span><svg class="ico btn__arr" viewBox="0 0 256 256" aria-hidden="true"><path d="m224.49 136.49l-72 72a12 12 0 0 1-17-17L187 140H40a12 12 0 0 1 0-24h147l-51.49-51.52a12 12 0 0 1 17-17l72 72a12 12 0 0 1-.02 17.01"/></svg></a><button class="tlink" id="filmAgain" type="button">Watch again</button></div>
+      <div class="film__bar" id="filmBar">
+        <button class="film__b" id="filmToggle" type="button" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pl" d="M7 4.5v15l12-7.5z"/><path class="pa" d="M7 5h3.4v14H7zM13.6 5H17v14h-3.4z"/></svg></button>
+        <ol class="film__ch"><li><button type="button" data-t="0"><i></i><span>Who wins?</span></button></li><li><button type="button" data-t="6.87"><i></i><span>The markets</span></button></li><li><button type="button" data-t="14.85"><i></i><span>Yes or No</span></button></li><li><button type="button" data-t="22.3"><i></i><span>The price</span></button></li><li><button type="button" data-t="28.9"><i></i><span>The trade</span></button></li><li><button type="button" data-t="37.7"><i></i><span>Sell or hold</span></button></li><li><button type="button" data-t="46.32"><i></i><span>The payout</span></button></li></ol>
+        <button class="film__b" id="filmMute" type="button" aria-label="Sound off"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.2L12 18.5v-13L7.200 9.500z"/><path class="on" d="M15 9.200a4 4 0 0 1 0 5.600M17.400 6.800a7.400 7.400 0 0 1 0 10.400"/><path class="off" d="m15.500 9.500 5 5m0-5-5 5"/></svg></button>
+        <button class="film__b" id="filmFull" type="button" aria-label="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="on" d="M4.500 9V4.500H9M15 4.500h4.500V9M19.500 15v4.500H15M9 19.500H4.500V15"/></svg></button>
+      </div>
+    </div>
   </section>
 
   <!-- 4 LIVE MARKETS: the real board -->
@@ -41,7 +47,10 @@
     <div class="live__bar"><div class="seg seg--lg" id="homeTabs" role="tablist">
         <button class="is-on" data-t="featured" role="tab" aria-selected="true">Featured</button><button data-t="trending" role="tab" aria-selected="false">Trending</button><button data-t="closing" role="tab" aria-selected="false">Closing soon</button><button data-t="quick" role="tab" aria-selected="false">Quick</button>
       </div><a class="tlink" id="liveMore" href="markets.html">View all markets</a></div>
-    <div class="grid grid--home" id="homeGrid"></div>
+    <div class="stgw" id="stgWrap">
+      <div class="stg" id="stg"><div class="stg__pics" id="stgPics" aria-hidden="true"></div><div id="stgText"></div></div>
+      <ol class="stl" id="stgList" aria-label="Choose a market"></ol>
+    </div>
   </section>
 
   <!-- 5 TRY A TRADE: a working ticket on a real market -->

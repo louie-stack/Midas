@@ -1,0 +1,16 @@
+Credits
+
+Market, menu and homepage symbols: game-icons.net, by Lorc, Delapouite and contributors.
+Licence: Creative Commons Attribution 3.0 (https://creativecommons.org/licenses/by/3.0/). Recoloured.
+
+Arrows, close, search, share, bookmark and lock: Phosphor Icons, MIT licence, see phosphor-LICENSE.txt.
+Bitcoin, Ethereum, Litecoin and LitVM marks belong to their projects.
+
+Homepage film, 3D models (Creative Commons Attribution, recoloured in bronze and gold):
+Spartan with helmet, by Andy Woodhead: https://sketchfab.com/3d-models/5618bcc6aada4aaf9cbf28827014bee7
+Spartan with spear, by Andy Woodhead: https://sketchfab.com/3d-models/546d4f9317524f1d8fe7f624002829c6
+Colosseum, by Vladyslav Holhanov: https://sketchfab.com/3d-models/a416564e36fb450594c45b1bce119188
+Homepage market pictures also use:
+Charging Bull, by gelmi.com.br: https://sketchfab.com/3d-models/3c0ad02af35d490b8c4163b3bbab905e
+Equestrian statue of Napoleon, by Loïc Norgeot: https://sketchfab.com/3d-models/ad3fe0536f4f40c5a2de5b5649b2e639
+Sand, stone and sky pictures: Poly Haven, CC0. Music: Mixkit. Voice: Kokoro, Apache 2.0.

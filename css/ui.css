@@ -695,3 +695,15 @@ input[type="datetime-local"].inp { color-scheme: dark; }
 /* Clash Display sets its spaces very tight: open them up in every heading */
 .pg h1, .pg h2, .pg h3, .fx__q, .mh__q, .steps b { word-spacing: .07em; }
 .pm__q { word-spacing: 0; }
+
+/* icons: Phosphor, always filled shapes */
+svg.ico, .gl svg { fill: currentColor !important; stroke: none !important; }
+.gl svg { width: 58%; height: 58%; } .chev, .ext { width: 11px; height: 11px; } .dd__n svg { width: 20px; height: 20px; } .modal__x svg { width: 15px; height: 15px; } .srch svg { width: 18px; height: 18px; }
+.bm svg, .pm .bm svg { width: 18px; height: 18px; } .bm .bm__f, .bm.is-on .bm__o { display: none; } .bm.is-on .bm__f { display: block; } .fx__ar svg { width: 14px; height: 14px; }
+.tabbar svg { width: 24px; height: 24px; }
+.pm .gl { width: 40px; height: 40px; }
+/* the Greek marks stand on their own: no tile around them */
+.gl, .gl--lg { border: 0; border-radius: 0; background: none; } .gl svg { width: 100% !important; height: 100% !important; }
+.pm .gl { width: 34px; height: 34px; } .mvl .gl { width: 26px; height: 26px; } .mh__g .gl, .fx__top .gl { background: none; }
+.dd__n { background: none !important; box-shadow: none !important; color: var(--g2); } .dd__n svg { width: 28px; height: 28px; }
+.pm .gl { width: 31px; height: 31px; }
