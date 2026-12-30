@@ -2,11 +2,12 @@
 <!--desc: Every live market on Midas. Trade Yes or No on crypto, sport, politics, the economy and technology, settled on LitVM.-->
 <!--page: markets-->
 <!--bodyclass: app-page-->
-<!--scripts: js/ui.js, js/pages/markets.js-->
+<!--scripts: js/ui.js, js/cats.js, js/pages/markets.js-->
 
 <main class="pg mx" id="top">
-  <header class="mx__h"><h1 class="ph__t">Markets</h1><p><b id="mCount"></b> open now</p></header>
-  <div class="pxs" id="pxs" aria-label="Live prices"></div>
+  <div class="mx__k" aria-hidden="true"></div>
+  <header class="mx__h"><h1 class="ph__t">Markets</h1><p><b id="mCount"></b> open now. Pick a side, or sell any time.</p></header>
+  <div class="mx__c"><div class="mx__cv"><nav class="cl" data-cats aria-label="Market categories"></nav></div><label class="srch"><svg class="ico" viewBox="0 0 256 256" aria-hidden="true"><path d="m229.66 218.34l-50.07-50.06a88.11 88.11 0 1 0-11.31 11.31l50.06 50.07a8 8 0 0 0 11.32-11.32M40 112a72 72 0 1 1 72 72a72.08 72.08 0 0 1-72-72"/></svg><input id="q" type="search" placeholder="Search markets" autocomplete="off"></label></div>
 
   <section class="mx__top">
     <div class="fxc panel" id="fx" aria-roledescription="carousel" aria-label="Featured markets">
@@ -21,9 +22,8 @@
   </section>
 
   <section aria-label="All markets" id="all">
-    <div class="sec-t"><h2>All markets</h2><label class="srch"><svg class="ico" viewBox="0 0 256 256" aria-hidden="true"><path d="m229.66 218.34l-50.07-50.06a88.11 88.11 0 1 0-11.31 11.31l50.06 50.07a8 8 0 0 0 11.32-11.32M40 112a72 72 0 1 1 72 72a72.08 72.08 0 0 1-72-72"/></svg><input id="q" type="search" placeholder="Search markets" autocomplete="off"></label></div>
     <div class="bar" id="bar">
-      <div class="chips" id="cats"></div>
+      <h2 id="allT">All markets</h2>
       <span class="bar__sp"></span>
       <div class="sel" id="sort">
         <button class="sel__b"><span class="lbl">Sort</span><span id="sortL">Trending</span><svg class="ico chev" viewBox="0 0 256 256" aria-hidden="true"><path d="m216.49 104.49l-80 80a12 12 0 0 1-17 0l-80-80a12 12 0 0 1 17-17L128 159l71.51-71.52a12 12 0 0 1 17 17Z"/></svg></button>
@@ -38,7 +38,7 @@
           <span class="lbl">Collateral</span><button data-g="tok" data-v="all" class="is-on">Any</button><button data-g="tok" data-v="USDC">USDC</button><button data-g="tok" data-v="zkLTC">zkLTC</button>
         </div>
       </div>
-      <label class="swt"><button class="tog" id="onlyMk" role="switch" aria-checked="false"><i></i></button>Bookmarked</label>
+      <label class="swt"><button class="tog" id="onlyMk" role="switch" aria-label="Show bookmarked only" aria-checked="false"><i></i></button>Bookmarked</label>
     </div>
     <div class="grid" id="grid"></div>
     <p class="count" id="more"></p>

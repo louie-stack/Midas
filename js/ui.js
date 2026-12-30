@@ -51,6 +51,17 @@ window.UI = (() => {
   const CAT = { Crypto: 'coins', Sports: 'trophy', Politics: 'column', Technology: 'chip', Economy: 'chart', Culture: 'palette', Science: 'planet' };
   const glyph = (m, cls = '') => { const k = m.icon || (ICON_FOR.find(([re]) => re.test(m.q || '')) || [])[1] || CAT[m.cat] || 'coins';
     return `<span class="gl${m.sym === 'XAG' ? ' gl--ag' : ''}${cls ? ' ' + cls : ''}" aria-hidden="true"><svg viewBox="0 0 256 256">${G[k] || G.coins}</svg></span>`; };
+  /* the picture for each market: a real photo of its subject, or the official logo for coins and companies.
+     img/real/NAME.webp is the large card, img/real/t/NAME.webp the small square. Authors and licences: src/photo-credits.json */
+  const P_OWN = { 'ltc-100-2027': 'litecoin', 'ltc-over-sol': 'ltcsol', 'ltc-vs-btc-q1': 'litecoin', 'ltc-100-2026': 'litecoin', 'litvm-mainnet': 'litvm', 'altcoin-season': 'altcoins', 'crypto-cap-2-5t': 'bitcoin',
+    'parthenon-marbles': 'parthenon', 'living-artist-100m': 'artist', 'man-city-title': 'haaland', 'barcelona-ucl': 'barcelona', 'man-utd-ucl': 'manutd', 'ronaldo-madrid': 'ronaldo', 'madrid-city': 'bernabeu',
+    'mars-2030': 'starship', 'spcx-500': 'falcon', 'hottest-year-2026': 'heat', 'ukraine-aid': 'ukraine', 'trump-impeached': 'trump', 'musk-investigation': 'musk', 'us-nato-withdrawal': 'nato',
+    'openai-vs-opus': 'altman', 'gpt-6-2026': 'altman', 'lmarena-top-ai': 'server', 'yc-unicorn': 'yc', 'foldable-iphone': 'apple', 'sp500-10k': 'nyse', 'us-dividend': 'dollars', 'vietnam-gdp': 'vietnam' };
+  const P_ICON = { ltc: 'litecoin', btc: 'bitcoin', eth: 'ethereum', litvm: 'litvm', drop: 'oil', ingot: 'gold', phone: 'apple', robot: 'server' };
+  const P_CAT = { Crypto: 'bitcoin', Sports: 'bernabeu', Politics: 'capitol', Science: 'starship', Technology: 'server', Economy: 'nyse', Culture: 'parthenon' };
+  const P_LOGO = { ltcsol: 'logo-ltc', altcoins: 'logo-eth', litecoin: 'logo-ltc', bitcoin: 'logo-btc', ethereum: 'logo-eth', litvm: 'logo-litvm', yc: 'logo-yc', 'gpt-6-2026': 'logo-openai', 'foldable-iphone': 'logo-apple', 'spcx-500': 'logo-spacex' };
+  const pic = m => m.img || (m.price ? ({ btc: 'bitcoin', ltc: 'litecoin', gold: 'gold', silver: 'silver', oil: 'oil' }[m.id] || 'bitcoin') : P_OWN[m.id] || P_ICON[m.icon] || P_CAT[m.cat] || 'bitcoin');
+  const thumb = (m, cls = '') => `<img class="th${cls ? ' ' + cls : ''}" src="img/real/t/${P_LOGO[m.id] || P_LOGO[pic(m)] || pic(m)}.webp" width="96" height="96" alt="" loading="lazy">`;
   const pctHtml = p => fmtOdds(p).replace(/[%\u00a2]/, s => '<small>' + s + '</small>');
 
   /* ---------- the market card: question, odds, a week of history, Yes or No ---------- */
@@ -61,16 +72,15 @@ window.UI = (() => {
     const d = 'M' + P.map(p => p.join(' ')).join(' L'); return { line: d, end: P[n - 1] }; };
   const sparkSvg = pts => { const sp = spark(pts); return `<div class="pm__sp"><svg viewBox="0 0 200 56" preserveAspectRatio="none" aria-hidden="true"><path class="pm__sl" d="${sp.line}"/></svg><i class="pm__dot" style="top:${(sp.end[1] / 56 * 100).toFixed(2)}%"></i></div>`; };
   const pbtn = (k, href, lab, v, at = '') => `<a class="yn yn--${k}" href="${href}">${lab}<b${at}>${v == null ? '--' : cents(v)}</b></a>`;
-  const head = (gl, meta, id) => `<header class="pm__h">${gl}<span class="pm__meta">${meta}</span>${bm(id)}</header>`;
-  const meta = m => `<b>${esc(m.cat)}</b>${m.boosted ? '<span class="pm__bst">2\u00d7 points</span>' : ''}`;
-  const foot = (l, r) => `<footer class="pm__f"><span>${l}</span><span>${r}</span></footer>`;
+  const head = (im, q, id, sub = '', end = '') => `<header class="pm__h">${im}<div><h3 class="pm__q">${q}</h3>${sub}</div>${end}</header>`;
+  const foot = (l, r, id) => `<footer class="pm__f"><span>${l}</span><span>${r}</span>${bm(id)}</footer>`;
 
   const card = m => {
     const p = M.yesPct(m), multi = m.type === 'multi', url = 'market.html?m=' + m.id; let body;
     if (multi) body = `<div class="pm__mo">${m.outcomes.slice(0, 3).map(([n, v], i) => `<a class="pm__o" href="${url}&o=${i}"><span>${esc(n)}</span><b>${pctHtml(v)}</b><i style="--p:${(v / 100).toFixed(3)}"></i></a>`).join('')}</div>`;
     else body = `<div class="pm__mid"><div><span class="pm__p">${pctHtml(p)}</span>${m.hist ? delta(M.change(m), ' today') : '<span class="dt">Opening odds</span>'}</div>${m.hist ? sparkSvg(M.histOf(m)) : ''}</div>
       <div class="pm__btns">${pbtn('y', url + '&side=yes', 'Yes', p)}${pbtn('n', url + '&side=no', 'No', 100 - Math.round(p))}</div>`;
-    return `<article class="pm" data-id="${m.id}"><a class="pm__lnk" href="${url}" aria-label="${esc(m.q)}"></a>${head(glyph(m), meta(m), m.id)}<h3 class="pm__q">${esc(m.q)}</h3>${body}${foot(M.money(m.vol) + ' volume', multi && m.outcomes.length > 3 ? `${m.outcomes.length} outcomes` : M.days(m.end))}</article>`;
+    return `<article class="pm" data-id="${m.id}"><a class="pm__lnk" href="${url}" aria-label="${esc(m.q)}"></a>${head(thumb(m), esc(m.q), m.id)}${body}${foot(M.money(m.vol) + ' volume', multi && m.outcomes.length > 3 ? `${m.outcomes.length} outcomes` : m.boosted ? '<em class="pm__bst">2\u00d7 points</em>' : M.days(m.end), m.id)}</article>`;
   };
 
   /* quick round card: the same anatomy, with the live price against the price to beat */
@@ -79,11 +89,11 @@ window.UI = (() => {
   const roundName = q => q.frame === '1d' ? 'Daily round' : q.frameName.replace(/s$/, '').replace(' min', ' minute') + ' round';
   const qcard = q => { const a = M.asset(q.asset), url = 'market.html?m=' + q.id;
     return `<article class="pm pm--q" data-q="${q.id}"><a class="pm__lnk" href="${url}" aria-label="${a.name} up or down, ${roundName(q)}"></a>
-      ${head(glyph(a), `<b>${roundName(q)}</b><span class="pm__cd" data-cd>--:--</span>`, q.id)}<h3 class="pm__q">${a.name} up or down</h3>
+      ${head(thumb(a), a.name + ' up or down', q.id, `<p class="pm__sub">${roundName(q)}</p>`, '<span class="pm__cd" data-cd>--:--</span>')}
       <div class="pm__mid"><div><span class="pm__p pm__p--px" data-now>--</span><span class="dt" data-qs>&nbsp;</span></div>
         <div class="pm__sp pm__sp--q"><svg viewBox="0 0 200 56" preserveAspectRatio="none" aria-hidden="true"><path class="pm__beat" data-qb/><path class="pm__sl" data-ql/></svg><i class="pm__dot" data-qd></i></div></div>
       <div class="pm__btns">${pbtn('y', url + '&side=up', 'Up', null, ' data-up')}${pbtn('n', url + '&side=down', 'Down', null, ' data-dn')}</div>
-      ${foot('Price to beat <b data-beat>--</b>', M.money(q.vol, 0) + ' volume')}</article>`; };
+      ${foot('Price to beat <b data-beat>--</b>', M.money(q.vol, 0) + ' volume', q.id)}</article>`; };
   const qtick = (root = document) => { const now = Date.now() / 1000;
     $$('[data-q]', root).forEach(el => { const q = M.quick.find(x => x.id === el.dataset.q); if (!q) return; const a = M.asset(q.asset), rd = M.round(q.secs, now), set = (k, v) => { const e = $(`[data-${k}]`, el); if (e) e.textContent = v; };
       const beat = M.priceAt(a.id, rd.start), cur = M.priceAt(a.id, now), d = (cur - beat) / beat * 100, u = M.lean(q, cur, beat, now);
@@ -99,13 +109,6 @@ window.UI = (() => {
         $('.pm__sp', el).className = 'pm__sp pm__sp--q ' + (d >= 0 ? 'is-up' : 'is-dn');
       } });
   };
-
-  /* ---------- live prices: the five assets behind the quick rounds ---------- */
-  const priceStrip = el => { if (!el) return;
-    el.innerHTML = M.assets.map(a => `<a class="pxs__i" href="market.html?m=q-${a.id}-1h" data-pa="${a.id}">${glyph(a)}<span class="pxs__n">${a.name}</span><b data-pp>--</b><span class="dt" data-pch>--</span></a>`).join('');
-    const tick = () => { const now = Date.now() / 1000; $$('[data-pa]', el).forEach(x => { const a = M.asset(x.dataset.pa), cur = M.priceAt(a.id, now), o = M.priceAt(a.id, now - 86400), d = (cur - o) / o * 100, c = $('[data-pch]', x);
-      $('[data-pp]', x).textContent = fmtPx(a, cur); c.innerHTML = `<i class="tri"></i>${Math.abs(d).toFixed(2)}%`; c.className = 'dt ' + (d >= 0 ? 'up' : 'dn'); }); };
-    tick(); setInterval(() => { if (!document.hidden) tick(); }, 1000); };
 
   /* signed-out panel: what you get, shown as an empty preview of the real figures (no imagery) */
   const lock = (title, text, tiles) => `<section class="panel lock"><div class="lock__c"><span class="gl gl--lg" aria-hidden="true"><svg class="ico" viewBox="0 0 256 256" aria-hidden="true"><path d="M208 80h-32V56a48 48 0 0 0-96 0v24H48a16 16 0 0 0-16 16v112a16 16 0 0 0 16 16h160a16 16 0 0 0 16-16V96a16 16 0 0 0-16-16M96 56a32 32 0 0 1 64 0v24H96Zm112 152H48V96h160z"/></svg></span><h2>${title}</h2><p>${text}</p>${btn('Connect wallet', '', '', 'data-connect')}</div>
@@ -166,5 +169,5 @@ window.UI = (() => {
   const nameAv = n => { const s = n.replace(/^0x/i, '').replace(/[^A-Za-z0-9]/g, ''); return (s.slice(0, 2) || 'MI').toUpperCase(); };
   const ago = mins => mins < 1 ? 'just now' : mins < 60 ? Math.round(mins) + 'm ago' : mins < 1440 ? Math.round(mins / 60) + 'h ago' : Math.round(mins / 1440) + 'd ago';
 
-  return { priceStrip, delta, OC, lock, spark, qcard, qtick, roundName, cdTxt, fmtPx, glyph, pctHtml, axes, esc, ICON, btn, tokChip, bm, card, statusPill, cents, rng, chart, sel, tabs, reveal, nameAv, ago };
+  return { sparkSvg, delta, OC, lock, spark, qcard, qtick, roundName, cdTxt, fmtPx, glyph, pic, thumb, pctHtml, axes, esc, ICON, btn, tokChip, bm, card, statusPill, cents, rng, chart, sel, tabs, reveal, nameAv, ago };
 })();

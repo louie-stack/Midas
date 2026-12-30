@@ -2,7 +2,7 @@
 <!--desc: Up or down on Bitcoin, Litecoin, gold, silver and oil, in rounds from 5 minutes to a day. Settled automatically on LitVM.-->
 <!--page: quick-->
 <!--bodyclass: app-page-->
-<!--scripts: js/ui.js, js/pages/quick.js-->
+<!--scripts: js/ui.js, js/cats.js, js/pages/quick.js-->
 
 <main class="pg" id="top">
   <header class="ph">
@@ -10,15 +10,8 @@
       <h1 class="ph__t">Quick markets</h1>
       <p class="ph__s">Call the next move on Bitcoin, Litecoin, gold, silver and oil. A new round opens the moment one closes.</p>
     </div>
-    <div class="ph__r">
-      <div class="ph__stat"><b id="qLive">25</b><span>Live rounds</span></div>
-    </div>
+    <div class="ph__r"><label class="swt"><button class="tog" id="onlyMk" role="switch" aria-label="Show bookmarked only" aria-checked="false"><i></i></button>Bookmarked</label></div>
   </header>
-  <div class="bar" id="bar">
-    <div class="chips" id="assets"></div>
-    <span class="bar__sp"></span>
-    <div class="seg" id="frames"></div>
-    <label class="swt"><button class="tog" id="onlyMk" role="switch" aria-checked="false"><i></i></button>Bookmarked</label>
-  </div>
-  <div class="grid" id="qgrid"></div>
+  <div class="qb" id="qb" role="table" aria-label="Quick rounds by asset and length"></div>
+  <div class="grid" id="qgrid" hidden></div>
 </main>

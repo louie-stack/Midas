@@ -6,7 +6,7 @@ dialogs from src/partials/, and writes the finished page to the repo root (which
 
     python tools/build.py
 """
-import re, pathlib, hashlib
+import re, pathlib, hashlib, json, html as H
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / 'src'
@@ -19,17 +19,28 @@ def ver(path):
 
 VENDOR = ['vendor/gsap.min.js', 'vendor/ScrollTrigger.min.js', 'vendor/lenis.min.js']
 
+def photo_credits():
+    """Every market photo, with its author and licence (src/photo-credits.json)."""
+    f = SRC / 'photo-credits.json'
+    if not f.exists(): return ''
+    e = lambda t: H.escape(t, quote=True)
+    row = lambda c: (f'<li><img src="img/real/t/{c["name"]}.webp" width="64" height="64" alt="" loading="lazy"><div><b>{e(c["what"])}</b><span>{e(c["by"])}</span></div>'
+        + (f'<a href="{e(c["licurl"])}" target="_blank" rel="noopener license">{e(c["lic"])}</a>' if c['licurl'] else f'<span>{e(c["lic"])}</span>')
+        + f'<a href="{e(c["page"])}" target="_blank" rel="noopener">Original</a></li>')
+    return ''.join(row(c) for c in json.loads(f.read_text(encoding='utf-8')))
+
 def build(src):
     raw = src.read_text(encoding='utf-8')
     meta = dict(re.findall(r'<!--(\w+):\s*(.*?)-->', raw.split('\n\n', 1)[0]))
     body = re.sub(r'\A(?:<!--\w+:.*?-->\s*)+', '', raw)
     body = body.replace('{{litvm}}', P['litvm'].replace('foot__litvm', 'ltc__litvm'))
+    body = body.replace('{{photo_credits}}', photo_credits())
     scripts = []
     for s in [x.strip() for x in meta.get('scripts', '').split(',') if x.strip()]:
         scripts += VENDOR if s == 'vendor' else [s]
     scripts = [s for s in ['js/markets.js', 'js/data.js', 'js/shell.js'] if s not in scripts] + scripts if meta.get('page') != 'home' else scripts
     tags = '\n'.join(f'<script src="{s}?v={ver(s)}"></script>' for s in scripts)
-    css = ''.join(f'<link rel="stylesheet" href="{c}?v={ver(c)}">\n' for c in ['css/fonts.css', 'css/main.css', 'css/ui.css', 'css/m.css'])
+    css = ''.join(f'<link rel="stylesheet" href="{c}?v={ver(c)}">\n' for c in ['css/fonts.css', 'css/main.css', 'css/ui.css', 'css/m.css', 'css/v16.css'] + (['css/home.css'] if meta.get('page') == 'home' else []))
     title = meta.get('title', 'Midas')
     desc = meta.get('desc', 'Midas is the prediction market on LitVM. Trade on real-world outcomes and get paid for being right.')
     html = f'''<!DOCTYPE html>

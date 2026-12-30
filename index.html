@@ -12,9 +12,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/fonts.css?v=b7ece156">
-<link rel="stylesheet" href="css/main.css?v=ee1ee03c">
-<link rel="stylesheet" href="css/ui.css?v=9ab4c15a">
-<link rel="stylesheet" href="css/m.css?v=33186365">
+<link rel="stylesheet" href="css/main.css?v=2dc70254">
+<link rel="stylesheet" href="css/ui.css?v=868dcbec">
+<link rel="stylesheet" href="css/m.css?v=0841d2c4">
+<link rel="stylesheet" href="css/v16.css?v=5eb44e8e">
+<link rel="stylesheet" href="css/home.css?v=0284fdef">
 </head>
 <body data-page="home" class="">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="mkau" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0bd"/><stop offset=".38" stop-color="#ecb93f"/><stop offset=".62" stop-color="#b48424"/><stop offset=".82" stop-color="#ffdf85"/><stop offset="1" stop-color="#d9a534"/></linearGradient></defs><symbol id="wm" viewBox="0 -680 3288 690"><path fill="currentColor" d="M150 0H0V-670H203L360 -340L423 -183H434L495 -340L647 -670H851V0H701V-340L706 -445H695L656 -340L516 -40H334L194 -340L155 -445H144L150 -340ZM1076 0H926V-670H1076ZM1474 0H1151V-670H1474Q1636 -670 1730 -581Q1825 -492 1825 -335Q1825 -178 1730 -89Q1636 0 1474 0ZM1474 -535H1301V-135H1474Q1580 -135 1622 -176Q1665 -218 1665 -335Q1665 -452 1622 -494Q1580 -535 1474 -535ZM2011 0H1843L2136 -670H2350L2645 0H2473L2410 -148H2075ZM2196 -429 2133 -283H2352L2289 -429L2248 -533H2237ZM2990 10Q2837 10 2755 -50Q2673 -110 2673 -226V-232H2823V-214Q2823 -166 2857 -146Q2891 -127 2990 -127Q3077 -127 3108 -141Q3138 -155 3138 -190Q3138 -220 3118 -234Q3098 -249 3046 -258L2858 -285Q2667 -315 2667 -473Q2667 -559 2742 -620Q2818 -680 2974 -680Q3124 -680 3200 -617Q3276 -554 3276 -444V-438H3125V-452Q3125 -502 3090 -522Q3056 -543 2959 -543Q2880 -543 2849 -528Q2818 -512 2818 -479Q2818 -450 2836 -437Q2853 -424 2896 -416L3084 -386Q3288 -353 3288 -197Q3288 -108 3214 -49Q3140 10 2990 10Z"/></symbol><symbol id="mk" viewBox="0 -760 851 851"><path fill="url(#mkau)" d="M150 0H0V-670H203L360 -340L423 -183H434L495 -340L647 -670H851V0H701V-340L706 -445H695L656 -340L516 -40H334L194 -340L155 -445H144L150 -340Z"/></symbol></svg>
@@ -60,6 +62,16 @@
   </div>
 </header>
 
+<div class="cb" id="cb" inert>
+  <a class="brand" href="index.html" aria-label="Midas home"><svg class="brand__wm" aria-hidden="true"><use href="#wm"/></svg></a>
+  <div class="cb__v"><nav class="cl" data-cats aria-label="Market categories"></nav></div>
+  <div class="cb__end">
+    <a class="cb__i" href="markets.html?find=1" aria-label="Search markets" data-find><svg class="ico" viewBox="0 0 256 256" aria-hidden="true"><path d="m229.66 218.34l-50.07-50.06a88.11 88.11 0 1 0-11.31 11.31l50.06 50.07a8 8 0 0 0 11.32-11.32M40 112a72 72 0 1 1 72 72a72.08 72.08 0 0 1-72-72"/></svg></a>
+    <button class="cb__i cb__m" type="button" id="cbMenu" aria-label="Show the site menu"><i></i><i></i></button>
+    <button class="btn btn--sm wbtn" data-wallet><span class="btn__fill"></span><span class="btn__t">Connect wallet</span></button>
+  </div>
+</div>
+
 <div class="menu" id="menu" aria-hidden="true">
   <nav class="menu__links">
     <a href="index.html">Home</a>
@@ -87,103 +99,86 @@
 
 <main id="top">
 
-  <!-- 1 HERO: the touch -->
-  <section class="hero" id="hero">
-    <div class="hero__media">
-      <img id="heroImg" fetchpriority="high" src="img/hero.webp" alt="A gold statue of King Midas reaching into a beam of light" hidden>
-      <img id="heroImgM" src="img/hero-m.webp" alt="" hidden>
-      <canvas id="heroGL"></canvas>
-    </div>
-    <div class="hero__bl">
-      <h1 class="hero__t" id="heroTitle">Predict the future.<br>Get paid for <span class="nw">being right.</span></h1>
-      <div class="hero__cta">
-        <a class="btn" href="markets.html"><span class="btn__fill"></span><span class="btn__t">Visit markets</span><svg class="ico btn__arr" viewBox="0 0 256 256" aria-hidden="true"><path d="m224.49 136.49l-72 72a12 12 0 0 1-17-17L187 140H40a12 12 0 0 1 0-24h147l-51.49-51.52a12 12 0 0 1 17-17l72 72a12 12 0 0 1-.02 17.01"/></svg></a>
-        <a class="tlink" href="https://midashand-1.gitbook.io/midaspredict/" target="_blank" rel="noopener">Learn more</a>
-        <a class="hero__lit" href="#litvm" aria-label="LitVM native"><svg class="ltc__litvm" role="img" aria-label="LitVM" viewBox="0 0 166 49" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- 1 HEADER: what Midas is, in one line and one sentence. The film below is the picture (30 Dec, call with Robbie) -->
+  <header class="top" id="hero">
+    <h1 class="top__t">Predict the future.<br><span class="au">Get paid for <span class="nw">being right.</span></span></h1>
+    <div class="top__r">
+      <p>Midas is the prediction market built on LitVM, the Layer-2 for Litecoin. Buy Yes or No on crypto, sports, politics and more, and get paid in USDC when you are right.</p>
+      <div class="top__c">
+        <a class="btn btn--gold" href="markets.html"><span class="btn__fill"></span><span class="btn__t">Visit markets</span><svg class="ico btn__arr" viewBox="0 0 256 256" aria-hidden="true"><path d="m224.49 136.49l-72 72a12 12 0 0 1-17-17L187 140H40a12 12 0 0 1 0-24h147l-51.49-51.52a12 12 0 0 1 17-17l72 72a12 12 0 0 1-.02 17.01"/></svg></a>
+        <a class="lk" href="https://midashand-1.gitbook.io/midaspredict/" target="_blank" rel="noopener">Learn more</a>
+        <a class="top__lit" href="https://litvm.com/" target="_blank" rel="noopener" aria-label="LitVM native"><svg class="ltc__litvm" role="img" aria-label="LitVM" viewBox="0 0 166 49" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M12.8471 35.1047V8.88962C12.8471 7.70799 11.4237 7.11043 10.5802 7.93798L0.399504 17.9266C0.14397 18.1773 0 18.5203 0 18.8783V47.4064C0 48.1427 0.596893 48.7396 1.33319 48.7396H29.2815C29.624 48.7396 29.9533 48.6078 30.2013 48.3715L40.3113 38.7362C41.1823 37.906 40.5947 36.4379 39.3915 36.4379H14.1803C13.444 36.4379 12.8471 35.841 12.8471 35.1047Z" fill="currentColor"/>
 <path d="M23.6716 0.355228L14.7144 9.4617C14.5156 9.66374 14.6588 10.0053 14.9422 10.0053H26.8009C26.9774 10.0053 27.1205 10.1483 27.1205 10.3248V22.4668C27.1205 22.6433 27.2635 22.7863 27.44 22.7863H39.4222C39.5987 22.7863 39.7417 22.9294 39.7417 23.1058V34.3166C39.7417 34.6013 40.0859 34.7439 40.2872 34.5426L49.2339 25.5959C49.2938 25.5359 49.3275 25.4547 49.3275 25.3699V12.881C49.3275 12.7046 49.1844 12.5615 49.008 12.5615H37.0258C36.8493 12.5615 36.7062 12.4184 36.7062 12.242V0.579291C36.7062 0.402822 36.5632 0.259766 36.3867 0.259766H23.8994C23.8137 0.259766 23.7316 0.294159 23.6716 0.355228Z" fill="currentColor"/>
 <path d="M67.7154 43.1602V10.0557H71.9155V37.6051C71.9155 38.8471 72.6607 39.5923 73.9027 39.5923H88.3097V43.1602H67.7154ZM91.2335 43.1602V20.4658H95.2756V43.1602H91.2335ZM90.6238 14.9107C90.6238 13.4655 91.8432 12.3139 93.311 12.3139C94.7337 12.3139 95.9305 13.4655 95.9305 14.9107C95.9305 16.4011 94.7337 17.5528 93.311 17.5528C91.8432 17.5528 90.6238 16.4011 90.6238 14.9107ZM105.674 19.5399C105.674 20.1496 105.99 20.4658 106.6 20.4658H110.122V23.6724H106.6C105.99 23.6724 105.674 23.9885 105.674 24.5982V43.1602H101.632V24.5982C101.632 23.9885 101.316 23.6724 100.706 23.6724H98.4479V20.4658H100.706C101.316 20.4658 101.632 20.1496 101.632 19.5399V15.0462H105.674V19.5399ZM131.924 10.0331H136.283L126.866 43.1376H120.001L110.359 10.0331H114.898L122.937 38.5987C123.027 38.9148 123.208 39.1858 123.524 39.1858C123.863 39.1858 123.998 38.9148 124.089 38.5987L131.924 10.0331ZM139.658 43.1602V10.0557H143.858L150 16.9431C150.452 17.4399 150.949 17.6657 151.423 17.6657C151.897 17.6657 152.394 17.4173 152.846 16.9431L158.943 10.0557H163.211V43.1602H159.01V18.4786C159.01 17.5979 158.514 17.1011 157.904 17.1011C157.565 17.1011 157.159 17.3044 156.797 17.7334L151.468 23.853H151.4L146.049 17.8238C145.687 17.3947 145.281 17.2141 144.92 17.2141C144.332 17.2141 143.858 17.6883 143.858 18.5689V43.1602H139.658Z" fill="currentColor"/>
 </svg><span>native</span></a>
       </div>
     </div>
-  </section>
+  </header>
 
-  <!-- 2 GOLD BAND -->
-  <div class="band" aria-label="Live markets"><div class="band__view"><div class="band__track" id="band"></div></div></div>
-
-  <!-- 3 THE FILM: arrives silent, freezes on "Who wins?", carries on with sound when pressed (js/film.js) -->
+  <!-- 2 THE FILM (placeholder until the new one): arrives silent, freezes on "Who wins?", carries on with sound when pressed (js/film.js) -->
   <section class="filmsec" id="litvm" aria-labelledby="filmH">
     <h2 class="vh" id="filmH">How Midas works</h2>
-    <div class="film" id="film">
+    <div class="filmsec__h"><div class="film" id="film" data-from="3.45" data-hold="4.15" data-slow=".3" data-last="57.6">
       <video id="filmV" src="video/midas-explainer.mp4" poster="img/film-poster.webp" width="1920" height="1080" preload="none" playsinline controls aria-label="How Midas works, a one minute film"></video>
-      <div class="film__cta"><button class="btn btn--gold" id="filmPlay" type="button"><span class="btn__fill"></span><svg class="ico" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M72 40v176a8 8 0 0 0 12.2 6.8l144-88a8 8 0 0 0 0-13.6l-144-88A8 8 0 0 0 72 40"/></svg><span class="btn__t">See how it works</span></button></div>
-      <div class="film__cta film__end" id="filmEnd"><a class="btn btn--gold" id="filmTry" href="#story"><span class="btn__fill"></span><span class="btn__t">Try this trade</span><svg class="ico btn__arr" viewBox="0 0 256 256" aria-hidden="true"><path d="m224.49 136.49l-72 72a12 12 0 0 1-17-17L187 140H40a12 12 0 0 1 0-24h147l-51.49-51.52a12 12 0 0 1 17-17l72 72a12 12 0 0 1-.02 17.01"/></svg></a><button class="tlink" id="filmAgain" type="button">Watch again</button></div>
+      <div class="film__cta"><button class="btn btn--gold" id="filmPlay" type="button"><span class="btn__fill"></span><svg class="ico" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M72 40v176a8 8 0 0 0 12.2 6.8l144-88a8 8 0 0 0 0-13.6l-144-88A8 8 0 0 0 72 40"/></svg><span class="btn__t">See how it works <span class="film__t">1 min</span></span></button></div>
+      <div class="film__cta film__end" id="filmEnd"><a class="btn btn--gold" id="filmTry" href="market.html?m=ltc-100-2027&side=yes&amt=50"><span class="btn__fill"></span><span class="btn__t">Try this trade</span><svg class="ico btn__arr" viewBox="0 0 256 256" aria-hidden="true"><path d="m224.49 136.49l-72 72a12 12 0 0 1-17-17L187 140H40a12 12 0 0 1 0-24h147l-51.49-51.52a12 12 0 0 1 17-17l72 72a12 12 0 0 1-.02 17.01"/></svg></a><button class="tlink" id="filmAgain" type="button">Watch again</button></div>
+      <button class="film__x" id="filmX" type="button" aria-label="Close the film"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
       <div class="film__bar" id="filmBar">
         <button class="film__b" id="filmToggle" type="button" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pl" d="M7 4.5v15l12-7.5z"/><path class="pa" d="M7 5h3.4v14H7zM13.6 5H17v14h-3.4z"/></svg></button>
         <ol class="film__ch"><li><button type="button" data-t="0"><i></i><span>Who wins?</span></button></li><li><button type="button" data-t="6.87"><i></i><span>The markets</span></button></li><li><button type="button" data-t="14.85"><i></i><span>Yes or No</span></button></li><li><button type="button" data-t="22.3"><i></i><span>The price</span></button></li><li><button type="button" data-t="28.9"><i></i><span>The trade</span></button></li><li><button type="button" data-t="37.7"><i></i><span>Sell or hold</span></button></li><li><button type="button" data-t="46.32"><i></i><span>The payout</span></button></li></ol>
         <button class="film__b" id="filmMute" type="button" aria-label="Sound off"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.2L12 18.5v-13L7.200 9.500z"/><path class="on" d="M15 9.200a4 4 0 0 1 0 5.600M17.400 6.800a7.400 7.400 0 0 1 0 10.400"/><path class="off" d="m15.500 9.500 5 5m0-5-5 5"/></svg></button>
         <button class="film__b" id="filmFull" type="button" aria-label="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="on" d="M4.500 9V4.500H9M15 4.500h4.500V9M19.500 15v4.500H15M9 19.500H4.500V15"/></svg></button>
       </div>
-    </div>
+    </div></div>
   </section>
 
-  <!-- 4 LIVE MARKETS: the real board -->
-  <section class="sx live" id="live">
-    <h2 class="h2">Open markets.</h2>
-    <div class="live__bar"><div class="seg seg--lg" id="homeTabs" role="tablist">
-        <button class="is-on" data-t="featured" role="tab" aria-selected="true">Featured</button><button data-t="trending" role="tab" aria-selected="false">Trending</button><button data-t="closing" role="tab" aria-selected="false">Closing soon</button><button data-t="quick" role="tab" aria-selected="false">Quick</button>
-      </div><a class="tlink" id="liveMore" href="markets.html">View all markets</a></div>
-    <div class="stgw" id="stgWrap">
-      <div class="stg" id="stg"><div class="stg__pics" id="stgPics" aria-hidden="true"></div><div id="stgText"></div></div>
-      <ol class="stl" id="stgList" aria-label="Choose a market"></ol>
-    </div>
+  <!-- 3 FEATURED MARKETS: one row to flick through, category by category; the bar above follows along (js/featured.js) -->
+  <section class="mk" id="markets" aria-labelledby="mkH">
+    <header class="mk__h"><h2 class="h2" id="mkH">Featured markets</h2><a class="lk" id="mkAll" href="markets.html"><span>View all markets</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></header>
+    <div class="bento" id="bento"></div>
+    <header class="mk__h mk__h--2"><h3 id="moreT">More markets</h3></header>
+    <div class="grid" id="moreG"></div>
+    <p class="mk__f"><a class="lk" id="moreA" href="markets.html"><span>View all markets</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></p>
   </section>
 
-  <!-- 5 TRY A TRADE: a working ticket on a real market -->
-  <section class="sx try" id="story">
-    <h2 class="h2">Trade what you believe.</h2>
-    <div class="app" id="app">
-      <div class="app__main">
-        <div class="mk">
-          <h3 class="mk__q">Will Litecoin trade above $100 by October 15, 2027?</h3>
-          <p class="mk__meta"><span id="mkVol"></span><span>Ends Oct 2027</span></p>
-          <div class="mk__bar"><div class="mk__odds"><b><span id="mkPct"></span>%</b><small id="mkCh"></small></div>
-            <div class="seg" id="mkTf"><button data-v="1W">1W</button><button class="is-on" data-v="1M">1M</button><button data-v="All">All</button></div></div>
-          <div class="ch__svg chart" id="mkChart"></div>
-        </div>
-        <aside class="tk">
-          <div class="tk__side" id="fSide">
-            <button class="tk__yes is-on" id="tkYes" aria-pressed="true">Yes<span data-y>79¢</span></button>
-            <button class="tk__no" id="tkNo" aria-pressed="false">No<span data-n>21¢</span></button>
-          </div>
-          <div class="tk__amt" id="fAmt"><span>Amount</span><b id="amt">$0</b></div>
-          <div class="tk__chips"><button data-add="10">+$10</button><button data-add="50">+$50</button><button data-add="100">+$100</button><button data-add="0">Clear</button></div>
-          <dl class="tk__rows" id="fPay">
-            <div><dt>Shares</dt><dd id="tkSh"></dd></div>
-            <div><dt>Fees</dt><dd id="tkFee"></dd></div>
-            <div class="pay"><dt>Payout if right</dt><dd id="tkPay"></dd></div>
-          </dl>
-          <a class="btn btn--gold tk__btn" id="tkBtn" href="market.html?m=ltc-100-2027"><span class="btn__fill"></span><span class="btn__t"></span></a>
-        </aside>
+  <!-- 4 questions -->
+  <section class="fq" id="faq" aria-labelledby="fqH">
+    <header class="fq__h"><h2 id="fqH">Frequently <br>asked questions</h2><p>The short answers are here. For everything else, <br class="fq__br"><a href="https://midashand-1.gitbook.io/midaspredict/knowledge-base/faqs" target="_blank" rel="noopener">read the docs</a> or <a href="https://t.me/midashandxyz" target="_blank" rel="noopener" class="nb">ask on Telegram</a>.</p></header>
+    <div class="fq__l" id="qas">
+      <div class="fr is-on">
+        <h3><button class="fr__q" id="q0" aria-expanded="true" aria-controls="a0"><span>What is Midas?</span><i aria-hidden="true"></i></button></h3><s class="fq__e" aria-hidden="true"></s>
+        <div class="fr__a" id="a0" role="region" aria-labelledby="q0"><div class="fr__in"><p class="fr__l">A prediction market built on LitVM, the Layer-2 for Litecoin.</p><div class="fr__t"><p>You buy shares in what you believe will happen. If you are right, each share pays $1. If you are wrong, it pays nothing.</p><p>The price of a share is the chance the market gives it.</p></div>
+          <div class="fr__v"><div class="fv__k"><p><b id="wP">$50</b><label for="wS">You put in, on Yes</label></p><p><b class="g" id="wW">$63</b>Paid if you are right</p></div>
+            <input type="range" id="wS" min="1" max="500" step="1" value="50"><p class="fv__n"><span id="wQ"></span></p></div></div></div>
+      </div>
+      <div class="fr">
+        <h3><button class="fr__q" id="q1" aria-expanded="false" aria-controls="a1"><span>How do I start trading?</span><i aria-hidden="true"></i></button></h3><s class="fq__e" aria-hidden="true"></s>
+        <div class="fr__a" id="a1" role="region" aria-labelledby="q1"><div class="fr__in"><p class="fr__l">Connect a wallet, add funds on LitVM and pick a side.</p><div class="fr__t"><p>The smallest trade is $1. You can sell at the live price any time before the market resolves.</p></div>
+          <ol class="fr__v fv__s"><li><b>Wallet</b><span>Connect it</span></li><li><b>Funds</b><span>Add USDC or zkLTC</span></li><li><b>Market</b><span>Open one</span></li><li><b>Trade</b><span>Buy Yes or No</span></li></ol></div></div>
+      </div>
+      <div class="fr">
+        <h3><button class="fr__q" id="q2" aria-expanded="false" aria-controls="a2"><span>Can I lose more than I put in?</span><i aria-hidden="true"></i></button></h3><s class="fq__e" aria-hidden="true"></s>
+        <div class="fr__a" id="a2" role="region" aria-labelledby="q2"><div class="fr__in"><p class="fr__l">No. The most you can lose is what you paid for your shares.</p><div class="fr__t"><p>If a market cannot be settled, because an event is cancelled for example, it resolves as Void and all stakes go back to traders.</p></div>
+          <ul class="fr__v fv__l"><li><span><b>You are right</b></span><span class="n">$1 a share</span></li><li><span><b>You are wrong</b></span><span class="n">$0</span></li><li><span><b>Market is void</b></span><span class="n">Stake returned</span></li></ul></div></div>
+      </div>
+      <div class="fr">
+        <h3><button class="fr__q" id="q3" aria-expanded="false" aria-controls="a3"><span>What does a trade cost?</span><i aria-hidden="true"></i></button></h3><s class="fq__e" aria-hidden="true"></s>
+        <div class="fr__a" id="a3" role="region" aria-labelledby="q3"><div class="fr__in"><p class="fr__l">Every trade pays a 1% protocol fee, plus a creator fee of 0 to 2% set by whoever made the market.</p><div class="fr__t"><p>Both are shown before you confirm, whether you are buying or selling. There are no other fees.</p></div>
+          <ul class="fr__v fv__l"><li><span><b>Protocol fee</b></span><span class="n">1%</span></li><li><span><b>Creator fee</b></span><span class="n">0 to 2%</span></li><li><span><b>Hidden fees</b></span><span class="n">None</span></li></ul></div></div>
+      </div>
+      <div class="fr">
+        <h3><button class="fr__q" id="q4" aria-expanded="false" aria-controls="a4"><span>How are markets resolved?</span><i aria-hidden="true"></i></button></h3><s class="fq__e" aria-hidden="true"></s>
+        <div class="fr__a" id="a4" role="region" aria-labelledby="q4"><div class="fr__in"><p class="fr__l">Most markets resolve automatically from aggregated oracle feeds.</p><div class="fr__t"><p>A dispute window follows, usually 24 to 48 hours. If nobody successfully challenges the result, it is final. Once a market is closed, the outcome is permanent.</p></div>
+          <ol class="fr__v fv__s"><li><b>Close</b><span>Trading ends</span></li><li><b>Result</b><span>Oracle feeds</span></li><li class=is-dash><b>24 to 48 hours</b><span>Dispute window</span></li><li><b>Final</b><span>Permanent</span></li></ol></div></div>
+      </div>
+      <div class="fr">
+        <h3><button class="fr__q" id="q5" aria-expanded="false" aria-controls="a5"><span>Can I create my own market?</span><i aria-hidden="true"></i></button></h3><s class="fq__e" aria-hidden="true"></s>
+        <div class="fr__a" id="a5" role="region" aria-labelledby="q5"><div class="fr__in"><p class="fr__l">Yes, with the Midas Catalyst badge.</p><div class="fr__t"><p>Write the question and the rules, seed at least $500 of liquidity and set your fee. You earn it on every trade, and your seed is unlocked again after the market resolves.</p></div>
+          <div class="fr__v"><div class="fv__k"><p><b id="feeP">1.0%</b><label for="fee">Your creator fee</label></p><p><b class="g" id="feeE">$100</b>Earned on $10,000 of trades</p></div>
+            <input type="range" id="fee" min="0" max="2" step="0.1" value="1"></div></div></div>
       </div>
     </div>
-    <ol class="steps">
-      <li><span class="gk">Α</span><div><b>Pick a side</b><p>The price is the crowd's odds. Buy Yes or No.</p></div></li>
-      <li><span class="gk">Β</span><div><b>Set your stake</b><p>See your payout before you trade.</p></div></li>
-      <li><span class="gk">Γ</span><div><b>Get paid in USDC</b><p>Each winning share pays $1.</p></div></li>
-    </ol>
-  </section>
-
-  <!-- 6 FAQ -->
-  <section class="sx faq" id="faq">
-    <h2 class="h2">Questions, answered.</h2>
-    <div class="faq__r">
-        <details class="fq"><summary><span class="fq__n gk">Α</span><span class="fq__q">What is Midas?</span><i class="fq__i" aria-hidden="true"></i></summary><div class="fq__a"><p>Midas is a prediction market built natively on LitVM, the trustless, EVM-compatible Layer-2 for Litecoin. You buy shares in what you believe will happen. If you are right, each share pays $1. If you are wrong, you lose your stake.</p></div></details>
-        <details class="fq"><summary><span class="fq__n gk">Β</span><span class="fq__q">How do I start trading on Midas?</span><i class="fq__i" aria-hidden="true"></i></summary><div class="fq__a"><p>Connect a wallet, add USDC or zkLTC on LitVM, open a market and buy Yes or No. The minimum trade is $1, and you can sell at the live price any time before the market resolves.</p></div></details>
-        <details class="fq"><summary><span class="fq__n gk">Γ</span><span class="fq__q">How are markets resolved?</span><i class="fq__i" aria-hidden="true"></i></summary><div class="fq__a"><p>Most markets resolve automatically from aggregated oracle feeds, with AI assistance. A 24 to 48 hour dispute window follows, with decentralized arbitration as the final word. Once a market is closed, the outcome is permanent.</p></div></details>
-        <details class="fq"><summary><span class="fq__n gk">Δ</span><span class="fq__q">Can I create my own prediction market?</span><i class="fq__i" aria-hidden="true"></i></summary><div class="fq__a"><p>Yes. With the Catalyst badge you write the question, define outcomes and rules, seed at least $500 of liquidity and set a creator fee from 0 to 2%. You earn a cut of every trade in your market.</p></div></details>
-    </div>
-    <a class="tlink" href="https://midashand-1.gitbook.io/midaspredict/knowledge-base/faqs" target="_blank" rel="noopener">Read the docs</a>
   </section>
 
 </main>
@@ -216,7 +211,7 @@
   </div>
   <div class="foot__legal">
     <p>© 2026 Midas Prediction. Prediction markets carry risk; trade only what you can afford to lose. Not available in restricted regions.</p>
-    <p><a href="https://midashand-1.gitbook.io/midaspredict/legal/terms-of-service" target="_blank" rel="noopener">Terms</a><a href="https://midashand-1.gitbook.io/midaspredict/legal/privacy-policy" target="_blank" rel="noopener">Privacy</a><a href="https://midashand-1.gitbook.io/midaspredict/legal/risks" target="_blank" rel="noopener">Risks</a><a href="vendor/icon-credits.txt" target="_blank" rel="noopener">Credits</a></p>
+    <p><a href="https://midashand-1.gitbook.io/midaspredict/legal/terms-of-service" target="_blank" rel="noopener">Terms</a><a href="https://midashand-1.gitbook.io/midaspredict/legal/privacy-policy" target="_blank" rel="noopener">Privacy</a><a href="https://midashand-1.gitbook.io/midaspredict/legal/risks" target="_blank" rel="noopener">Risks</a><a href="credits.html">Credits</a></p>
   </div>
 </footer>
 
@@ -276,13 +271,13 @@
 <script src="js/markets.js?v=effd8df0"></script>
 <script src="js/data.js?v=fc3bd747"></script>
 <script src="js/shell.js?v=bce6c689"></script>
-<script src="js/ui.js?v=fe843944"></script>
+<script src="js/ui.js?v=3d098ccc"></script>
 <script src="vendor/gsap.min.js?v=bf3fd8ec"></script>
 <script src="vendor/ScrollTrigger.min.js?v=5445d0e9"></script>
 <script src="vendor/lenis.min.js?v=e4bb975a"></script>
-<script src="js/decode.js?v=dd2491cf"></script>
-<script src="js/app.js?v=b0f77c1c"></script>
-<script src="js/film.js?v=ace33093"></script>
-<script src="js/live.js?v=a207c639"></script>
+<script src="js/cats.js?v=a21a98e3"></script>
+<script src="js/app.js?v=0b81d30a"></script>
+<script src="js/film.js?v=766e7e2a"></script>
+<script src="js/featured.js?v=f55ab0b9"></script>
 </body>
 </html>

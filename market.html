@@ -12,9 +12,10 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/fonts.css?v=b7ece156">
-<link rel="stylesheet" href="css/main.css?v=ee1ee03c">
-<link rel="stylesheet" href="css/ui.css?v=9ab4c15a">
-<link rel="stylesheet" href="css/m.css?v=33186365">
+<link rel="stylesheet" href="css/main.css?v=2dc70254">
+<link rel="stylesheet" href="css/ui.css?v=868dcbec">
+<link rel="stylesheet" href="css/m.css?v=0841d2c4">
+<link rel="stylesheet" href="css/v16.css?v=5eb44e8e">
 </head>
 <body data-page="markets" class="app-page">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="mkau" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0bd"/><stop offset=".38" stop-color="#ecb93f"/><stop offset=".62" stop-color="#b48424"/><stop offset=".82" stop-color="#ffdf85"/><stop offset="1" stop-color="#d9a534"/></linearGradient></defs><symbol id="wm" viewBox="0 -680 3288 690"><path fill="currentColor" d="M150 0H0V-670H203L360 -340L423 -183H434L495 -340L647 -670H851V0H701V-340L706 -445H695L656 -340L516 -40H334L194 -340L155 -445H144L150 -340ZM1076 0H926V-670H1076ZM1474 0H1151V-670H1474Q1636 -670 1730 -581Q1825 -492 1825 -335Q1825 -178 1730 -89Q1636 0 1474 0ZM1474 -535H1301V-135H1474Q1580 -135 1622 -176Q1665 -218 1665 -335Q1665 -452 1622 -494Q1580 -535 1474 -535ZM2011 0H1843L2136 -670H2350L2645 0H2473L2410 -148H2075ZM2196 -429 2133 -283H2352L2289 -429L2248 -533H2237ZM2990 10Q2837 10 2755 -50Q2673 -110 2673 -226V-232H2823V-214Q2823 -166 2857 -146Q2891 -127 2990 -127Q3077 -127 3108 -141Q3138 -155 3138 -190Q3138 -220 3118 -234Q3098 -249 3046 -258L2858 -285Q2667 -315 2667 -473Q2667 -559 2742 -620Q2818 -680 2974 -680Q3124 -680 3200 -617Q3276 -554 3276 -444V-438H3125V-452Q3125 -502 3090 -522Q3056 -543 2959 -543Q2880 -543 2849 -528Q2818 -512 2818 -479Q2818 -450 2836 -437Q2853 -424 2896 -416L3084 -386Q3288 -353 3288 -197Q3288 -108 3214 -49Q3140 10 2990 10Z"/></symbol><symbol id="mk" viewBox="0 -760 851 851"><path fill="url(#mkau)" d="M150 0H0V-670H203L360 -340L423 -183H434L495 -340L647 -670H851V0H701V-340L706 -445H695L656 -340L516 -40H334L194 -340L155 -445H144L150 -340Z"/></symbol></svg>
@@ -60,6 +61,16 @@
   </div>
 </header>
 
+<div class="cb" id="cb" inert>
+  <a class="brand" href="index.html" aria-label="Midas home"><svg class="brand__wm" aria-hidden="true"><use href="#wm"/></svg></a>
+  <div class="cb__v"><nav class="cl" data-cats aria-label="Market categories"></nav></div>
+  <div class="cb__end">
+    <a class="cb__i" href="markets.html?find=1" aria-label="Search markets" data-find><svg class="ico" viewBox="0 0 256 256" aria-hidden="true"><path d="m229.66 218.34l-50.07-50.06a88.11 88.11 0 1 0-11.31 11.31l50.06 50.07a8 8 0 0 0 11.32-11.32M40 112a72 72 0 1 1 72 72a72.08 72.08 0 0 1-72-72"/></svg></a>
+    <button class="cb__i cb__m" type="button" id="cbMenu" aria-label="Show the site menu"><i></i><i></i></button>
+    <button class="btn btn--sm wbtn" data-wallet><span class="btn__fill"></span><span class="btn__t">Connect wallet</span></button>
+  </div>
+</div>
+
 <div class="menu" id="menu" aria-hidden="true">
   <nav class="menu__links">
     <a href="index.html">Home</a>
@@ -87,9 +98,9 @@
 
 <main class="pg" id="top">
   <nav class="crumb mono" id="crumb"><a href="markets.html">Markets</a><i>/</i><span>Market</span></nav>
-  <header class="mh panel" id="mh"></header>
   <div class="md">
     <div class="md__main">
+      <header class="mh mh--v" id="mh"></header>
       <section class="panel ch" id="ch">
         <div class="ch__h">
           <div><div class="ch__big" id="chBig"></div><p class="ch__d" id="chD"></p><div class="ch__leg" id="chLeg"></div></div>
@@ -138,7 +149,7 @@
   </div>
   <div class="foot__legal">
     <p>© 2026 Midas Prediction. Prediction markets carry risk; trade only what you can afford to lose. Not available in restricted regions.</p>
-    <p><a href="https://midashand-1.gitbook.io/midaspredict/legal/terms-of-service" target="_blank" rel="noopener">Terms</a><a href="https://midashand-1.gitbook.io/midaspredict/legal/privacy-policy" target="_blank" rel="noopener">Privacy</a><a href="https://midashand-1.gitbook.io/midaspredict/legal/risks" target="_blank" rel="noopener">Risks</a><a href="vendor/icon-credits.txt" target="_blank" rel="noopener">Credits</a></p>
+    <p><a href="https://midashand-1.gitbook.io/midaspredict/legal/terms-of-service" target="_blank" rel="noopener">Terms</a><a href="https://midashand-1.gitbook.io/midaspredict/legal/privacy-policy" target="_blank" rel="noopener">Privacy</a><a href="https://midashand-1.gitbook.io/midaspredict/legal/risks" target="_blank" rel="noopener">Risks</a><a href="credits.html">Credits</a></p>
   </div>
 </footer>
 
@@ -198,7 +209,8 @@
 <script src="js/markets.js?v=effd8df0"></script>
 <script src="js/data.js?v=fc3bd747"></script>
 <script src="js/shell.js?v=bce6c689"></script>
-<script src="js/ui.js?v=fe843944"></script>
-<script src="js/pages/market.js?v=cbfc40cb"></script>
+<script src="js/ui.js?v=3d098ccc"></script>
+<script src="js/cats.js?v=a21a98e3"></script>
+<script src="js/pages/market.js?v=c6962ecf"></script>
 </body>
 </html>

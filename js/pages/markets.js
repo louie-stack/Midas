@@ -4,10 +4,10 @@
   const pct = v => S.set.odds === 'cents' ? Math.round(v) + '\u00a2' : Math.round(v) + '%';
   $('#mCount').textContent = M.open().length;
 
-  /* ---------- featured: one market at a time, tradeable in place ---------- */
+  /* ---------- featured: one market at a time ---------- */
   const FEAT = ['ltc-100-2027', 'litvm-mainnet', 'parthenon-marbles', 'altcoin-season', 'man-city-title', 'btc-250k-2027'].map(M.byId).filter(m => m && live(m));
   const RANGES = ['1D', '1W', '1M', 'All'], W = 640, H = 240;
-  const fx = { i: 0, rng: 2, amt: 100, side: 0, t: null };
+  const fx = { i: 0, rng: 2, t: null };
 
   function chart(m, lab) {
     const multi = m.type === 'multi', lines = (multi ? m.outcomes.slice(0, 3) : [['Yes', m.pct]]).map(([name, v], i) => ({ name, v, c: UI.OC[i], pts: M.histOf(m, lab, i) }));
@@ -23,39 +23,28 @@
       <div class="fx__y">${ticks.map(t => `<span>${Math.round(t)}%</span>`).join('')}</div>${lines.map(l => `<i class="fx__dot" style="top:${at(l.v).toFixed(2)}%;--c:${l.c}"></i>`).join('')}</div>
       <div class="fx__x">${[0, 1, 2, 3].map(k => `<span>${fmt(end - span + span * k / 3)}</span>`).join('')}</div>`;
   }
-  const toWin = (m, amt, p) => amt * (1 - (1 + m.fee) / 100) / Math.max(.01, p) * 100;   // same sum as the trade ticket
   function slide(m) {
     const multi = m.type === 'multi', p = M.yesPct(m), url = 'market.html?m=' + m.id;
     const left = multi
-      ? `<div class="fx__os">${m.outcomes.slice(0, 3).map(([n, v], i) => `<a class="fx__o" href="${url}&o=${i}"><i style="--c:${UI.OC[i]}"></i><span>${esc(n)}</span><b>${pct(v)}</b></a>`).join('')}</div><a class="btn btn--gold fx__go" href="${url}"><span class="btn__t">Trade this market</span></a>`
+      ? `<div class="fx__os">${m.outcomes.slice(0, 3).map(([n, v], i) => `<a class="fx__o" href="${url}&o=${i}"><i style="--c:${UI.OC[i]}"></i><span>${esc(n)}</span><b>${pct(v)}</b></a>`).join('')}</div>`
       : `<div class="fx__k"><span class="fx__p">${UI.pctHtml(p)}</span><div><span>chance</span>${UI.delta(M.change(m), ' today')}</div></div>
-        <div class="fx__side" role="radiogroup" aria-label="Side"><button class="yn yn--y is-on" data-side="0" role="radio" aria-checked="true">Yes<b>${UI.cents(p)}</b></button><button class="yn yn--n" data-side="1" role="radio" aria-checked="false">No<b>${100 - Math.round(p)}\u00a2</b></button></div>
-        <div class="fx__amts" role="group" aria-label="Amount">${[10, 50, 100, 500].map(a => `<button data-amt="${a}" class="${a === 100 ? 'is-on' : ''}">$${a}</button>`).join('')}</div>
-        <p class="fx__win"><span>To win</span><b data-win></b></p>
-        <a class="btn btn--gold fx__go" href="${url}&side=yes" data-go><span class="btn__t">Buy Yes</span></a>`;
+        <div class="fx__side"><a class="yn yn--y" href="${url}&side=yes">Yes<b>${UI.cents(p)}</b></a><a class="yn yn--n" href="${url}&side=no">No<b>${100 - Math.round(p)}\u00a2</b></a></div>`;
+    const facts = `<dl class="fx__fa"><div><dt>Volume</dt><dd>${M.money(m.vol)}</dd></div><div><dt>Traders</dt><dd>${m.traders.toLocaleString('en-US')}</dd></div></dl>`;
     return `<article class="fx__s" data-id="${m.id}">
-      <header class="fx__top">${UI.glyph(m, 'gl--lg')}<div><p class="pm__meta"><b>${esc(m.cat)}</b><span>${M.days(m.end)}</span></p><h2 class="fx__q"><a href="${url}">${esc(m.q)}</a></h2></div>${UI.bm(m.id)}</header>
-      <div class="fx__body"><div class="fx__l">${left}</div><div class="fx__r"><div class="seg" data-rngs>${RANGES.map((l, k) => `<button data-r="${k}" class="${k === fx.rng ? 'is-on' : ''}">${l}</button>`).join('')}</div><div class="fx__cw">${chart(m, RANGES[fx.rng])}</div></div></div></article>`;
+      <header class="fx__top">${UI.thumb(m)}<div><p class="pm__meta"><b>${esc(m.cat)}</b><span>${M.days(m.end)}</span></p><h2 class="fx__q"><a href="${url}">${esc(m.q)}</a></h2></div>${UI.bm(m.id)}</header>
+      <div class="fx__body"><div class="fx__l"><a class="fx__im" href="${url}" tabindex="-1" aria-hidden="true"><img src="img/real/${UI.pic(m)}.webp" width="960" height="600" alt=""></a>${left}${facts}</div><div class="fx__r"><div class="seg" data-rngs>${RANGES.map((l, k) => `<button data-r="${k}" class="${k === fx.rng ? 'is-on' : ''}">${l}</button>`).join('')}</div><div class="fx__cw">${chart(m, RANGES[fx.rng])}</div></div></div></article>`;
   }
   const stage = $('#fxStage'), dots = $('#fxDots');
   dots.innerHTML = FEAT.map((m, i) => `<button role="tab" aria-label="${esc(m.short)}" data-i="${i}"><i></i></button>`).join('');
-  const facts = m => `<span>${M.money(m.vol)} volume</span><span>${m.traders.toLocaleString('en-US')} traders</span>`;
   function show(i, dir) {
-    fx.i = (i + FEAT.length) % FEAT.length; fx.side = 0; fx.amt = 100;
-    const m = FEAT[fx.i]; stage.innerHTML = slide(m); $('#fxFacts').innerHTML = facts(m);
+    fx.i = (i + FEAT.length) % FEAT.length; 
+    const m = FEAT[fx.i]; stage.innerHTML = slide(m); $('#fxFacts').textContent = `${fx.i + 1} of ${FEAT.length}`;
     const s = $('.fx__s', stage); if (dir) s.classList.add('is-in');
     $$('button', dots).forEach((b, k) => { b.classList.toggle('is-on', k === fx.i); b.setAttribute('aria-selected', k === fx.i); });
-    wire(s, m); calc(s, m); restart();
-  }
-  function calc(s, m) {
-    const w = $('[data-win]', s), go = $('[data-go]', s); if (!w) return; const p = M.yesPct(m), side = fx.side ? 'no' : 'yes';
-    w.textContent = '$' + toWin(m, fx.amt, fx.side ? 100 - p : p).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    $('.btn__t', go).textContent = 'Buy ' + (fx.side ? 'No' : 'Yes'); go.href = `market.html?m=${m.id}&side=${side}&amt=${fx.amt}`;
+    wire(s, m); restart();
   }
   function wire(s, m) {
     $$('[data-r]', s).forEach(b => b.addEventListener('click', () => { fx.rng = +b.dataset.r; $$('[data-r]', s).forEach(x => x.classList.toggle('is-on', x === b)); $('.fx__cw', s).innerHTML = chart(m, RANGES[fx.rng]); }));
-    $$('[data-side]', s).forEach(b => b.addEventListener('click', () => { fx.side = +b.dataset.side; $$('[data-side]', s).forEach(x => { const on = x === b; x.classList.toggle('is-on', on); x.setAttribute('aria-checked', on); }); calc(s, m); }));
-    $$('[data-amt]', s).forEach(b => b.addEventListener('click', () => { fx.amt = +b.dataset.amt; $$('[data-amt]', s).forEach(x => x.classList.toggle('is-on', x === b)); calc(s, m); }));
   }
   const DUR = 9000, still = matchMedia('(prefers-reduced-motion: reduce)').matches; let paused = still;
   function restart() { clearTimeout(fx.t); dots.style.setProperty('--dur', DUR + 'ms'); dots.classList.remove('run'); void dots.offsetWidth; if (!paused) { dots.classList.add('run'); fx.t = setTimeout(() => show(fx.i + 1, 1), DUR); } }
@@ -72,11 +61,9 @@
   fxEl.addEventListener('keydown', e => { if (e.key === 'ArrowRight') show(fx.i + 1, 1); if (e.key === 'ArrowLeft') show(fx.i - 1, -1); });
   show(0, 0);
 
-  UI.priceStrip($('#pxs'));
-
   /* ---------- moving today: the biggest real changes in the last 24 hours ---------- */
-  $('#movers').innerHTML = all.filter(m => live(m) && m.type !== 'multi').sort((a, b) => Math.abs(M.change(b)) - Math.abs(M.change(a))).slice(0, 5)
-    .map(m => `<li><a href="market.html?m=${m.id}">${UI.glyph(m)}<span>${esc(m.short)}</span><b>${pct(m.pct)}</b>${UI.delta(M.change(m))}</a></li>`).join('');
+  $('#movers').innerHTML = all.filter(m => live(m) && m.type !== 'multi').sort((a, b) => Math.abs(M.change(b)) - Math.abs(M.change(a))).slice(0, 4)
+    .map(m => `<li><a href="market.html?m=${m.id}">${UI.thumb(m)}<span>${esc(m.short)}</span><b>${pct(m.pct)}</b>${UI.delta(M.change(m))}</a></li>`).join('');
 
   /* ---------- quick round ---------- */
   const qg = $('#qg'), QS = ['q-btc-15m', 'q-ltc-15m', 'q-gold-15m']; let qi = 1;
@@ -86,30 +73,34 @@
   drawQ(); setInterval(() => { if (!document.hidden) UI.qtick(qg); }, 1000);
 
   /* ---------- all markets ---------- */
-  const isLtc = m => /litecoin|\bltc\b|litvm/i.test(m.q), inCat = (m, c) => c === 'All' || (c === 'Litecoin' ? isLtc(m) : m.cat === c);   // home chain first
-  const cats = ['All', 'Litecoin', ...new Set(M.open().map(m => m.cat))];
-  const st = { limit: 12, cat: 'All', sort: 'trending', status: 'active', tok: 'all', marks: false, q: '' };
-  $('#cats').innerHTML = cats.map(c => `<button class="chip ${c === 'All' ? 'is-on' : ''}" data-c="${c}">${c}<small>${M.open().filter(m => inCat(m, c)).length}</small></button>`).join('');
-  $$('#cats .chip').forEach(b => b.addEventListener('click', () => { st.cat = b.dataset.c; $$('#cats .chip').forEach(x => x.classList.toggle('is-on', x === b)); draw(); }));
+  const inCat = Cats.has, first = new URLSearchParams(location.search);
+  const st = { limit: 16, cat: Cats.list.includes(first.get('c')) ? first.get('c') : 'All', sort: 'trending', status: 'active', tok: 'all', marks: false, q: '' };
+  // choosing a category leaves only its markets on the page, and the address remembers it
+  const setCat = (c, quick) => { st.cat = c; document.body.classList.toggle('is-cat', c !== 'All' || !!st.q); Cats.set(c, quick); $('.mx__h h1').textContent = c === 'All' ? 'Markets' : c; $('#mCount').textContent = c === 'All' ? M.open().length : Cats.count(c); draw(); };
+  Cats.onPick(c => { if (c === 'Quick') return false; setCat(c); history.replaceState(null, '', Cats.url(c)); const t = $('.mx__c'), y = t.getBoundingClientRect().top + scrollY - 1; if (scrollY > y) scrollTo(0, y + 2); });
+  Cats.start(() => $('.mx__c').getBoundingClientRect().top + scrollY);
+  const find = () => { scrollTo({ top: Math.max(0, $('.mx__c').getBoundingClientRect().top + scrollY - 110) }); $('#q').focus({ preventScroll: true }); };
+  $$('[data-find]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); find(); })); if (first.has('find')) setTimeout(find, 60);
 
   const SORTL = { trending: 'Trending', new: 'New', closing: 'Closing soon', d24: 'Biggest movers', vol: 'Total volume' };
   UI.sel($('#sort'), v => { st.sort = v; $('#sortL').textContent = SORTL[v]; draw(); });
   UI.sel($('#filt'), (v, x, g) => { if (g === 'st') st.status = v; if (g === 'tok') st.tok = v; $('#filtL').textContent = (st.status === 'active' ? 'Active' : 'All') + (st.tok !== 'all' ? ' \u00b7 ' + st.tok : ''); draw(); });
   $('#onlyMk').addEventListener('click', e => { e.preventDefault(); st.marks = !st.marks; e.currentTarget.classList.toggle('is-on', st.marks); e.currentTarget.setAttribute('aria-checked', st.marks); draw(); });
-  $('#q').addEventListener('input', e => { st.q = e.target.value.trim().toLowerCase(); draw(); });
+  $('#q').addEventListener('input', e => { st.q = e.target.value.trim().toLowerCase(); document.body.classList.toggle('is-cat', st.cat !== 'All' || !!st.q); draw(); });
   document.addEventListener('marks', () => st.marks && draw(true));
   Shell.on(() => draw(true));
 
   const trend = m => m.vol24;   // most traded in the last 24 hours
   function draw(keep) {
-    if (keep !== true) st.limit = 12;
+    if (keep !== true) st.limit = 16;
     let L = all.filter(m => inCat(m, st.cat) && (st.status === 'all' || live(m)) && (st.tok === 'all' || m.token === st.tok)
       && (!st.marks || S.marks.includes(m.id)) && (!st.q || (m.q + ' ' + m.cat).toLowerCase().includes(st.q)));
     const by = { trending: (a, b) => trend(b) - trend(a), new: (a, b) => new Date(b.start) - new Date(a.start), closing: (a, b) => new Date(a.end) - new Date(b.end), d24: (a, b) => Math.abs(M.change(b)) - Math.abs(M.change(a)), vol: (a, b) => b.vol - a.vol }[st.sort];
     L = L.sort(by); const total = L.length; L = L.slice(0, st.limit);
+    $('#allT').innerHTML = `${st.q ? 'Results' : st.cat === 'All' ? 'All markets' : 'Markets'}<small>${total}</small>`;
     $('#grid').innerHTML = (L.length ? L.map(UI.card).join('') : `<div class="empty"><b>Nothing here yet</b>${st.marks ? 'Bookmark a market and it will show up here.' : 'Try a different search or category.'}</div>`);
     $('#more').innerHTML = total > L.length ? `<button class="btn btn--sm btn--ghost" id="loadMore"><span class="btn__fill"></span><span class="btn__t">Show more</span></button><span>${L.length} of ${total}</span>` : '';
-    $('#loadMore') && $('#loadMore').addEventListener('click', () => { st.limit += 12; draw(true); });
+    $('#loadMore') && $('#loadMore').addEventListener('click', () => { st.limit += 16; draw(true); });
   }
-  draw();
+  setCat(st.cat, true);
 })();

@@ -11,10 +11,10 @@
     } else {
       const vol = S.pos.reduce((a, p) => a + p.cost, 0) + c.vol, mp = Math.floor(vol + c.streak), share = mp / ISSUED, est = share * POOL;
       $('#me').innerHTML = `<div class="dash">
-        <section class="panel tile tile--gold c3"><p class="tile__l mono"><span>Your points</span><span>Testnet preview</span></p><div class="tile__n">${M.num(mp)}<small>MP</small></div><p class="tile__d">From ${M.money(vol)} traded this epoch</p></section>
-        <section class="panel tile c3"><p class="tile__l mono"><span>Estimated reward</span></p><div class="tile__n">$${est.toFixed(2)}</div><p class="tile__d">${(share * 100).toFixed(4)}% of the pool</p></section>
-        <section class="panel tile c3"><p class="tile__l mono"><span>Rank</span></p><div class="tile__n">#482</div><p class="tile__d">of 262,731 traders</p></section>
-        <section class="panel tile c3"><p class="tile__l mono"><span>Streak</span></p><div class="tile__n">${c.streak}<small>days</small></div><p class="tile__d">${c.streak >= 7 ? 'Catalyst streak complete' : 7 - c.streak + ' more for Catalyst'}</p></section></div>`;
+        <section class="panel stats c12"><div class="tile"><p class="tile__l mono"><span>Your points</span><span>Testnet preview</span></p><div class="tile__n">${M.num(mp)}<small>MP</small></div><p class="tile__d">From ${M.money(vol)} traded this epoch</p></div>
+        <div class="tile"><p class="tile__l mono"><span>Estimated reward</span></p><div class="tile__n">$${est.toFixed(2)}</div><p class="tile__d">${(share * 100).toFixed(4)}% of the pool</p></div>
+        <div class="tile"><p class="tile__l mono"><span>Rank</span></p><div class="tile__n">#482</div><p class="tile__d">of 262,731 traders</p></div>
+        <div class="tile"><p class="tile__l mono"><span>Streak</span></p><div class="tile__n">${c.streak}<small>days</small></div><p class="tile__d">${c.streak >= 7 ? 'Catalyst streak complete' : 7 - c.streak + ' more for Catalyst'}</p></div></section></div>`;
     }
     // streak cells
     const today = Catalyst.today(), done = c.last === today; const s = w ? c.streak : 0;

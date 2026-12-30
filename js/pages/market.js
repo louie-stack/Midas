@@ -32,25 +32,19 @@
   $('#crumb').innerHTML = K.kind === 'quick'
     ? `<a href="markets.html">Markets</a><i>/</i><a href="quick.html">Quick</a><i>/</i><span>${K.a.sym} \u00b7 ${quickQ.frameName}</span>`
     : `<a href="markets.html">Markets</a><i>/</i><span>${K.cat}</span>`;
-  const created = K.kind === 'quick' ? 'Rolling round' : m.created;
   const live = K.kind === 'quick' || new Date(m.end) > Date.now();
-  $('#mh').innerHTML = `<div class="mh__g">${K.kind === 'quick' ? UI.glyph(K.a, 'gl--lg') : UI.glyph(m, 'gl--lg')}</div>
-    <div><div class="mh__tags"><span class="st ${live ? '' : 'st--off'}">${K.kind === 'quick' ? 'Live round' : live ? 'Active' : 'Closed'}</span><span class="mc__cat">${K.kind === 'quick' ? UI.roundName(quickQ) : K.cat}</span>${m && m.boosted ? '<span class="boost">2\u00d7 points</span>' : ''}</div>
-    <h1 class="mh__q">${esc(K.title)}</h1>
-    <p class="mh__by">${K.kind === 'quick' ? '<span class="av av--xs av--txt">M</span><b>Midas</b><span>\u00b7 a new round every ' + quickQ.frameName.toLowerCase().replace('daily', 'day') + '</span>' : `<span class="av av--xs" id="crAv"></span><b>${esc(m.creator)}</b><span>\u00b7 created ${created}</span>`}</p></div>
-    <div class="mh__act">${UI.bm(K.id)}<button class="bm" id="share" aria-label="Copy link">${UI.ICON.share}</button></div>
-    <dl class="kv" id="kv"></dl>`;
-  if ($('#crAv')) Shell.avatar($('#crAv'), m.creator);
+  const tags = [K.kind === 'quick' ? '<span class="st">Live round</span>' : live ? '' : '<span class="st st--off">Closed</span>', m && m.boosted ? '<span class="boost">2\u00d7 points</span>' : ''].join('');
+  $('#mh').innerHTML = `<div class="mh__g">${UI.thumb(K.kind === 'quick' ? K.a : m)}</div>
+    <div>${tags ? `<div class="mh__tags">${tags}</div>` : ''}<h1 class="mh__q">${esc(K.title)}</h1><dl class="kv" id="kv"></dl></div>
+    <div class="mh__act">${UI.bm(K.id)}<button class="bm" id="share" aria-label="Copy link">${UI.ICON.share}</button></div>`;
   $('#share').addEventListener('click', () => { navigator.clipboard && navigator.clipboard.writeText(location.href).catch(() => {}); toast('Link copied', 'Share this market anywhere', 'info'); });
 
   /* ---------- key figures ---------- */
-  const kv = () => {
+  const kv = () => { const row = (k, v, at = '') => `<div><dt>${k}</dt><dd${at}>${v}</dd></div>`;
     if (K.kind === 'quick') { const rd = M.round(K.secs, undefined);
-      $('#kv').innerHTML = `<div><dt class="mono">Round volume</dt><dd>${M.money(K.vol)}</dd></div><div><dt class="mono">Token</dt><dd>USDC</dd></div>
-        <div><dt class="mono">Price to beat</dt><dd id="kvBeat">${fmtP(M.priceAt(K.a.id, rd.start))}</dd></div><div><dt class="mono">Live price</dt><dd id="kvNow"></dd></div><div><dt class="mono">Round ends</dt><dd id="kvEnd"></dd></div>`; return; }
-    $('#kv').innerHTML = `<div><dt class="mono">Total volume</dt><dd id="kvVol">${M.money(K.vol)}</dd></div><div><dt class="mono">Token</dt><dd>${K.token}</dd></div>
-      <div><dt class="mono">Traders</dt><dd>${m.traders ? M.num(m.traders) : '0'}</dd></div><div><dt class="mono">Time left</dt><dd data-left="${m.end}">${M.leftTxt(m.end)}</dd></div>
-      <div><dt class="mono">Ends</dt><dd class="sm">${M.fmtDate(m.end)}</dd></div>`;
+      $('#kv').innerHTML = row('Price to beat', fmtP(M.priceAt(K.a.id, rd.start)), ' id="kvBeat"') + row('Now', '', ' id="kvNow"') + row('Ends in', '', ' id="kvEnd"') + row('Volume', M.money(K.vol)); return; }
+    $('#kv').innerHTML = row('Volume', M.money(K.vol), ' id="kvVol"') + row('Traders', m.traders ? M.num(m.traders) : '0') + row(live ? 'Ends' : 'Ended', new Date(m.end).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }))
+      + (live && new Date(m.end) - Date.now() < 6048e5 ? row('Time left', M.leftTxt(m.end), ` data-left="${m.end}"`) : '');
   };
   const fmtP = v => '$' + v.toLocaleString('en-US', { minimumFractionDigits: K.a ? K.a.dp : 2, maximumFractionDigits: K.a ? K.a.dp : 2 });
   kv();
@@ -228,7 +222,7 @@
   function drawSoc() {
     $('#nCm').textContent = comments.length || '';
     if (tab === 'cm') {
-      $('#socP').innerHTML = `<div class="cm-new"><textarea id="cmT" placeholder="${S.wallet ? 'Say what you think, and why' : 'Connect to comment'}" ${S.wallet ? '' : 'readonly data-connect'}></textarea>${UI.btn('Post', '', 'btn--sm', S.wallet ? 'id="cmGo"' : 'data-connect')}</div>` +
+      $('#socP').innerHTML = `<div class="cm-new"><textarea aria-label="Write a comment" id="cmT" placeholder="${S.wallet ? 'Say what you think, and why' : 'Connect to comment'}" ${S.wallet ? '' : 'readonly data-connect'}></textarea>${UI.btn('Post', '', 'btn--sm', S.wallet ? 'id="cmGo"' : 'data-connect')}</div>` +
         (comments.length ? '' : '<div class="empty"><b>No comments yet</b>Be the first to say why you think it goes your way.</div>') + comments.map((c, i) => `<div class="cm"><span class="av av--txt">${UI.nameAv(c.n)}</span><div><div class="cm__h"><b>${esc(c.n)}</b>${c.s ? `<span class="pill ${'pill--' + (c.s === 'yes' || c.s === 'up' ? 'live' : 'closed')}">${sideLabel(c.s)} holder</span>` : ''}<span class="mono">${UI.ago(c.mins)}</span></div><p>${esc(c.t)}</p>
           <div class="cm__a"><button data-like="${i}" class="${c.liked ? 'is-on' : ''}">\u2661 ${c.likes + (c.liked ? 1 : 0)}</button><button data-reply="${i}">Reply</button></div></div></div>`).join('');
       $('#cmGo') && $('#cmGo').addEventListener('click', () => { const v = $('#cmT').value.trim(); if (!v) return; comments.unshift({ n: Shell.short(S.wallet.addr), t: v, mins: 0, s: null, likes: 0 }); drawSoc(); toast('Comment posted'); });

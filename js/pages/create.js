@@ -18,12 +18,16 @@
   $$('#chk input').forEach(c => c.addEventListener('change', upd));
   setSeed(500);
 
+  const AUTO = [[/litvm/i, 'litvm'], [/litecoin|\bltc\b/i, 'litecoin'], [/bitcoin|\bbtc\b/i, 'bitcoin'], [/ether|\beth\b/i, 'ethereum'], [/trump/i, 'trump'], [/musk/i, 'musk'], [/spacex|mars|rocket/i, 'starship'], [/openai|gpt|\bai\b/i, 'server'],
+    [/\bgold\b/i, 'gold'], [/\boil\b|crude/i, 'oil'], [/s&p|stock|nasdaq/i, 'nyse'], [/nato/i, 'nato'], [/ronaldo/i, 'ronaldo'], [/manchester city|man city/i, 'haaland'], [/manchester united|man united/i, 'manutd'], [/barcelona/i, 'barcelona']];
+  const autoPic = q => (AUTO.find(([re]) => re.test(q)) || [])[1];
+
   function upd() {
     const q = $('#fq').value.trim(), s = new Date($('#fs').value), e = new Date($('#fe').value);
     $('#fqH').textContent = q.length + ' / 120'; $('#fqH').className = 'hint' + (q.length > 12 && /\?$/.test(q) ? ' ok' : '');
     const winOk = e > s && e > Date.now(); $('#feH').textContent = winOk ? `Open for ${Math.round((e - s) / 864e5)} days` : 'The window must end after it starts, and in the future'; $('#feH').className = 'hint ' + (winOk ? 'ok' : 'bad');
     const seedOk = st.seed >= 500; $('#flH').textContent = seedOk ? `Earns ${M.num(Math.floor(st.seed))} MP when it goes live${st.seed >= 1e5 ? ', auto-boosted' : ''}` : 'Minimum seed is $500'; $('#flH').className = 'hint ' + (seedOk ? 'ok' : 'bad');
-    const m = { id: 'preview', cat: $('#fc').value, q: q || 'Your question appears here', icon: $('#fimg').value, vol: 0, hist: null, token: 'USDC', end: e.toISOString(), boosted: st.seed >= 1e5,
+    const m = { id: 'preview', cat: $('#fc').value, q: q || 'Your question appears here', img: $('#fimg').value || autoPic(q), vol: 0, hist: null, token: 'USDC', end: e.toISOString(), boosted: st.seed >= 1e5,
       ...(st.type === 'multi' ? { type: 'multi', outcomes: st.outs.map((o, i, a) => [o || 'Outcome ' + (i + 1), Math.round(100 / a.length)]) } : { pct: 50 }) };
     $('#pv').innerHTML = UI.card(m).replace(/<a ([^>]*?)href="[^"]*"/g, '<span $1').replace(/<\/a>/g, '</span>').replace(/ data-href="[^"]*"/g, '');
     const rulesN = $$('#chk input:checked').length;
