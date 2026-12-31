@@ -65,7 +65,7 @@
   const NAME = c => c === 'All' ? 'Featured markets' : c;
   let cur = 'All', job = 0;
   function fill(c, first) {
-    const [html, list, t] = plan(c); box.innerHTML = html; box.dataset.c = c; grid.innerHTML = list.map(UI.card).join(''); $('#moreT').textContent = t; $('#mkH').textContent = NAME(c);
+    const [html, list, t] = plan(c); box.innerHTML = html; box.scrollLeft = 0; box.dataset.c = c; grid.innerHTML = list.map(UI.card).join(''); $('#moreT').textContent = t; $('#mkH').textContent = NAME(c);
     const all = $('#mkAll'); all.href = Cats.url(c); $('span', all).textContent = c === 'All' ? `View all ${M.open().length} markets` : `See all ${c} markets`; $('#moreA').href = all.href; $('#moreA span').textContent = $('span', all).textContent;
     UI.qtick(box); if (!first) { $$('.bt, .pm', sec).forEach((e, i) => e.style.setProperty('--i', Math.min(i, 9))); sec.classList.remove('is-out'); sec.classList.add('is-in'); clearTimeout(job); job = setTimeout(() => sec.classList.remove('is-in'), 1100); }
   }
@@ -73,7 +73,7 @@
   setInterval(() => { if (!document.hidden) UI.qtick(box); }, 1000);
 
   Cats.onPick(c => { if (c === 'Quick') return false;
-    const y = sec.getBoundingClientRect().top + scrollY; if (Math.abs(y - scrollY) > 8) window.__lenis ? window.__lenis.scrollTo(y, { duration: .9 }) : scrollTo(0, y);
+    const y = sec.getBoundingClientRect().top + scrollY - (Shell.phone() ? 28 : 0); if (Math.abs(y - scrollY) > 8) window.__lenis ? window.__lenis.scrollTo(y, { duration: .9 }) : scrollTo(0, y);
     Cats.set(c); if (c === cur) return true; cur = c; if (calm) { fill(c, true); return true; }
     sec.classList.add('is-out'); Promise.all([new Promise(r => setTimeout(r, 200)), Promise.race([ready(c), new Promise(r => setTimeout(r, 900))])]).then(() => cur === c && fill(c)); return true; });
 

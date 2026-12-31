@@ -1,6 +1,6 @@
 /* Homepage proportions and finish (31 Dec plan). Judged at 1536 x 730, Louie's real browser size.
    1 everything sits in one centred measure; 2 the first screen holds the headline and the whole film scene; 3 the main bento fits
-   one screen; 4 two typefaces: Clash for the three section titles, Geist for everything you read; 5 quiet cards, odds first. */
+   one screen; 4 one typeface, Geist; 5 quiet cards, odds first. */
 :root {
   --edge: max(clamp(20px, 6.4vw, 124px), (100vw - 1440px) / 2); --m: var(--edge);
   --ink: #070707; --s1: #0e0e0e; --s2: #131312; --hair: rgba(255, 250, 240, .07); --line: rgba(255, 250, 240, .08); --line2: rgba(255, 250, 240, .15);

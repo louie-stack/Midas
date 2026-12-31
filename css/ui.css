@@ -667,7 +667,7 @@ input[type="datetime-local"].inp { color-scheme: dark; }
 #refP { display: flex; flex-direction: column; } #refP .tiers { flex: 1; grid-template-columns: 1fr; border: 0; margin-top: 12px; } #refP .tiers div { display: grid; grid-template-columns: 72px 92px 1fr; align-items: center; padding: 14px 0; border-left: 0; border-top: 1px solid var(--line); } #refP .tiers div:first-child { border-top: 0; } #refP .tiers b { margin: 0; } #refP .tiers p, #refP .tiers .mono { font-size: 14px; color: var(--mute); }
 .lock__t { border-style: solid; }
 
-/* Clash Display sets its spaces very tight: open them up in every heading */
+/* word spacing in headings: reset in brand.css, Geist needs none */
 .pg h1, .pg h2, .pg h3, .fx__q, .mh__q { word-spacing: .07em; }
 .pm__q { word-spacing: 0; }
 

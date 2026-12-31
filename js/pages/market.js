@@ -108,7 +108,7 @@
     if (K.kind !== 'multi') return; $('#oc').hidden = false;
     $('#oc').innerHTML = K.outs.map((o, i) => `<div class="oc__r ${sel.side === o.name ? 'is-sel' : ''}"><div><b>${esc(o.name)}</b><span class="mono">${M.money(K.vol * o.p / 100 * (.8 + r() * .3))} vol</span></div><span class="oc__p">${fmtOdds(o.p)}</span>
       <div class="mc__btns"><button class="yn yn--y" data-pick="${esc(o.name)}" data-mode="buy">Yes <b>${UI.cents(o.p)}</b></button><button class="yn yn--n" data-pick="${esc(o.name)}" data-mode="no">No <b>${UI.cents(100 - o.p)}</b></button></div></div>`).join('');
-    $$('#oc [data-pick]').forEach(b => b.addEventListener('click', () => { sel.side = b.dataset.pick; sel.mode = 'buy'; if (b.dataset.mode === 'no') toast('Buying No on one outcome', 'Pick the outcome you think wins, or sell your Yes shares', 'info'); renderTicket(); drawOutcomes(); if (innerWidth < 960) $('#tt').scrollIntoView({ behavior: 'smooth' }); }));
+    $$('#oc [data-pick]').forEach(b => b.addEventListener('click', () => { sel.side = b.dataset.pick; sel.mode = 'buy'; if (b.dataset.mode === 'no') toast('Buying No on one outcome', 'Pick the outcome you think wins, or sell your Yes shares', 'info'); renderTicket(); drawOutcomes(); if (innerWidth < 960 && !Shell.phone()) $('#tt').scrollIntoView({ behavior: 'smooth' }); }));
   };
 
   /* ---------- rules + notes ---------- */
@@ -131,6 +131,7 @@
   }
 
   /* ---------- trade ticket ---------- */
+  let closeTicket = () => {};   // on a phone the ticket is a sheet, and a filled order closes it
   const sel = { mode: 'buy', side: K.kind === 'bin' ? (qs.get('side') === 'no' ? 'no' : 'yes') : K.kind === 'multi' ? K.outs[0].name : (qs.get('side') === 'down' ? 'down' : 'up'), amt: /^\d{1,6}$/.test(qs.get('amt') || '') ? qs.get('amt') : '' };
   if (K.kind === 'multi' && K.outs[+qs.get('o')]) sel.side = K.outs[+qs.get('o')].name;
   const sidesList = () => K.kind === 'bin' ? [['yes', 'Yes'], ['no', 'No']] : K.kind === 'multi' ? K.outs.map(o => [o.name, o.name]) : K.sides;
@@ -142,7 +143,7 @@
     $('#tt').innerHTML = `<div class="tt__grab" aria-hidden="true"></div><p class="tt__mq">${esc(K.title)}</p><div class="tt__tabs"><button data-mode="buy" class="${sel.mode === 'buy' ? 'is-on' : ''}">Buy</button><button data-mode="sell" class="${sel.mode === 'sell' ? 'is-on' : ''}">Sell</button></div>
       <div class="tt__in">
         <div class="tt__oc ${K.kind === 'multi' ? 'tt__oc--multi' : ''}">${sides.map(([v, l]) => `<button class="ob ${sel.side === v ? 'is-on' : ''}" data-s="${K.kind === 'multi' ? 'o' : v}" data-v="${esc(v)}">${esc(l)}<span data-px="${esc(v)}">${UI.cents(priceOf(v) * 100)}</span></button>`).join('')}</div>
-        <div class="tt__amt"><div class="tt__row"><span class="tt__tok">${UI.tokChip(K.token)}${sel.mode === 'buy' ? K.token : 'Shares'}</span><input class="tt__val" id="amt" inputmode="decimal" placeholder="0" value="${sel.amt}" aria-label="Amount"></div>
+        <div class="tt__amt"><div class="tt__row"><span class="tt__tok">${UI.tokChip(K.token)}${sel.mode === 'buy' ? K.token : 'Shares'}</span><input class="tt__val" id="amt" inputmode="decimal" enterkeyhint="done" autocomplete="off" placeholder="0" value="${sel.amt}" aria-label="Amount"></div>
           <div class="tt__sub"><span>${sel.mode === 'buy' ? (w ? 'Balance ' + bal.toLocaleString('en-US', { maximumFractionDigits: 2 }) + ' ' + K.token : 'Connect to see balance') : 'You hold ' + held(sel.side).toFixed(2)}</span>${w ? '<button id="max">Max</button>' : ''}</div></div>
         <div class="tt__q">${sel.mode === 'buy' ? ['+10', '+50', '+100', '+500'].map(v => `<button data-add="${v.slice(1)}">${v}</button>`).join('') : ['25%', '50%', '75%', '100%'].map(v => `<button data-pc="${parseInt(v)}">${v}</button>`).join('')}</div>
         <dl class="tt__dl" id="ttDl"></dl>
@@ -153,7 +154,7 @@
       </div>`;
     $$('.tt__tabs button').forEach(b => b.addEventListener('click', () => { sel.mode = b.dataset.mode; sel.amt = ''; renderTicket(); }));
     $$('.ob').forEach(b => b.addEventListener('click', () => { sel.side = b.dataset.v; renderTicket(); drawOutcomes(); }));
-    const inp = $('#amt'); inp.addEventListener('input', () => { inp.value = inp.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1'); sel.amt = inp.value; calc(); });
+    const inp = $('#amt'); inp.addEventListener('keydown', e => { if (e.key === 'Enter') inp.blur(); }); inp.addEventListener('input', () => { inp.value = inp.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1'); sel.amt = inp.value; calc(); });
     $$('[data-add]').forEach(b => b.addEventListener('click', () => { sel.amt = String((parseFloat(sel.amt) || 0) + +b.dataset.add); inp.value = sel.amt; calc(); }));
     $$('[data-pc]').forEach(b => b.addEventListener('click', () => { sel.amt = (held(sel.side) * b.dataset.pc / 100).toFixed(2); inp.value = sel.amt; calc(); }));
     $('#max') && $('#max').addEventListener('click', () => { sel.amt = sel.mode === 'buy' ? String(Math.floor(bal * 100) / 100) : held(sel.side).toFixed(2); inp.value = sel.amt; calc(); });
@@ -202,7 +203,7 @@
         LS.set('acts', [{ t: Date.now(), type: 'Sell', q: K.title, id: K.id, label, shares: a, amt: proceeds }, ...S.acts].slice(0, 60));
         toast('Sold', `${a.toFixed(2)} ${label} shares for $${proceeds.toFixed(2)}`);
       }
-      LS.set('pos', pos); sel.amt = ''; renderTicket(); Shell.emit();
+      LS.set('pos', pos); sel.amt = ''; renderTicket(); Shell.emit(); closeTicket();
     }, 900);
   }
   /* trades move the price a touch */
@@ -222,7 +223,7 @@
   function drawSoc() {
     $('#nCm').textContent = comments.length || '';
     if (tab === 'cm') {
-      $('#socP').innerHTML = `<div class="cm-new"><textarea aria-label="Write a comment" id="cmT" placeholder="${S.wallet ? 'Say what you think, and why' : 'Connect to comment'}" ${S.wallet ? '' : 'readonly data-connect'}></textarea>${UI.btn('Post', '', 'btn--sm', S.wallet ? 'id="cmGo"' : 'data-connect')}</div>` +
+      $('#socP').innerHTML = `<div class="cm-new"><textarea aria-label="Write a comment" id="cmT" placeholder="${S.wallet ? 'Say what you think' : 'Connect to comment'}" ${S.wallet ? '' : 'readonly data-connect'}></textarea>${UI.btn('Post', '', 'btn--sm', S.wallet ? 'id="cmGo"' : 'data-connect')}</div>` +
         (comments.length ? '' : '<div class="empty"><b>No comments yet</b>Be the first to say why you think it goes your way.</div>') + comments.map((c, i) => `<div class="cm"><span class="av av--txt">${UI.nameAv(c.n)}</span><div><div class="cm__h"><b>${esc(c.n)}</b>${c.s ? `<span class="pill ${'pill--' + (c.s === 'yes' || c.s === 'up' ? 'live' : 'closed')}">${sideLabel(c.s)} holder</span>` : ''}<span class="mono">${UI.ago(c.mins)}</span></div><p>${esc(c.t)}</p>
           <div class="cm__a"><button data-like="${i}" class="${c.liked ? 'is-on' : ''}">\u2661 ${c.likes + (c.liked ? 1 : 0)}</button><button data-reply="${i}">Reply</button></div></div></div>`).join('');
       $('#cmGo') && $('#cmGo').addEventListener('click', () => { const v = $('#cmT').value.trim(); if (!v) return; comments.unshift({ n: Shell.short(S.wallet.addr), t: v, mins: 0, s: null, likes: 0 }); drawSoc(); toast('Comment posted'); });
@@ -252,25 +253,25 @@
   else { const rel = M.open().filter(x => x.id !== m.id).sort((a, b) => (b.cat === m.cat) - (a.cat === m.cat) || b.vol - a.vol).slice(0, 3); $('#relG').innerHTML = rel.map(x => UI.card(x)).join(''); }
 
   /* ---------- phone: a sticky buy bar, and the ticket rises as a bottom sheet ---------- */
-  if (matchMedia('(max-width: 760px)').matches) {
+  if (Shell.phone()) {
     document.body.classList.add('has-mbar');
     const tt = $('#tt'), back = document.createElement('div'), bar = document.createElement('div');
     back.className = 'tt-back'; bar.className = 'mbar'; document.body.append(back, bar);
     tt.setAttribute('role', 'dialog'); tt.setAttribute('aria-label', 'Trade');
-    const open = side => { if (side) { sel.side = side; sel.mode = 'buy'; renderTicket(); drawOutcomes(); }
-      tt.scrollTop = 0; document.body.classList.add('tt-open'); window.__lenis && window.__lenis.stop(); };
-    const close = () => { document.body.classList.remove('tt-open'); window.__lenis && window.__lenis.start(); };
-    back.addEventListener('click', close);
+    let un = null, from = null;
+    const open = (side, mode) => { if (side) { sel.side = side; sel.mode = mode || 'buy'; sel.amt = ''; renderTicket(); drawOutcomes(); }
+      if (document.body.classList.contains('tt-open')) return; from = document.activeElement; tt.scrollTop = 0; un = Shell.over(close); document.body.classList.add('tt-open'); Shell.lock(true); };
+    const close = () => { if (!document.body.classList.contains('tt-open')) return; un && un(); document.activeElement && document.activeElement.blur(); document.body.classList.remove('tt-open'); Shell.lock(false); from && from.isConnected && from.focus({ preventScroll: true }); };
+    closeTicket = close; back.addEventListener('click', close);
+    tt.addEventListener('click', e => { if (e.target.closest('[data-connect]')) close(); });
     addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
-    // pull the sheet down to dismiss it
-    let y0 = null;
-    tt.addEventListener('touchstart', e => { y0 = tt.scrollTop <= 0 ? e.touches[0].clientY : null; }, { passive: true });
-    tt.addEventListener('touchmove', e => { if (y0 === null) return; const dy = e.touches[0].clientY - y0; if (dy > 0) { tt.style.transition = 'none'; tt.style.transform = `translateY(${dy}px)`; } }, { passive: true });
-    tt.addEventListener('touchend', e => { if (y0 === null) return; const dy = e.changedTouches[0].clientY - y0; y0 = null; tt.style.transition = ''; tt.style.transform = ''; if (dy > 90) close(); });
-    const drawBar = () => { bar.innerHTML = K.kind === 'multi' ? `<button class="is-t" data-o="">Trade ${esc(sel.side)}</button>`
-      : sidesList().slice(0, 2).map(([v, l], i) => `<button class="${i ? 'is-n' : 'is-y'}" data-o="${esc(v)}"><span>Buy ${esc(l)}</span><b>${UI.cents(priceOf(v) * 100)}</b></button>`).join(''); };
-    bar.addEventListener('click', e => { const b = e.target.closest('button'); if (b) open(b.dataset.o || null); });
-    drawBar(); setInterval(() => { if (!document.hidden && !document.body.classList.contains('tt-open')) drawBar(); }, 1500);
+    Shell.pull(tt, close);
+    if (qs.has('side') || qs.has('o') || qs.has('amt')) setTimeout(() => open(), 350);   // came here by pressing Yes or No: straight to the ticket
+    const mine = () => sidesList().map(([v]) => [v, held(v)]).filter(x => x[1] > .005);
+    const drawBar = () => { const h = mine(); bar.innerHTML = (h.length ? `<p class="mbar__p"><span>You hold <b>${h.map(([v, n]) => n.toFixed(n % 1 ? 2 : 0) + ' ' + esc(sideLabel(v))).join(', ')}</b></span><button data-o="${esc(h[0][0])}" data-mode="sell">Sell</button></p>` : '') + (K.kind === 'multi' ? `<button class="is-t" data-o="">Trade ${esc(sel.side)}</button>`
+      : sidesList().slice(0, 2).map(([v, l], i) => `<button class="${i ? 'is-n' : 'is-y'}" data-o="${esc(v)}"><span>Buy ${esc(l)}</span><b>${UI.cents(priceOf(v) * 100)}</b></button>`).join('')); };
+    bar.addEventListener('click', e => { const b = e.target.closest('button'); if (b) open(b.dataset.o || null, b.dataset.mode); });
+    drawBar(); Shell.on(drawBar); setInterval(() => { if (!document.hidden && !document.body.classList.contains('tt-open')) drawBar(); }, 1500);
     $('#oc').addEventListener('click', e => { if (e.target.closest('[data-pick]')) setTimeout(() => { drawBar(); open(); }, 0); });
   }
   Shell.on(() => { drawChart(); ticketPrices(); });

@@ -32,12 +32,30 @@ window.Shell = (() => {
     setTimeout(() => { t.classList.remove('in'); setTimeout(() => t.remove(), 600); }, 3800);
   };
 
+  /* ---------- phones ---------- */
+  const phone = () => matchMedia('(max-width: 860px)').matches;
+  /* sheets, dialogs and the menu: the phone's Back button closes the one on top instead of leaving the page.
+     One spare history entry is kept while anything is open, and taken away again once everything is closed. */
+  const stack = []; let leaving = false;
+  const over = closeFn => { if (!phone()) return () => {}; const o = { closeFn }; stack.push(o); if (!(history.state && history.state.over)) history.pushState({ over: 1 }, '');
+    return () => { const i = stack.indexOf(o); if (i < 0) return; stack.splice(i, 1); setTimeout(() => { if (!stack.length && !leaving && history.state && history.state.over) history.back(); }, 80); }; };
+  addEventListener('popstate', () => { const o = stack[stack.length - 1]; if (!o) return; o.closeFn(); if (stack.length) history.pushState({ over: 1 }, ''); });
+  document.addEventListener('click', e => { const a = e.target.closest('a[href]'); if (a && a.target !== '_blank' && !e.defaultPrevented) { leaving = true; setTimeout(() => { leaving = false; }, 1500); } }, true);
+  addEventListener('pageshow', () => { leaving = false; });
+  /* pull a bottom sheet down to dismiss it. Only from its top, so its own scrolling still works */
+  const pull = (el, closeFn) => { let y0 = null, t0 = 0, dy = 0;
+    el.addEventListener('touchstart', e => { y0 = phone() && el.scrollTop <= 0 && !e.target.closest('input, textarea, .seg') ? e.touches[0].clientY : null; t0 = Date.now(); dy = 0; }, { passive: true });
+    el.addEventListener('touchmove', e => { if (y0 === null) return; dy = e.touches[0].clientY - y0; if (dy > 0 && el.scrollTop <= 0) { el.style.transition = 'none'; el.style.transform = `translateY(${dy}px)`; } }, { passive: true });
+    const end = () => { if (y0 === null) return; y0 = null; el.style.transition = ''; el.style.transform = ''; if (dy > 90 || (dy > 30 && dy / (Date.now() - t0) > .5)) closeFn(); };
+    el.addEventListener('touchend', end); el.addEventListener('touchcancel', end); };
+  const lock = on => { document.documentElement.classList.toggle('is-lock', on); window.__lenis && (on ? window.__lenis.stop() : window.__lenis.start()); };
+
   /* ---------- modals ---------- */
-  let openM = null, lastFocus = null;
-  const open = id => { close(true); const m = $('#m-' + id); if (!m) return; lastFocus = document.activeElement; openM = m; m.hidden = false; $('#scrim').hidden = false;
+  let openM = null, lastFocus = null, unM = null;
+  const open = id => { close(true); const m = $('#m-' + id); if (!m) return; lastFocus = document.activeElement; openM = m; unM = over(() => close()); m.scrollTop = 0; m.hidden = false; $('#scrim').hidden = false;
     requestAnimationFrame(() => { m.classList.add('in'); $('#scrim').classList.add('in'); }); document.documentElement.classList.add('is-modal'); window.__lenis && window.__lenis.stop();
     const f = m.querySelector('button:not([data-close]), a, input'); f && f.focus({ preventScroll: true }); };
-  const close = quick => { if (!openM) return; const m = openM; openM = null; m.classList.remove('in'); $('#scrim').classList.remove('in');
+  const close = quick => { if (!openM) return; const m = openM; openM = null; unM && unM(); m.classList.remove('in'); $('#scrim').classList.remove('in');
     const done = () => { m.hidden = true; if (!openM) $('#scrim').hidden = true; }; quick === true ? done() : setTimeout(done, 350);
     document.documentElement.classList.remove('is-modal'); window.__lenis && window.__lenis.start(); lastFocus && lastFocus.focus && lastFocus.focus({ preventScroll: true }); };
 
@@ -58,7 +76,7 @@ window.Shell = (() => {
   const disconnect = () => { LS.set('wallet', null); close(); renderWallet(); emit(); toast('Wallet disconnected', null, 'info'); };
   const renderWallet = () => {
     const w = S.wallet;
-    $$('[data-wallet]').forEach(b => { const t = $('.btn__t', b); if (w) { b.classList.add('is-conn'); t.innerHTML = `<span class="av av--xs"></span>${short(w.addr)}`; avatar($('.av', t), w.addr); } else { b.classList.remove('is-conn'); t.textContent = matchMedia('(max-width: 760px)').matches ? 'Connect' : 'Connect wallet'; } });
+    $$('[data-wallet]').forEach(b => { const t = $('.btn__t', b); if (w) { b.classList.add('is-conn'); t.innerHTML = `<span class="av av--xs"></span>${short(w.addr)}`; avatar($('.av', t), w.addr); } else { b.classList.remove('is-conn'); t.textContent = matchMedia('(max-width: 860px)').matches ? 'Connect' : 'Connect wallet'; } });
     if (w) { $$('[data-addr]').forEach(e => e.textContent = short(w.addr)); $$('[data-wname]').forEach(e => e.textContent = w.name + ' \u00b7 LitVM testnet'); $$('[data-av]').forEach(e => avatar(e, w.addr));
       const b = S.bal; $$('[data-bal]').forEach(e => { const k = e.dataset.bal; e.textContent = (b[k] || 0).toLocaleString('en-US', { minimumFractionDigits: k === 'USDC' ? 2 : 4, maximumFractionDigits: k === 'USDC' ? 2 : 4 }); }); }
     document.documentElement.classList.toggle('is-conn', !!w);
@@ -85,10 +103,14 @@ window.Shell = (() => {
   const init = () => {
     const page = document.body.dataset.page;
     $$('[data-nav]').forEach(el => { if (el.dataset.nav === page) { el.classList.add('is-cur'); const dd = el.closest('.dd'); dd && dd.classList.add('is-cur'); } });
-    // phone tab bar: the leaderboard lives under Rewards; on the homepage the bar waits until the hero has scrolled away
+    // phone tab bar: the leaderboard lives under Rewards
     if (page === 'leaderboard') { const t = $('.tabbar [data-nav="points"]'); t && t.classList.add('is-cur'); }
-    const hero = $('#hero');
-    if (hero && 'IntersectionObserver' in window) new IntersectionObserver(([e]) => document.body.classList.toggle('tab-hide', e.intersectionRatio > .35), { threshold: [0, .35, 1] }).observe(hero);
+    $$('.modal').forEach(m => pull(m, () => close()));
+    // typing: the tab bar steps aside for the keyboard, and sheets rise to stay above it
+    const typing = e => e.target.matches && e.target.matches('input:not([type="checkbox"]):not([type="range"]):not([type="radio"]), textarea');
+    document.addEventListener('focusin', e => { if (typing(e) && matchMedia('(pointer: coarse)').matches) document.body.classList.add('is-typing'); });
+    document.addEventListener('focusout', e => { if (typing(e)) document.body.classList.remove('is-typing'); });
+    if (window.visualViewport) { const vv = visualViewport, kb = () => document.documentElement.style.setProperty('--kb', Math.max(0, Math.round(innerHeight - vv.height - vv.offsetTop)) + 'px'); vv.addEventListener('resize', kb); vv.addEventListener('scroll', kb); }
 
     // dropdowns: open on hover (with a short grace period) or click, close on Escape / outside
     const dds = $$('.dd'); let tmr = null;
@@ -109,7 +131,9 @@ window.Shell = (() => {
 
     // phone menu
     const burger = $('#burger'), menu = $('#menu');
-    const setMenu = on => { document.body.classList.toggle('menu-open', on); burger.setAttribute('aria-expanded', on); menu.setAttribute('aria-hidden', !on); window.__lenis && (on ? window.__lenis.stop() : window.__lenis.start()); };
+    let unMenu = null;
+    const setMenu = on => { if (on === document.body.classList.contains('menu-open')) return; if (on) unMenu = over(() => setMenu(false)); else unMenu && unMenu(); lock(on); menu.inert = !on; document.body.classList.toggle('menu-open', on); burger.setAttribute('aria-expanded', on); menu.setAttribute('aria-hidden', !on); burger.setAttribute('aria-label', on ? 'Close menu' : 'Open menu'); };
+    menu.inert = true;
     burger.addEventListener('click', () => setMenu(!document.body.classList.contains('menu-open')));
     $$('a, button', menu).forEach(a => a.addEventListener('click', () => setMenu(false)));
 
@@ -152,5 +176,5 @@ window.Shell = (() => {
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 
-  return { $, $$, LS, S, short, avatar, fmtOdds, toast, open, close, connect, addBal, renderWallet, on: f => subs.push(f), emit };
+  return { $, $$, LS, S, short, avatar, fmtOdds, toast, open, close, connect, addBal, renderWallet, on: f => subs.push(f), emit, phone, over, pull, lock };
 })();

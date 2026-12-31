@@ -7,7 +7,7 @@
 <main class="pg mx" id="top">
   <div class="mx__k" aria-hidden="true"></div>
   <header class="mx__h"><h1 class="ph__t">Markets</h1><p id="mSub"></p></header>
-  <div class="mx__c"><div class="mx__cv"><nav class="cl" data-cats aria-label="Market categories"></nav></div><label class="srch"><svg class="ico" viewBox="0 0 256 256" aria-hidden="true"><path d="m229.66 218.34l-50.07-50.06a88.11 88.11 0 1 0-11.31 11.31l50.06 50.07a8 8 0 0 0 11.32-11.32M40 112a72 72 0 1 1 72 72a72.08 72.08 0 0 1-72-72"/></svg><input id="q" type="search" placeholder="Search markets" autocomplete="off"></label></div>
+  <div class="mx__c"><div class="mx__cv"><nav class="cl" data-cats aria-label="Market categories"></nav></div><label class="srch"><svg class="ico" viewBox="0 0 256 256" aria-hidden="true"><path d="m229.66 218.34l-50.07-50.06a88.11 88.11 0 1 0-11.31 11.31l50.06 50.07a8 8 0 0 0 11.32-11.32M40 112a72 72 0 1 1 72 72a72.08 72.08 0 0 1-72-72"/></svg><input id="q" type="search" placeholder="Search markets" autocomplete="off" enterkeyhint="search"></label></div>
 
   <section class="mx__top">
     <div class="fxc panel" id="fx" aria-roledescription="carousel" aria-label="Featured markets">
@@ -32,19 +32,20 @@
     <div class="bar" id="bar">
       <h2 id="allT">All markets</h2>
       <span class="bar__sp"></span>
-      <div class="sel" id="sort">
+      <div class="bar__f">
+      <div class="sel" id="sort" data-t="Sort by">
         <button class="sel__b"><span class="lbl">Sort</span><span id="sortL">Trending</span><svg class="ico chev" viewBox="0 0 256 256" aria-hidden="true"><path d="m216.49 104.49l-80 80a12 12 0 0 1-17 0l-80-80a12 12 0 0 1 17-17L128 159l71.51-71.52a12 12 0 0 1 17 17Z"/></svg></button>
         <div class="sel__m">
           <button data-v="trending" class="is-on">Trending</button><button data-v="new">New</button><button data-v="closing">Closing soon</button><button data-v="d24">Biggest movers</button><button data-v="vol">Total volume</button>
         </div>
       </div>
-      <div class="sel" id="when">
+      <div class="sel" id="when" data-t="Closes">
         <button class="sel__b"><span class="lbl">Closes</span><span id="whenL">Any time</span><svg class="ico chev" viewBox="0 0 256 256" aria-hidden="true"><path d="m216.49 104.49l-80 80a12 12 0 0 1-17 0l-80-80a12 12 0 0 1 17-17L128 159l71.51-71.52a12 12 0 0 1 17 17Z"/></svg></button>
         <div class="sel__m">
           <button data-v="any" class="is-on">Any time</button><button data-v="hour">Within an hour</button><button data-v="day">Within a day</button><button data-v="month">Within a month</button><button data-v="year">Within a year</button>
         </div>
       </div>
-      <div class="sel" id="filt">
+      <div class="sel" id="filt" data-t="Show">
         <button class="sel__b"><span class="lbl">Filter</span><span id="filtL">Active</span><svg class="ico chev" viewBox="0 0 256 256" aria-hidden="true"><path d="m216.49 104.49l-80 80a12 12 0 0 1-17 0l-80-80a12 12 0 0 1 17-17L128 159l71.51-71.52a12 12 0 0 1 17 17Z"/></svg></button>
         <div class="sel__m">
           <span class="lbl">Status</span><button data-g="st" data-v="active" class="is-on">Active</button><button data-g="st" data-v="all">All</button>
@@ -53,6 +54,7 @@
       </div>
       <label class="swt"><button class="tog" id="onlyMk" role="switch" aria-label="Show bookmarked only" aria-checked="false"><i></i></button>Bookmarked</label>
       <a class="btn btn--sm btn--ghost mx__new" href="create.html"><span class="btn__fill"></span><span class="btn__t">Create a market</span></a>
+      </div>
     </div>
     <div class="grid" id="grid"></div>
     <p class="count" id="more"></p>

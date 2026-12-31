@@ -22,7 +22,7 @@ window.Quick = (() => {
   $('#onlyQ').addEventListener('click', e => { e.preventDefault(); marks = !marks; e.currentTarget.classList.toggle('is-on', marks); e.currentTarget.setAttribute('aria-checked', marks); draw(); });
   document.addEventListener('marks', () => marks && draw());
   // round length: every length at once on a computer, one at a time on a phone
-  const box = $('#qkF'), pick = f => { $('#qb').dataset.f = f; $$('button', box).forEach(b => { b.classList.toggle('is-on', b.dataset.v === f); b.setAttribute('aria-pressed', b.dataset.v === f); }); };
+  const box = $('#qkF'), pick = f => { $$('#qb [data-f]').forEach(c => c.classList.toggle('is-f', c.dataset.f === f)); $$('button', box).forEach(b => { b.classList.toggle('is-on', b.dataset.v === f); b.setAttribute('aria-pressed', b.dataset.v === f); }); };
   box.innerHTML = M.frames.map(f => `<button data-v="${f[0]}">${f[1]}</button>`).join(''); box.addEventListener('click', e => { const b = e.target.closest('[data-v]'); b && pick(b.dataset.v); }); pick('15m');
   setInterval(() => { if (on && !document.hidden) tick(); }, 1000); Shell.on(() => on && tick());
   return { show(v) { on = v; $('#quick').hidden = !v; if (v) draw(); } };

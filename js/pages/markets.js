@@ -92,6 +92,7 @@
   UI.sel($('#filt'), (v, x, g) => { if (g === 'st') st.status = v; if (g === 'tok') st.tok = v; $('#filtL').textContent = (st.status === 'active' ? 'Active' : 'All') + (st.tok !== 'all' ? ' \u00b7 ' + st.tok : ''); draw(); });
   $('#onlyMk').addEventListener('click', e => { e.preventDefault(); st.marks = !st.marks; e.currentTarget.classList.toggle('is-on', st.marks); e.currentTarget.setAttribute('aria-checked', st.marks); draw(); });
   $('#q').addEventListener('input', e => { st.q = e.target.value.trim().toLowerCase(); if (st.cat === 'Quick') { setCat('All'); history.replaceState(null, '', Cats.url('All')); } view(); draw(); });
+  $('#q').addEventListener('keydown', e => { if (e.key === 'Enter') e.target.blur(); });   // puts the phone's keyboard away
   document.addEventListener('marks', () => st.marks && draw(true));
   Shell.on(() => draw(true));
 

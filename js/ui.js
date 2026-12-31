@@ -129,19 +129,22 @@ window.UI = (() => {
   const rng = seed => { let s = 0; for (const c of String(seed)) s = (s * 31 + c.charCodeAt(0)) >>> 0; s = s % 2147483646 + 1; return () => (s = s * 16807 % 2147483647) / 2147483647; };
   /* line chart with hover readout. lines: [{ name, color, pts }], labels: x labels array (same length) */
   const chart = (wrap, lines, o = {}) => {
-    const n = lines[0].pts.length; const min = o.min ?? 0, max = o.max ?? 100; const unit = o.unit || '%';
+    const n = lines[0].pts.length; // a phone's chart is short, so it zooms to the odds it shows: four even steps on round numbers
+    const all = lines.flatMap(L => L.pts), lowest = Math.min(...all), highest = Math.max(...all), stp = Shell.phone() ? [5, 10, 20].find(k => Math.floor(lowest / k) * k + k * 4 >= highest) || 25 : 25, base = Math.max(0, Math.min(100 - stp * 4, Math.floor(lowest / stp) * stp));
+    const min = o.min ?? base, max = o.max ?? base + stp * 4; const unit = o.unit || '%';
     const W = 1000, H = 300, PB = 22, PR = o.pr ?? Math.round(1000 * 46 / (wrap.clientWidth || 800));
     const X = i => i / (n - 1) * (W - PR), Yv = v => (1 - (v - min) / (max - min)) * (H - PB);
-    const ticks = o.ticks || [0, 25, 50, 75, 100];
+    const ticks = o.ticks || [0, 1, 2, 3, 4].map(k => min + (max - min) * k / 4);
     const g = '<g class="ch__grid">' + ticks.map(t => `<line x1="0" x2="${W - PR}" y1="${Yv(t)}" y2="${Yv(t)}"/>`).join('') + '</g>';
     const ax = axes(ticks.map(t => [Yv(t) / H, o.fmt ? o.fmt(t) : t + unit]), o.labels || [], (W - PR) / W);
     const paths = lines.map(L => { const d = L.pts.map((v, i) => (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Yv(v).toFixed(1)).join(' ');
-      return (L.fill ? `<path d="${d} L${X(n - 1)} ${H - PB} L0 ${H - PB}Z" fill="url(#chf)" opacity=".9"/>` : '') + `<path class="ch__ln" d="${d}" stroke="${L.color}" ${L.dash ? 'stroke-dasharray="4 5"' : ''}/>` +
-        `<circle cx="${X(n - 1)}" cy="${Yv(L.pts[n - 1])}" r="4" fill="${L.color}"/>`; }).join('');
-    wrap.innerHTML = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><defs><linearGradient id="chf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${lines[0].color}" stop-opacity=".16"/><stop offset="1" stop-color="${lines[0].color}" stop-opacity="0"/></linearGradient></defs>${g}${o.extra || ''}${paths}</svg>${ax}<i class="ch__hv"></i><div class="ch__tip"></div>`;
-    // keep dots round: svg is stretched, so redraw circles as html would be heavier; use vector-effect on lines and accept slight oval at extremes
+      return (L.fill ? `<path d="${d} L${X(n - 1)} ${H - PB} L0 ${H - PB}Z" fill="url(#chf)" opacity=".9"/>` : '') + `<path class="ch__ln" d="${d}" stroke="${L.color}" ${L.dash ? 'stroke-dasharray="4 5"' : ''}/>`; }).join('');
+    const ends = lines.map(L => `<i class="ch__end" style="left:${(X(n - 1) / W * 100).toFixed(2)}%;top:${(Yv(L.pts[n - 1]) / H * 100).toFixed(2)}%;background:${L.color}"></i>`).join('');
+    wrap.innerHTML = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><defs><linearGradient id="chf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${lines[0].color}" stop-opacity=".16"/><stop offset="1" stop-color="${lines[0].color}" stop-opacity="0"/></linearGradient></defs>${g}${o.extra || ''}${paths}</svg>${ax}${ends}<i class="ch__hv"></i><div class="ch__tip"></div>`;
+    // the end dots are html, so they stay round while the svg stretches
     const hv = $('.ch__hv', wrap), tip = $('.ch__tip', wrap);
-    wrap.onpointermove = e => { const r = wrap.getBoundingClientRect(); const fx = Math.max(0, Math.min(1, (e.clientX - r.left) / (r.width * (W - PR) / W))); const i = Math.round(fx * (n - 1));
+    wrap.onpointerup = wrap.onpointercancel = e => { if (e.pointerType !== 'mouse') wrap.classList.remove('is-scrub'); };
+    wrap.onpointerdown = wrap.onpointermove = e => { wrap.classList.add('is-scrub'); const r = wrap.getBoundingClientRect(); const fx = Math.max(0, Math.min(1, (e.clientX - r.left) / (r.width * (W - PR) / W))); const i = Math.round(fx * (n - 1));
       const px = X(i) / W * r.width; hv.style.left = px + 'px'; tip.style.left = Math.max(60, Math.min(r.width - 60, px)) + 'px';
       tip.innerHTML = (o.tipLabel ? `<span style="color:var(--dim)">${o.tipLabel(i, n)}</span><br>` : '') + lines.map(L => `<span style="color:${L.color}">${esc(L.name)}</span> ${o.fmt ? o.fmt(L.pts[i]) : L.pts[i].toFixed(1) + unit}`).join('<br>'); };
   };
@@ -152,9 +155,22 @@ window.UI = (() => {
 
   /* simple select menus: .sel > .sel__b + .sel__m buttons[data-v] */
   const sel = (el, onPick) => {
-    const b = $('.sel__b', el);
-    b.addEventListener('click', e => { e.stopPropagation(); const o = el.classList.contains('is-open'); $$('.sel.is-open').forEach(s => s.classList.remove('is-open')); el.classList.toggle('is-open', !o); });
-    $$('.sel__m button', el).forEach(x => x.addEventListener('click', () => { $$('.sel__m button', el).filter(y => y.dataset.g === x.dataset.g).forEach(y => y.classList.toggle('is-on', y === x)); onPick(x.dataset.v, x, x.dataset.g); if (!x.dataset.g) el.classList.remove('is-open'); }));
+    const b = $('.sel__b', el), menu = $('.sel__m', el); let shut = null;
+    b.setAttribute('aria-haspopup', 'true');
+    b.addEventListener('click', e => { e.stopPropagation(); if (Shell.phone()) { shut = sheet(menu, el.dataset.t || '', el); return; }
+      const o = el.classList.contains('is-open'); $$('.sel.is-open').forEach(s => s.classList.remove('is-open')); el.classList.toggle('is-open', !o); });
+    $$('button', menu).forEach(x => x.addEventListener('click', () => { $$('button', menu).filter(y => y.dataset.g === x.dataset.g).forEach(y => y.classList.toggle('is-on', y === x)); onPick(x.dataset.v, x, x.dataset.g); if (!x.dataset.g) { el.classList.remove('is-open'); shut && shut(); } }));
+  };
+  /* bottom sheet: borrows an element from the page, and puts it back when it closes */
+  const sheet = (node, title, home) => {
+    const back = document.createElement('div'), box = document.createElement('div'); back.className = 'sh-back'; box.className = 'sh'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', title);
+    box.innerHTML = `<div class="sh__g" aria-hidden="true"></div><header class="sh__h"><b>${esc(title)}</b><button type="button">Done</button></header>`; box.append(node); document.body.append(back, box); Shell.lock(true);
+    const from = document.activeElement; let gone = false;
+    const close = () => { if (gone) return; gone = true; un(); Shell.lock(false); box.classList.remove('in'); back.classList.remove('in'); removeEventListener('keydown', key); from && from.focus && from.focus({ preventScroll: true }); setTimeout(() => { home.append(node); box.remove(); back.remove(); }, 320); };
+    const un = Shell.over(close), key = e => { if (e.key === 'Escape') close(); };
+    back.addEventListener('click', close); $('.sh__h button', box).addEventListener('click', close); addEventListener('keydown', key); Shell.pull(box, close);
+    void box.offsetWidth; box.classList.add('in'); back.classList.add('in'); const f = $('.is-on', node) || $('button', node); f && f.focus({ preventScroll: true });
+    return close;
   };
   document.addEventListener('click', e => { if (!e.target.closest('.sel')) $$('.sel.is-open').forEach(s => s.classList.remove('is-open')); });
 
@@ -169,5 +185,5 @@ window.UI = (() => {
   const nameAv = n => { const s = n.replace(/^0x/i, '').replace(/[^A-Za-z0-9]/g, ''); return (s.slice(0, 2) || 'MI').toUpperCase(); };
   const ago = mins => mins < 1 ? 'just now' : mins < 60 ? Math.round(mins) + 'm ago' : mins < 1440 ? Math.round(mins / 60) + 'h ago' : Math.round(mins / 1440) + 'd ago';
 
-  return { sparkSvg, delta, OC, lock, spark, qcard, qtick, roundName, cdTxt, fmtPx, glyph, pic, thumb, pctHtml, axes, esc, ICON, btn, tokChip, bm, card, statusPill, cents, rng, chart, sel, tabs, reveal, nameAv, ago };
+  return { sparkSvg, delta, OC, lock, spark, qcard, qtick, roundName, cdTxt, fmtPx, glyph, pic, thumb, pctHtml, axes, sheet, esc, ICON, btn, tokChip, bm, card, statusPill, cents, rng, chart, sel, tabs, reveal, nameAv, ago };
 })();

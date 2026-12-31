@@ -47,7 +47,7 @@ def build(src):
 <html lang="en">
 <head>
 <meta charset="utf-8">{'<base href="/">' if src.stem == '404' else ''}
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>{title}</title>
 <meta name="description" content="{desc}">
 <meta name="theme-color" content="#050404">

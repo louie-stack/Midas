@@ -7,7 +7,7 @@ from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
 from fontTools.pens.boundsPen import BoundsPen
 R = pathlib.Path(__file__).resolve().parent.parent
-F = TTFont(R / 'fonts/ClashDisplay-600.woff2'); G = F.getGlyphSet(); C = F.getBestCmap(); U = F['head'].unitsPerEm
+F = TTFont(R.parent / 'LitVM Tesseract Midas Branding/fonts-retired/ClashDisplay-600.woff2'); G = F.getGlyphSet(); C = F.getBestCmap(); U = F['head'].unitsPerEm
 def outline(word, track):
     x, parts, box = 0, [], [1e9, 1e9, -1e9, -1e9]
     for ch in word:
