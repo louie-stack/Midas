@@ -7,10 +7,10 @@
   --g1: #fbe3a0; --g2: #ecb93f; --g3: #b88520; --g4: #6f4d10;
   --au: linear-gradient(100deg, #b88520, #f6d069 50%, #b88520);
   --yes: #6ee39a; --no: #ff7a68;
-  --disp: 'Clash Display', 'Supreme', sans-serif;
-  --sans: 'Supreme', 'Helvetica Neue', Arial, sans-serif;
-  --mono: 'Geist Mono', ui-monospace, monospace;
-  --num: 'Geist', 'Supreme', sans-serif;
+  --disp: 'Geist', 'Helvetica Neue', Arial, sans-serif;
+  --sans: 'Geist', 'Helvetica Neue', Arial, sans-serif;
+  --mono: 'Geist', 'Helvetica Neue', Arial, sans-serif;
+  --num: 'Geist', 'Helvetica Neue', Arial, sans-serif;
   --m: clamp(20px, 3vw, 56px); --edge: var(--m);
   --ease: cubic-bezier(.19, 1, .22, 1);
 }

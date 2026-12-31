@@ -6,7 +6,7 @@ window.Cats = (() => {
   const has = (m, c) => c === 'All' || (c === 'Litecoin' ? isLtc(m) : m.cat === c);
   const ORDER = ['Litecoin', 'Crypto', 'Sports', 'Politics', 'Economy', 'Technology', 'Science', 'Culture'], open = M.open();
   const list = ORDER.filter(c => open.some(m => has(m, c))), count = c => open.filter(m => has(m, c)).length;
-  const url = c => c === 'Quick' ? 'quick.html' : 'markets.html' + (c === 'All' ? '' : '?c=' + c), subs = [];
+  const url = c => 'markets.html' + (c === 'All' ? '' : '?c=' + c), subs = [];
   let cur = null, from = Infinity, back = false, atY = 0;
 
   $$('[data-cats]').forEach(n => { n.innerHTML = ['All', ...list, 'Quick'].map(c => `<a class="cl__i" href="${url(c)}" data-c="${c}">${c === 'All' ? (body.dataset.page === 'home' ? 'Featured' : 'All markets') : c === 'Quick' ? 'Quick rounds' : c}</a>`).join('') + '<i class="cl__u"></i>';

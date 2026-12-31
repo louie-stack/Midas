@@ -113,6 +113,12 @@ window.Shell = (() => {
     burger.addEventListener('click', () => setMenu(!document.body.classList.contains('menu-open')));
     $$('a, button', menu).forEach(a => a.addEventListener('click', () => setMenu(false)));
 
+    // newsletter: checks the address. NOT CONNECTED to a mailing list yet, so nothing is sent or stored
+    const news = $('#news'), nm = $('#newsM'), ne = $('#fmail');
+    news && news.addEventListener('submit', e => { e.preventDefault(); const ok = !!ne.value.trim() && ne.checkValidity(); news.classList.toggle('is-bad', !ok); news.classList.toggle('is-done', ok); ne.setAttribute('aria-invalid', !ok);
+      nm.textContent = ok ? 'You\u2019re on the list.' : 'Enter an email address, like you@domain.com.'; if (!ok) ne.focus(); });
+    ne && ne.addEventListener('input', () => { if (news.classList.contains('is-bad')) { news.classList.remove('is-bad'); nm.textContent = ''; ne.removeAttribute('aria-invalid'); } });
+
     // gold-flood buttons
     const at = (b, e) => { const r = b.getBoundingClientRect(); b.style.setProperty('--x', (e.clientX - r.left) + 'px'); b.style.setProperty('--y', (e.clientY - r.top) + 'px'); b.style.setProperty('--d', Math.hypot(r.width, r.height) * 2.3 + 'px'); };
     document.addEventListener('pointerover', e => { const b = e.target.closest('.btn'); if (!b || b.disabled || b.contains(e.relatedTarget)) return; at(b, e); b.classList.add('is-in'); });

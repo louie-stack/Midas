@@ -1,24 +1,28 @@
 <footer class="foot">
+  <section class="news" aria-labelledby="newsT">
+    <h2 id="newsT">Gold in your inbox weekly</h2>
+    <form class="news__f" id="news" novalidate>
+      <label for="fmail">Email address</label>
+      <div class="news__r"><input id="fmail" type="email" placeholder="you@domain.com" autocomplete="email" inputmode="email" required aria-describedby="newsM"><button class="btn btn--gold" type="submit"><span class="btn__fill"></span><span class="btn__t">Sign up</span></button></div>
+      <p class="news__m" id="newsM" role="status"></p>
+    </form>
+  </section>
   <div class="foot__main">
     <div class="foot__id">
       <a class="foot__lock" href="index.html" aria-label="Midas home"><svg class="foot__wm" aria-hidden="true"><use href="#wm"/></svg></a>
-      <p class="foot__tag">The prediction market on LitVM.<br>Call it right. Get paid in USDC.</p>
-      <form class="foot__form" onsubmit="event.preventDefault(); this.classList.add('is-done');">
-        <label for="fmail">New markets, first</label>
-        <div class="foot__field"><input id="fmail" type="email" placeholder="you@domain.com" autocomplete="email" required><button type="submit" aria-label="Join"><svg class="ico" viewBox="0 0 256 256" aria-hidden="true"><path d="m224.49 136.49l-72 72a12 12 0 0 1-17-17L187 140H40a12 12 0 0 1 0-24h147l-51.49-51.52a12 12 0 0 1 17-17l72 72a12 12 0 0 1-.02 17.01"/></svg></button></div>
-        <p class="foot__ok">You're on the list.</p>
-      </form>
+      <p class="foot__tag">The leading prediction market on LitVM.<br>Get paid in USDC when you’re right.</p>
     </div>
     <nav class="foot__cols" aria-label="Footer">
-      <div><p>Markets</p><a href="markets.html">Standard</a><a href="quick.html">Quick</a><a href="create.html">Create a market</a></div>
-      <div><p>Rewards</p><a href="points.html">Points</a><a href="leaderboard.html">Leaderboard</a><a href="profile.html">Portfolio</a></div>
+      <div><p>Markets</p><a href="markets.html">All markets</a><a href="markets.html?c=Quick">Quick rounds</a><a href="create.html">Create a market</a></div>
+      <div><p>Rewards</p><a href="points.html">Points</a><a href="leaderboard.html">Leaderboard</a></div>
+      <div><p>Account</p><a href="profile.html">Portfolio</a><button data-open="settings">Settings</button></div>
       <div><p>Learn</p><a href="https://midashand-1.gitbook.io/midaspredict/" target="_blank" rel="noopener">Docs</a><a href="index.html#faq">FAQ</a><a href="https://iq.wiki/wiki/midaspredict" target="_blank" rel="noopener">IQ.wiki</a></div>
       <div><p>Community</p><a href="https://x.com/MidasHandxyz" target="_blank" rel="noopener">X</a><a href="https://t.me/midashandxyz" target="_blank" rel="noopener">Telegram</a></div>
     </nav>
   </div>
   <div class="foot__bot">
     <p class="foot__net"><i></i>LitVM testnet<span>0.4s finality</span></p>
-    <a class="foot__built" href="https://litvm.com/" target="_blank" rel="noopener"><span>Built on</span>{{litvm}}</a>
+    <a class="foot__built" href="https://litvm.com/" target="_blank" rel="noopener" aria-label="LitVM native">{{litvm}}<span>native</span></a>
   </div>
   <div class="foot__legal">
     <p>© 2026 Midas Prediction. Prediction markets carry risk; trade only what you can afford to lose. Not available in restricted regions.</p>

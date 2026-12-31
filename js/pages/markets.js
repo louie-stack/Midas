@@ -2,7 +2,6 @@
   const { $, $$, S } = Shell; const M = MIDAS;
   const all = M.markets, esc = UI.esc, live = M.isLive;
   const pct = v => S.set.odds === 'cents' ? Math.round(v) + '\u00a2' : Math.round(v) + '%';
-  $('#mCount').textContent = M.open().length;
 
   /* ---------- featured: one market at a time ---------- */
   const FEAT = ['ltc-100-2027', 'litvm-mainnet', 'parthenon-marbles', 'altcoin-season', 'man-city-title', 'btc-250k-2027'].map(M.byId).filter(m => m && live(m));
@@ -74,31 +73,41 @@
 
   /* ---------- all markets ---------- */
   const inCat = Cats.has, first = new URLSearchParams(location.search);
-  const st = { limit: 16, cat: Cats.list.includes(first.get('c')) ? first.get('c') : 'All', sort: 'trending', status: 'active', tok: 'all', marks: false, q: '' };
+  const st = { limit: 16, cat: [...Cats.list, 'Quick'].includes(first.get('c')) ? first.get('c') : 'All', when: 'any', sort: 'trending', status: 'active', tok: 'all', marks: false, q: '' };
   // choosing a category leaves only its markets on the page, and the address remembers it
-  const setCat = (c, quick) => { st.cat = c; document.body.classList.toggle('is-cat', c !== 'All' || !!st.q); Cats.set(c, quick); $('.mx__h h1').textContent = c === 'All' ? 'Markets' : c; $('#mCount').textContent = c === 'All' ? M.open().length : Cats.count(c); draw(); };
-  Cats.onPick(c => { if (c === 'Quick') return false; setCat(c); history.replaceState(null, '', Cats.url(c)); const t = $('.mx__c'), y = t.getBoundingClientRect().top + scrollY - 1; if (scrollY > y) scrollTo(0, y + 2); });
+  const SUB = { All: n => `<b>${n}</b> open now. Pick a side, or sell any time.`, Quick: () => 'Call the next move. A new round opens the moment one closes.' };
+  const view = () => document.body.classList.toggle('is-cat', st.cat !== 'All' || !!st.q || st.when !== 'any');
+  const setCat = (c, quick) => { st.cat = c; const q = c === 'Quick', n = c === 'All' ? M.open().length : Cats.count(c); view(); Cats.set(c, quick);
+    $('.mx__h h1').textContent = c === 'All' ? 'Markets' : q ? 'Quick rounds' : c; $('#mSub').innerHTML = (SUB[c] || SUB.All)(n); Quick.show(q); $('#all').hidden = q; if (!q) draw(); };
+  Cats.onPick(c => { if (c === 'Quick' && st.q) st.q = $('#q').value = ''; setCat(c); history.replaceState(null, '', Cats.url(c)); const t = $('.mx__c'), y = t.getBoundingClientRect().top + scrollY - 1; if (scrollY > y) scrollTo(0, y + 2); });
   Cats.start(() => $('.mx__c').getBoundingClientRect().top + scrollY);
   const find = () => { scrollTo({ top: Math.max(0, $('.mx__c').getBoundingClientRect().top + scrollY - 110) }); $('#q').focus({ preventScroll: true }); };
   $$('[data-find]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); find(); })); if (first.has('find')) setTimeout(find, 60);
 
   const SORTL = { trending: 'Trending', new: 'New', closing: 'Closing soon', d24: 'Biggest movers', vol: 'Total volume' };
   UI.sel($('#sort'), v => { st.sort = v; $('#sortL').textContent = SORTL[v]; draw(); });
+  const WHEN = { any: 'Any time', hour: 'Within an hour', day: 'Within a day', month: 'Within a month', year: 'Within a year' }, SECS = { hour: 3600, day: 86400, month: 2678400, year: 31536000 };
+  UI.sel($('#when'), v => { st.when = v; $('#whenL').textContent = WHEN[v]; $('#when').classList.toggle('is-set', v !== 'any'); view(); draw(); });
+  setInterval(() => { if (!document.hidden && $('#grid .pm--q')) UI.qtick($('#grid')); }, 1000);
   UI.sel($('#filt'), (v, x, g) => { if (g === 'st') st.status = v; if (g === 'tok') st.tok = v; $('#filtL').textContent = (st.status === 'active' ? 'Active' : 'All') + (st.tok !== 'all' ? ' \u00b7 ' + st.tok : ''); draw(); });
   $('#onlyMk').addEventListener('click', e => { e.preventDefault(); st.marks = !st.marks; e.currentTarget.classList.toggle('is-on', st.marks); e.currentTarget.setAttribute('aria-checked', st.marks); draw(); });
-  $('#q').addEventListener('input', e => { st.q = e.target.value.trim().toLowerCase(); document.body.classList.toggle('is-cat', st.cat !== 'All' || !!st.q); draw(); });
+  $('#q').addEventListener('input', e => { st.q = e.target.value.trim().toLowerCase(); if (st.cat === 'Quick') { setCat('All'); history.replaceState(null, '', Cats.url('All')); } view(); draw(); });
   document.addEventListener('marks', () => st.marks && draw(true));
   Shell.on(() => draw(true));
 
   const trend = m => m.vol24;   // most traded in the last 24 hours
+  // quick rounds that close in the chosen time join the categories they belong to
+  const QCAT = { btc: ['Crypto'], ltc: ['Crypto', 'Litecoin'], gold: ['Economy'], silver: ['Economy'], oil: ['Economy'] };
+  const rounds = () => !['hour', 'day'].includes(st.when) || st.tok === 'zkLTC' ? [] : M.quick.filter(q => q.secs <= SECS[st.when] && (st.cat === 'All' || QCAT[q.asset].includes(st.cat)) && (!st.marks || S.marks.includes(q.id)) && (!st.q || M.asset(q.asset).name.toLowerCase().includes(st.q))).sort((x, y) => x.secs - y.secs);
   function draw(keep) {
     if (keep !== true) st.limit = 16;
-    let L = all.filter(m => inCat(m, st.cat) && (st.status === 'all' || live(m)) && (st.tok === 'all' || m.token === st.tok)
+    let L = all.filter(m => inCat(m, st.cat) && (st.status === 'all' || live(m)) && (st.when === 'any' || (live(m) && new Date(m.end) - Date.now() < SECS[st.when] * 1000)) && (st.tok === 'all' || m.token === st.tok)
       && (!st.marks || S.marks.includes(m.id)) && (!st.q || (m.q + ' ' + m.cat).toLowerCase().includes(st.q)));
     const by = { trending: (a, b) => trend(b) - trend(a), new: (a, b) => new Date(b.start) - new Date(a.start), closing: (a, b) => new Date(a.end) - new Date(b.end), d24: (a, b) => Math.abs(M.change(b)) - Math.abs(M.change(a)), vol: (a, b) => b.vol - a.vol }[st.sort];
-    L = L.sort(by); const total = L.length; L = L.slice(0, st.limit);
+    L = [...L.sort(by), ...rounds()]; const total = L.length; L = L.slice(0, st.limit);
     $('#allT').innerHTML = `${st.q ? 'Results' : st.cat === 'All' ? 'All markets' : 'Markets'}<small>${total}</small>`;
-    $('#grid').innerHTML = (L.length ? L.map(UI.card).join('') : `<div class="empty"><b>Nothing here yet</b>${st.marks ? 'Bookmark a market and it will show up here.' : 'Try a different search or category.'}</div>`);
+    $('#grid').innerHTML = (L.length ? L.map(m => m.frame ? UI.qcard(m) : UI.card(m)).join('') : `<div class="empty"><b>Nothing here yet</b>${st.marks ? 'Bookmark a market and it will show up here.' : 'Try a different search, time or category.'}</div>`);
+    UI.qtick($('#grid'));
     $('#more').innerHTML = total > L.length ? `<button class="btn btn--sm btn--ghost" id="loadMore"><span class="btn__fill"></span><span class="btn__t">Show more</span></button><span>${L.length} of ${total}</span>` : '';
     $('#loadMore') && $('#loadMore').addEventListener('click', () => { st.limit += 16; draw(true); });
   }

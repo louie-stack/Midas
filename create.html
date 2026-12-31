@@ -11,11 +11,13 @@
 <meta property="og:image" content="https://midas-sable.vercel.app/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/fonts.css?v=b7ece156">
-<link rel="stylesheet" href="css/main.css?v=2dc70254">
+<link rel="stylesheet" href="css/fonts.css?v=f198bbbc">
+<link rel="stylesheet" href="css/main.css?v=78596385">
 <link rel="stylesheet" href="css/ui.css?v=868dcbec">
 <link rel="stylesheet" href="css/m.css?v=0841d2c4">
 <link rel="stylesheet" href="css/v16.css?v=5eb44e8e">
+<link rel="stylesheet" href="css/brand.css?v=af295ee3">
+<link rel="stylesheet" href="css/phone.css?v=8b9fa3e4">
 </head>
 <body data-page="create" class="app-page">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="mkau" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0bd"/><stop offset=".38" stop-color="#ecb93f"/><stop offset=".62" stop-color="#b48424"/><stop offset=".82" stop-color="#ffdf85"/><stop offset="1" stop-color="#d9a534"/></linearGradient></defs><symbol id="wm" viewBox="0 -680 3288 690"><path fill="currentColor" d="M150 0H0V-670H203L360 -340L423 -183H434L495 -340L647 -670H851V0H701V-340L706 -445H695L656 -340L516 -40H334L194 -340L155 -445H144L150 -340ZM1076 0H926V-670H1076ZM1474 0H1151V-670H1474Q1636 -670 1730 -581Q1825 -492 1825 -335Q1825 -178 1730 -89Q1636 0 1474 0ZM1474 -535H1301V-135H1474Q1580 -135 1622 -176Q1665 -218 1665 -335Q1665 -452 1622 -494Q1580 -535 1474 -535ZM2011 0H1843L2136 -670H2350L2645 0H2473L2410 -148H2075ZM2196 -429 2133 -283H2352L2289 -429L2248 -533H2237ZM2990 10Q2837 10 2755 -50Q2673 -110 2673 -226V-232H2823V-214Q2823 -166 2857 -146Q2891 -127 2990 -127Q3077 -127 3108 -141Q3138 -155 3138 -190Q3138 -220 3118 -234Q3098 -249 3046 -258L2858 -285Q2667 -315 2667 -473Q2667 -559 2742 -620Q2818 -680 2974 -680Q3124 -680 3200 -617Q3276 -554 3276 -444V-438H3125V-452Q3125 -502 3090 -522Q3056 -543 2959 -543Q2880 -543 2849 -528Q2818 -512 2818 -479Q2818 -450 2836 -437Q2853 -424 2896 -416L3084 -386Q3288 -353 3288 -197Q3288 -108 3214 -49Q3140 10 2990 10Z"/></symbol><symbol id="mk" viewBox="0 -760 851 851"><path fill="url(#mkau)" d="M150 0H0V-670H203L360 -340L423 -183H434L495 -340L647 -670H851V0H701V-340L706 -445H695L656 -340L516 -40H334L194 -340L155 -445H144L150 -340Z"/></symbol></svg>
@@ -23,15 +25,7 @@
 <header class="nav" id="nav">
   <a class="brand" href="index.html" aria-label="Midas home"><svg class="brand__wm" aria-hidden="true"><use href="#wm"/></svg></a>
   <nav class="nav__links" aria-label="Primary">
-    <a class="nl" href="index.html" data-nav="home">Home</a>
-    <div class="dd" data-nav="markets">
-      <button class="nl dd__t" aria-expanded="false">Markets<svg class="ico chev" viewBox="0 0 256 256" aria-hidden="true"><path d="m216.49 104.49l-80 80a12 12 0 0 1-17 0l-80-80a12 12 0 0 1 17-17L128 159l71.51-71.52a12 12 0 0 1 17 17Z"/></svg></button>
-      <div class="dd__p" role="menu">
-        <a class="dd__i" href="markets.html" data-nav="markets"><span class="dd__n"><svg class="ico" viewBox="0 0 512 512" aria-hidden="true"><path d="M254.47 53.094s-4.808 37.12-49.5 49.5c-44.695 12.38-129.282 0-129.282 0L61.343 115.78l8.187 9.157l-1.093 2.876l-51.843 137.312L16 266.72v1.717c0 18.897 8.253 34.243 20.344 44c12.09 9.758 27.563 14.31 42.937 14.313c15.376.003 30.878-4.556 42.97-14.313c12.092-9.756 20.344-25.094 20.344-44v-1.843l-.688-1.688L86.97 130.28c23.946-3.003 80.866-8.54 115.5 1.532c23.064 6.71 36.151 20.345 43.436 31.97L210.78 354.468l21.407 30.31c-17.75 7.75-32.593 24.84-37.562 51.345c-56.076 6.195-95.47 20.74-95.47 37.688h311.876c0-16.947-39.392-31.493-95.467-37.688c-4.91-26.6-19.57-44.112-37.188-51.906l21-29.75L264 162.28c7.457-11.275 20.388-24.045 42.47-30.468c34.955-10.167 92.615-4.42 116.155-1.437l-50.875 134.75l-.625 1.594v1.717c0 18.897 8.253 34.243 20.344 44c12.09 9.758 27.593 14.31 42.967 14.313c15.375.003 30.877-4.556 42.97-14.313c12.09-9.756 20.343-25.094 20.343-44v-1.843l-.688-1.688L441 127.562l-.938-2.28l8.782-8.438l-15.594-14.25s-84.556 12.38-129.25 0s-49.53-49.5-49.53-49.5M77.53 156.656l44.22 108.375H36.594L77.53 156.657zm355.158 0l44.218 108.375H391.72l40.967-108.374z"/></svg></span><span><b>Standard</b><small>Yes or No on crypto, sport, politics and more</small></span></a>
-        <a class="dd__i" href="quick.html" data-nav="quick"><span class="dd__n"><svg class="ico" viewBox="0 0 512 512" aria-hidden="true"><path d="M92.656 19.188v41.5h331.72v-41.5zM119.5 79.374V433.53h22.28V79.376H119.5zm46.594 0c3.212 43.324 13.312 82.022 27.78 110.906c17.685 35.304 40.845 54.75 64.064 54.75s46.346-19.446 64.03-54.75c14.47-28.883 24.57-67.58 27.782-110.905H166.094zm209.156 0V433.53h22.28V79.376h-22.28zm-117.313 185.22c-23.218 0-46.378 19.415-64.062 54.717c-14.835 29.614-25.098 69.562-28.03 114.22H350c-2.933-44.658-13.197-84.606-28.03-114.22c-17.686-35.302-40.814-54.718-64.033-54.718zM92.657 452.218v41.467h331.718V452.22H92.655z"/></svg></span><span><b>Quick</b><small>Up or down, in rounds from 5 minutes to a day</small></span></a>
-        <a class="dd__i" href="create.html" data-nav="create"><span class="dd__n"><svg class="ico" viewBox="0 0 512 512" aria-hidden="true"><path d="M496.938 14.063c-95.14 3.496-172.297 24.08-231.282 55.812l-29.47 49.28l-4.967-28.093c-10.535 7.402-20.314 15.222-29.314 23.407l-14.687 45.06l-5.032-25.155c-40.65 45.507-60.41 99.864-58.938 155.906c47.273-93.667 132.404-172.727 211.97-221.155l9.717 15.97c-75.312 45.838-156.387 121.202-202.187 208.25h12.156c19.78-12.02 39.16-26.858 58.406-43.44l-30.28 1.595l54.218-23.094c46.875-43.637 93.465-94.974 143.313-138.28l-24.47-5.19l56.5-21.03c26.853-20.485 54.8-37.844 84.344-49.843zM59.53 312.03v30.408H194V312.03zm20.376 49.095L47.25 389.813L24.97 474.78l14.53 15.876h177.22l14.56-15.875L209 389.814l-30.906-28.688H79.906z"/></svg></span><span><b>Create a market</b><small>Launch your own with the Catalyst badge</small></span></a>
-      </div>
-    </div>
+    <a class="nl" href="markets.html" data-nav="markets">Markets</a>
     <div class="dd" data-nav="rewards">
       <button class="nl dd__t" aria-expanded="false">Rewards<svg class="ico chev" viewBox="0 0 256 256" aria-hidden="true"><path d="m216.49 104.49l-80 80a12 12 0 0 1-17 0l-80-80a12 12 0 0 1 17-17L128 159l71.51-71.52a12 12 0 0 1 17 17Z"/></svg></button>
       <div class="dd__p" role="menu">
@@ -42,9 +36,7 @@
     <div class="dd dd--more" data-nav="more">
       <button class="nl dd__t" aria-expanded="false">More<svg class="ico chev" viewBox="0 0 256 256" aria-hidden="true"><path d="m216.49 104.49l-80 80a12 12 0 0 1-17 0l-80-80a12 12 0 0 1 17-17L128 159l71.51-71.52a12 12 0 0 1 17 17Z"/></svg></button>
       <div class="dd__p dd__p--list" role="menu">
-        <p class="dd__h">Account</p>
-        <a class="dd__l" href="profile.html" data-nav="profile">Portfolio</a>
-        <button class="dd__l" data-open="settings">Settings</button>
+        <a class="dd__l" href="create.html" data-nav="create">Create a market</a>
         <p class="dd__h">Testnet</p>
         <button class="dd__l" data-faucet="USDC">Faucet USDC</button>
         <button class="dd__l" data-faucet="zkLTC">Faucet zkLTC</button>
@@ -56,6 +48,13 @@
   </nav>
   <div class="nav__end">
     <span class="nav__net"><i></i>LitVM testnet</span>
+    <div class="dd dd--acc" data-nav="account">
+      <button class="nl dd__t" aria-expanded="false"><svg class="ico" viewBox="0 0 256 256" aria-hidden="true"><path d="M230.92 212c-15.23-26.33-38.7-45.21-66.09-54.16a72 72 0 1 0-73.66 0c-27.39 8.94-50.86 27.82-66.09 54.16a8 8 0 1 0 13.85 8c18.84-32.56 52.14-52 89.07-52s70.23 19.44 89.07 52a8 8 0 1 0 13.85-8M72 96a56 56 0 1 1 56 56a56.06 56.06 0 0 1-56-56"/></svg><span>Account</span><svg class="ico chev" viewBox="0 0 256 256" aria-hidden="true"><path d="m216.49 104.49l-80 80a12 12 0 0 1-17 0l-80-80a12 12 0 0 1 17-17L128 159l71.51-71.52a12 12 0 0 1 17 17Z"/></svg></button>
+      <div class="dd__p dd__p--list">
+        <a class="dd__l" href="profile.html" data-nav="profile">Portfolio</a>
+        <button class="dd__l" data-open="settings">Settings</button>
+      </div>
+    </div>
     <button class="btn btn--sm wbtn" data-wallet><span class="btn__fill"></span><span class="btn__t">Connect wallet</span></button>
     <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><i></i><i></i></button>
   </div>
@@ -66,33 +65,36 @@
   <div class="cb__v"><nav class="cl" data-cats aria-label="Market categories"></nav></div>
   <div class="cb__end">
     <a class="cb__i" href="markets.html?find=1" aria-label="Search markets" data-find><svg class="ico" viewBox="0 0 256 256" aria-hidden="true"><path d="m229.66 218.34l-50.07-50.06a88.11 88.11 0 1 0-11.31 11.31l50.06 50.07a8 8 0 0 0 11.32-11.32M40 112a72 72 0 1 1 72 72a72.08 72.08 0 0 1-72-72"/></svg></a>
+    <a class="cb__i cb__acc" href="profile.html" aria-label="Account"><svg class="ico" viewBox="0 0 256 256" aria-hidden="true"><path d="M230.92 212c-15.23-26.33-38.7-45.21-66.09-54.16a72 72 0 1 0-73.66 0c-27.39 8.94-50.86 27.82-66.09 54.16a8 8 0 1 0 13.85 8c18.84-32.56 52.14-52 89.07-52s70.23 19.44 89.07 52a8 8 0 1 0 13.85-8M72 96a56 56 0 1 1 56 56a56.06 56.06 0 0 1-56-56"/></svg></a>
     <button class="cb__i cb__m" type="button" id="cbMenu" aria-label="Show the site menu"><i></i><i></i></button>
     <button class="btn btn--sm wbtn" data-wallet><span class="btn__fill"></span><span class="btn__t">Connect wallet</span></button>
   </div>
 </div>
 
 <div class="menu" id="menu" aria-hidden="true">
-  <nav class="menu__links">
-    <a href="index.html">Home</a>
+  <nav class="menu__links" aria-label="Site">
     <a href="markets.html">Markets</a>
-    <a href="quick.html">Quick markets</a>
+    <a href="markets.html?c=Quick">Quick rounds</a>
     <a href="points.html">Points</a>
     <a href="leaderboard.html">Leaderboard</a>
     <a href="profile.html">Portfolio</a>
+    <a href="create.html">Create a market</a>
   </nav>
   <div class="menu__more">
-    <a href="create.html">Create a market</a><button data-open="settings">Settings</button><button data-faucet="USDC">Faucet USDC</button><button data-faucet="zkLTC">Faucet zkLTC</button>
-    <a href="https://midashand-1.gitbook.io/midaspredict/" target="_blank" rel="noopener">Docs</a><a href="https://iq.wiki/wiki/midaspredict" target="_blank" rel="noopener">IQ.wiki</a>
+    <button data-open="settings">Settings</button>
+    <a href="https://midashand-1.gitbook.io/midaspredict/" target="_blank" rel="noopener">Docs<svg class="ico ext" viewBox="0 0 256 256" aria-hidden="true"><path d="M204 64v104a12 12 0 0 1-24 0V93L72.49 200.49a12 12 0 0 1-17-17L163 76H88a12 12 0 0 1 0-24h104a12 12 0 0 1 12 12"/></svg></a>
+    <button data-faucet="USDC">Faucet USDC</button>
+    <a href="https://iq.wiki/wiki/midaspredict" target="_blank" rel="noopener">IQ.wiki<svg class="ico ext" viewBox="0 0 256 256" aria-hidden="true"><path d="M204 64v104a12 12 0 0 1-24 0V93L72.49 200.49a12 12 0 0 1-17-17L163 76H88a12 12 0 0 1 0-24h104a12 12 0 0 1 12 12"/></svg></a>
+    <button data-faucet="zkLTC">Faucet zkLTC</button>
   </div>
-  <div class="menu__end"><p class="menu__foot"><i></i>LitVM testnet</p><button class="btn btn--sm" data-wallet><span class="btn__fill"></span><span class="btn__t">Connect wallet</span></button></div>
+  <p class="menu__foot"><i></i>LitVM testnet</p>
 </div>
 
 <nav class="tabbar" aria-label="App">
-  <a href="index.html" data-nav="home"><svg class="ico" viewBox="0 0 512 512" aria-hidden="true"><path d="M256 26.2L52 135h408zM73 153v14h366v-14zm16 32v206h30V185zm101.334 0v206h30V185zm101.332 0v206h30V185zM393 185v206h30V185zM73 409v30h366v-30zm-32 48v30h430v-30z"/></svg><span>Home</span></a>
   <a href="markets.html" data-nav="markets"><svg class="ico" viewBox="0 0 512 512" aria-hidden="true"><path d="M254.47 53.094s-4.808 37.12-49.5 49.5c-44.695 12.38-129.282 0-129.282 0L61.343 115.78l8.187 9.157l-1.093 2.876l-51.843 137.312L16 266.72v1.717c0 18.897 8.253 34.243 20.344 44c12.09 9.758 27.563 14.31 42.937 14.313c15.376.003 30.878-4.556 42.97-14.313c12.092-9.756 20.344-25.094 20.344-44v-1.843l-.688-1.688L86.97 130.28c23.946-3.003 80.866-8.54 115.5 1.532c23.064 6.71 36.151 20.345 43.436 31.97L210.78 354.468l21.407 30.31c-17.75 7.75-32.593 24.84-37.562 51.345c-56.076 6.195-95.47 20.74-95.47 37.688h311.876c0-16.947-39.392-31.493-95.467-37.688c-4.91-26.6-19.57-44.112-37.188-51.906l21-29.75L264 162.28c7.457-11.275 20.388-24.045 42.47-30.468c34.955-10.167 92.615-4.42 116.155-1.437l-50.875 134.75l-.625 1.594v1.717c0 18.897 8.253 34.243 20.344 44c12.09 9.758 27.593 14.31 42.967 14.313c15.375.003 30.877-4.556 42.97-14.313c12.09-9.756 20.343-25.094 20.343-44v-1.843l-.688-1.688L441 127.562l-.938-2.28l8.782-8.438l-15.594-14.25s-84.556 12.38-129.25 0s-49.53-49.5-49.53-49.5M77.53 156.656l44.22 108.375H36.594L77.53 156.657zm355.158 0l44.218 108.375H391.72l40.967-108.374z"/></svg><span>Markets</span></a>
-  <a href="quick.html" data-nav="quick"><svg class="ico" viewBox="0 0 512 512" aria-hidden="true"><path d="M92.656 19.188v41.5h331.72v-41.5zM119.5 79.374V433.53h22.28V79.376H119.5zm46.594 0c3.212 43.324 13.312 82.022 27.78 110.906c17.685 35.304 40.845 54.75 64.064 54.75s46.346-19.446 64.03-54.75c14.47-28.883 24.57-67.58 27.782-110.905H166.094zm209.156 0V433.53h22.28V79.376h-22.28zm-117.313 185.22c-23.218 0-46.378 19.415-64.062 54.717c-14.835 29.614-25.098 69.562-28.03 114.22H350c-2.933-44.658-13.197-84.606-28.03-114.22c-17.686-35.302-40.814-54.718-64.033-54.718zM92.657 452.218v41.467h331.718V452.22H92.655z"/></svg><span>Quick</span></a>
+  <a href="markets.html?find=1" data-find><svg class="ico" viewBox="0 0 256 256" aria-hidden="true"><path d="m229.66 218.34l-50.07-50.06a88.11 88.11 0 1 0-11.31 11.31l50.06 50.07a8 8 0 0 0 11.32-11.32M40 112a72 72 0 1 1 72 72a72.08 72.08 0 0 1-72-72"/></svg><span>Search</span></a>
   <a href="points.html" data-nav="points"><svg class="ico" viewBox="0 0 512 512" aria-hidden="true"><path d="m408.256 119.46l-37.7 52.165l19.57 44.426l34.8-37.214l-16.67-59.375zm86.074 12.513L384.44 249.498L334.01 135.02l-75.162 132.947l-86.948-131.78l-33.334 114.122L17.922 132.83l39.3 127.6c1.945-.348 3.94-.54 5.98-.54c18.812 0 34.26 15.452 34.26 34.262c0 13.823-8.346 25.822-20.235 31.22l5.337 17.33c12.425 25.466 71.863 45.152 176.582 47.206c110.805 2.174 178.12-17.54 189.854-47.207h-.002l4.357-20.26c-16.836-2.114-30.02-16.612-30.02-33.986c0-18.81 15.45-34.262 34.263-34.262c3.513 0 6.91.54 10.11 1.54l26.622-123.762zm-391.77 2.04l1.22 56.337l25.56 24.89l9.592-32.842l-36.37-48.386zm150.585 2.91l-24.483 51.36l28.955 43.885l24.922-44.08l-29.395-51.166zm204.453 135.962c-8.712 0-15.575 6.862-15.575 15.572s6.863 15.574 15.575 15.574s15.572-6.863 15.572-15.573s-6.86-15.572-15.572-15.572zM63.2 278.58c-8.71 0-15.573 6.864-15.573 15.574s6.862 15.573 15.574 15.573s15.573-6.862 15.573-15.573s-6.86-15.574-15.572-15.574zm130.33 17.842c18.812 0 34.26 15.45 34.26 34.262c0 18.81-15.448 34.26-34.26 34.26c-18.813 0-34.262-15.45-34.262-34.26s15.45-34.262 34.26-34.262zm131.234 0c18.812 0 34.26 15.45 34.26 34.262c0 18.81-15.448 34.26-34.26 34.26c-18.813 0-34.262-15.45-34.262-34.26s15.45-34.262 34.262-34.262m-131.235 18.69c-8.713 0-15.573 6.86-15.573 15.572c0 8.71 6.86 15.574 15.572 15.574c8.71 0 15.572-6.864 15.572-15.574s-6.86-15.573-15.573-15.573zm131.234 0c-8.712 0-15.573 6.86-15.573 15.572c0 8.71 6.862 15.574 15.574 15.574s15.574-6.864 15.574-15.574s-6.862-15.573-15.574-15.573z"/></svg><span>Rewards</span></a>
-  <a href="profile.html" data-nav="profile"><svg class="ico" viewBox="0 0 512 512" aria-hidden="true"><path d="M253.714 20.358c-8.79.075-17.448.82-25.89 2.308c-46.55 8.208-89.423 26.157-121.225 52.065c-31.803 25.908-52.572 59.39-56.316 100.053l-.004.04l-.004.04c-8.45 83.885 39.397 152.37 65.604 181.553c5.21 5.804 7.064 13.574 6.533 20.862s-3.04 14.494-6.598 21.838c-7.114 14.688-18.703 30.06-31.03 44.457c-13.957 16.303-27.375 29.703-37.75 39.627c7.203-1.214 14.764-4.37 22.67-9.368c14.66-9.265 29.554-24.475 42.097-41.298c12.543-16.824 22.807-35.28 28.802-50.586c2.998-7.654 4.912-14.54 5.614-19.72c.7-5.178-.177-8.39-.354-8.687c-15.34-25.73-31.257-52.027-40.687-79.112s-12.2-55.565-.073-83.35c25.223-57.79 78.02-85.085 130.772-89.605c52.61-4.508 105.963 12.396 136.545 44.71l23.292 22.474l69.254-41.47c-20.34-26.314-55.49-55.33-96.24-76.257c-33.546-17.226-70.702-28.978-106.18-30.428q-4.436-.182-8.832-.144zM372.42 146.184l-.058-.057l.31.313c-.083-.087-.17-.17-.25-.256zM244.814 118.95a167 167 0 0 0-7.4.457c-3.562.305-7.11.73-10.64 1.255l9.628 45.077a117 117 0 0 1 17.646-3.564l-9.233-43.226zm43.85 3.658c-4.866 12.845-7.33 25.916-6.978 39.04c6.034.48 12.086 1.335 18.12 2.557c-.868-12.19 1.306-24.43 6.362-36.98a173 173 0 0 0-17.504-4.617m-106.672 11.79c-6.112 3.028-12 6.54-17.612 10.532c17.55 8.862 29.7 22.763 34.715 39.594a107.4 107.4 0 0 1 15.564-10.063c-6.122-16.257-17.577-30.086-32.666-40.063zm88.136 44.796q-1.734-.003-3.457.047q-4.014.113-7.952.502c-41.993 4.176-77.31 30.258-87.475 90.07c-2.198 12.94 4.293 42.822 12.246 67.66c7.952 24.836 16.634 45.517 16.634 45.517l.504 1.198l.143 1.295c1.96 17.7-9.11 34.967-21.212 52.26c-8.036 11.486-16.43 22.104-23.97 31.72c24-1.35 45.963-11.985 67.177-30.947c-.124-.5-.17-.71-.313-1.297c-.866-3.594-1.955-8.697-1.687-14.68c.446-9.983 5.674-21.958 18.818-31.868c-24.577-35.02-28.898-78.757-24.06-115.027l.886-6.65l6.626-1.05c58.715-9.29 97.246-28.81 139.34-54.593c-27.566-21.88-61.198-34.115-92.25-34.158zm120.197 37.84c-48.424 30.517-91.56 55.67-157.556 67.35c-3.253 33.408 2.427 71.84 25.226 100.798c12.607.61 23.264 6.977 29.904 16.184c6.747 9.353 9.946 21.162 10.83 33.628c23.288 21.426 62.97 39.024 97.764 56.655c-3.17-39.444-.296-76.34-14.538-114.11l-62.842-25.3l-.062-.027c-14.313-6.018-23.332-13.792-26.512-24.03c-3.18-10.236-.874-19.966 1.188-31.064l2.2-11.852l10.74 5.476c23.407 11.94 51.394 20.52 77.548 20.065l6.582-.116l2.103 6.238c10.593 31.436 12.912 56.612 15.752 82.203l7.787 3.113c4.126-29.38 1.912-68.686-3.862-104.425c-5.463-33.817-14.72-65.03-22.252-80.788zM223.397 441.148c-.01.444.094.455.01.04c-.002-.008-.01-.033-.01-.04"/></svg><span>Portfolio</span></a>
+  <a href="profile.html" data-nav="profile"><svg class="ico" viewBox="0 0 512 512" aria-hidden="true"><path d="M253.714 20.358c-8.79.075-17.448.82-25.89 2.308c-46.55 8.208-89.423 26.157-121.225 52.065c-31.803 25.908-52.572 59.39-56.316 100.053l-.004.04l-.004.04c-8.45 83.885 39.397 152.37 65.604 181.553c5.21 5.804 7.064 13.574 6.533 20.862s-3.04 14.494-6.598 21.838c-7.114 14.688-18.703 30.06-31.03 44.457c-13.957 16.303-27.375 29.703-37.75 39.627c7.203-1.214 14.764-4.37 22.67-9.368c14.66-9.265 29.554-24.475 42.097-41.298c12.543-16.824 22.807-35.28 28.802-50.586c2.998-7.654 4.912-14.54 5.614-19.72c.7-5.178-.177-8.39-.354-8.687c-15.34-25.73-31.257-52.027-40.687-79.112s-12.2-55.565-.073-83.35c25.223-57.79 78.02-85.085 130.772-89.605c52.61-4.508 105.963 12.396 136.545 44.71l23.292 22.474l69.254-41.47c-20.34-26.314-55.49-55.33-96.24-76.257c-33.546-17.226-70.702-28.978-106.18-30.428q-4.436-.182-8.832-.144zM372.42 146.184l-.058-.057l.31.313c-.083-.087-.17-.17-.25-.256zM244.814 118.95a167 167 0 0 0-7.4.457c-3.562.305-7.11.73-10.64 1.255l9.628 45.077a117 117 0 0 1 17.646-3.564l-9.233-43.226zm43.85 3.658c-4.866 12.845-7.33 25.916-6.978 39.04c6.034.48 12.086 1.335 18.12 2.557c-.868-12.19 1.306-24.43 6.362-36.98a173 173 0 0 0-17.504-4.617m-106.672 11.79c-6.112 3.028-12 6.54-17.612 10.532c17.55 8.862 29.7 22.763 34.715 39.594a107.4 107.4 0 0 1 15.564-10.063c-6.122-16.257-17.577-30.086-32.666-40.063zm88.136 44.796q-1.734-.003-3.457.047q-4.014.113-7.952.502c-41.993 4.176-77.31 30.258-87.475 90.07c-2.198 12.94 4.293 42.822 12.246 67.66c7.952 24.836 16.634 45.517 16.634 45.517l.504 1.198l.143 1.295c1.96 17.7-9.11 34.967-21.212 52.26c-8.036 11.486-16.43 22.104-23.97 31.72c24-1.35 45.963-11.985 67.177-30.947c-.124-.5-.17-.71-.313-1.297c-.866-3.594-1.955-8.697-1.687-14.68c.446-9.983 5.674-21.958 18.818-31.868c-24.577-35.02-28.898-78.757-24.06-115.027l.886-6.65l6.626-1.05c58.715-9.29 97.246-28.81 139.34-54.593c-27.566-21.88-61.198-34.115-92.25-34.158zm120.197 37.84c-48.424 30.517-91.56 55.67-157.556 67.35c-3.253 33.408 2.427 71.84 25.226 100.798c12.607.61 23.264 6.977 29.904 16.184c6.747 9.353 9.946 21.162 10.83 33.628c23.288 21.426 62.97 39.024 97.764 56.655c-3.17-39.444-.296-76.34-14.538-114.11l-62.842-25.3l-.062-.027c-14.313-6.018-23.332-13.792-26.512-24.03c-3.18-10.236-.874-19.966 1.188-31.064l2.2-11.852l10.74 5.476c23.407 11.94 51.394 20.52 77.548 20.065l6.582-.116l2.103 6.238c10.593 31.436 12.912 56.612 15.752 82.203l7.787 3.113c4.126-29.38 1.912-68.686-3.862-104.425c-5.463-33.817-14.72-65.03-22.252-80.788zM223.397 441.148c-.01.444.094.455.01.04c-.002-.008-.01-.033-.01-.04"/></svg><span>Account</span></a>
 </nav>
 
 
@@ -107,7 +109,7 @@
     <form class="cr__f" id="f" novalidate>
       <p class="note"><i></i><span><b>Testnet hours.</b> Market creation pauses at weekends (UTC) and resumes Monday 00:00 UTC. On mainnet it runs around the clock.</span></p>
 
-      <section class="fs"><div class="fs__h"><span class="gk">Α</span><h2>The question</h2><p>Specific, dated and checkable. "Will Bitcoin moon?" is not a market.</p></div>
+      <section class="fs"><div class="fs__h"><span class="gk">1</span><h2>The question</h2><p>Specific, dated and checkable. "Will Bitcoin moon?" is not a market.</p></div>
         <div class="fs__b">
           <div class="fld"><label for="fq">Question</label><input class="inp inp--q" id="fq" maxlength="120" placeholder="Will Litecoin close above $120 on 31 March 2027?"><span class="hint" id="fqH">0 / 120</span></div>
           <div class="r2">
@@ -116,20 +118,20 @@
           </div>
         </div></section>
 
-      <section class="fs"><div class="fs__h"><span class="gk">Β</span><h2>Outcomes</h2><p>Only one can be true, and one must be.</p></div>
+      <section class="fs"><div class="fs__h"><span class="gk">2</span><h2>Outcomes</h2><p>Only one can be true, and one must be.</p></div>
         <div class="fs__b">
           <div class="seg" id="ftype" style="align-self:flex-start"><button type="button" data-v="bin" class="is-on">Yes / No</button><button type="button" data-v="multi">Multiple outcomes</button></div>
           <div class="ocl" id="ocl" hidden></div>
           <button type="button" class="addo" id="addo" hidden>+ Add outcome</button>
         </div></section>
 
-      <section class="fs"><div class="fs__h"><span class="gk">Γ</span><h2>Observation window</h2><p>Bound both ends. Data from before the start does not count unless your rules say so.</p></div>
+      <section class="fs"><div class="fs__h"><span class="gk">3</span><h2>Observation window</h2><p>Bound both ends. Data from before the start does not count unless your rules say so.</p></div>
         <div class="fs__b">
           <div class="r2"><div class="fld"><label for="fs">Starts (UTC)</label><input class="inp" id="fs" type="datetime-local"></div><div class="fld"><label for="fe">Ends (UTC)</label><input class="inp" id="fe" type="datetime-local"></div></div>
           <span class="hint" id="feH"></span>
         </div></section>
 
-      <section class="fs"><div class="fs__h"><span class="gk">Δ</span><h2>Resolution</h2><p>Two or three public sources, and rules that answer every edge case.</p></div>
+      <section class="fs"><div class="fs__h"><span class="gk">4</span><h2>Resolution</h2><p>Two or three public sources, and rules that answer every edge case.</p></div>
         <div class="fs__b">
           <div class="fld"><label for="fsrc">Resolution sources</label><input class="inp" id="fsrc" placeholder="Binance LTC/USDT daily close, Coinbase LTC/USD as backup"></div>
           <div class="fld"><label for="fr">Rules</label><textarea class="inp" id="fr" placeholder="Yes if the LTC/USD daily candle on Binance closes above $120.00 at 00:00 UTC on 1 April 2027. Wicks do not count. If Binance is unavailable, Coinbase is used."></textarea></div>
@@ -139,7 +141,7 @@
           <div class="fld"><label for="fn">Creator notes</label><textarea class="inp" id="fn" style="min-height:80px" placeholder="Why this market matters, in a line or two."></textarea></div>
         </div></section>
 
-      <section class="fs"><div class="fs__h"><span class="gk">Ε</span><h2>Liquidity and fee</h2><p>Seed at least $500. You earn points equal to your seed, doubled if boosted.</p></div>
+      <section class="fs"><div class="fs__h"><span class="gk">5</span><h2>Liquidity and fee</h2><p>Seed at least $500. You earn points equal to your seed, doubled if boosted.</p></div>
         <div class="fs__b">
           <div class="fld"><label for="fl">Seed liquidity</label><div class="tt__amt"><div class="tt__row"><span class="tt__tok"><span class="tok">$</span>USDC</span><input class="tt__val" id="fl" inputmode="decimal" value="500"></div></div>
             <input aria-label="Seed liquidity" class="rng" id="flr" type="range" min="500" max="10000" step="100" value="500"><span class="hint" id="flH"></span></div>
@@ -162,30 +164,34 @@
 </main>
 
 <footer class="foot">
+  <section class="news" aria-labelledby="newsT">
+    <h2 id="newsT">Gold in your inbox weekly</h2>
+    <form class="news__f" id="news" novalidate>
+      <label for="fmail">Email address</label>
+      <div class="news__r"><input id="fmail" type="email" placeholder="you@domain.com" autocomplete="email" inputmode="email" required aria-describedby="newsM"><button class="btn btn--gold" type="submit"><span class="btn__fill"></span><span class="btn__t">Sign up</span></button></div>
+      <p class="news__m" id="newsM" role="status"></p>
+    </form>
+  </section>
   <div class="foot__main">
     <div class="foot__id">
       <a class="foot__lock" href="index.html" aria-label="Midas home"><svg class="foot__wm" aria-hidden="true"><use href="#wm"/></svg></a>
-      <p class="foot__tag">The prediction market on LitVM.<br>Call it right. Get paid in USDC.</p>
-      <form class="foot__form" onsubmit="event.preventDefault(); this.classList.add('is-done');">
-        <label for="fmail">New markets, first</label>
-        <div class="foot__field"><input id="fmail" type="email" placeholder="you@domain.com" autocomplete="email" required><button type="submit" aria-label="Join"><svg class="ico" viewBox="0 0 256 256" aria-hidden="true"><path d="m224.49 136.49l-72 72a12 12 0 0 1-17-17L187 140H40a12 12 0 0 1 0-24h147l-51.49-51.52a12 12 0 0 1 17-17l72 72a12 12 0 0 1-.02 17.01"/></svg></button></div>
-        <p class="foot__ok">You're on the list.</p>
-      </form>
+      <p class="foot__tag">The leading prediction market on LitVM.<br>Get paid in USDC when you’re right.</p>
     </div>
     <nav class="foot__cols" aria-label="Footer">
-      <div><p>Markets</p><a href="markets.html">Standard</a><a href="quick.html">Quick</a><a href="create.html">Create a market</a></div>
-      <div><p>Rewards</p><a href="points.html">Points</a><a href="leaderboard.html">Leaderboard</a><a href="profile.html">Portfolio</a></div>
+      <div><p>Markets</p><a href="markets.html">All markets</a><a href="markets.html?c=Quick">Quick rounds</a><a href="create.html">Create a market</a></div>
+      <div><p>Rewards</p><a href="points.html">Points</a><a href="leaderboard.html">Leaderboard</a></div>
+      <div><p>Account</p><a href="profile.html">Portfolio</a><button data-open="settings">Settings</button></div>
       <div><p>Learn</p><a href="https://midashand-1.gitbook.io/midaspredict/" target="_blank" rel="noopener">Docs</a><a href="index.html#faq">FAQ</a><a href="https://iq.wiki/wiki/midaspredict" target="_blank" rel="noopener">IQ.wiki</a></div>
       <div><p>Community</p><a href="https://x.com/MidasHandxyz" target="_blank" rel="noopener">X</a><a href="https://t.me/midashandxyz" target="_blank" rel="noopener">Telegram</a></div>
     </nav>
   </div>
   <div class="foot__bot">
     <p class="foot__net"><i></i>LitVM testnet<span>0.4s finality</span></p>
-    <a class="foot__built" href="https://litvm.com/" target="_blank" rel="noopener"><span>Built on</span><svg class="foot__litvm" role="img" aria-label="LitVM" viewBox="0 0 166 49" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <a class="foot__built" href="https://litvm.com/" target="_blank" rel="noopener" aria-label="LitVM native"><svg class="foot__litvm" role="img" aria-label="LitVM" viewBox="0 0 166 49" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M12.8471 35.1047V8.88962C12.8471 7.70799 11.4237 7.11043 10.5802 7.93798L0.399504 17.9266C0.14397 18.1773 0 18.5203 0 18.8783V47.4064C0 48.1427 0.596893 48.7396 1.33319 48.7396H29.2815C29.624 48.7396 29.9533 48.6078 30.2013 48.3715L40.3113 38.7362C41.1823 37.906 40.5947 36.4379 39.3915 36.4379H14.1803C13.444 36.4379 12.8471 35.841 12.8471 35.1047Z" fill="currentColor"/>
 <path d="M23.6716 0.355228L14.7144 9.4617C14.5156 9.66374 14.6588 10.0053 14.9422 10.0053H26.8009C26.9774 10.0053 27.1205 10.1483 27.1205 10.3248V22.4668C27.1205 22.6433 27.2635 22.7863 27.44 22.7863H39.4222C39.5987 22.7863 39.7417 22.9294 39.7417 23.1058V34.3166C39.7417 34.6013 40.0859 34.7439 40.2872 34.5426L49.2339 25.5959C49.2938 25.5359 49.3275 25.4547 49.3275 25.3699V12.881C49.3275 12.7046 49.1844 12.5615 49.008 12.5615H37.0258C36.8493 12.5615 36.7062 12.4184 36.7062 12.242V0.579291C36.7062 0.402822 36.5632 0.259766 36.3867 0.259766H23.8994C23.8137 0.259766 23.7316 0.294159 23.6716 0.355228Z" fill="currentColor"/>
 <path d="M67.7154 43.1602V10.0557H71.9155V37.6051C71.9155 38.8471 72.6607 39.5923 73.9027 39.5923H88.3097V43.1602H67.7154ZM91.2335 43.1602V20.4658H95.2756V43.1602H91.2335ZM90.6238 14.9107C90.6238 13.4655 91.8432 12.3139 93.311 12.3139C94.7337 12.3139 95.9305 13.4655 95.9305 14.9107C95.9305 16.4011 94.7337 17.5528 93.311 17.5528C91.8432 17.5528 90.6238 16.4011 90.6238 14.9107ZM105.674 19.5399C105.674 20.1496 105.99 20.4658 106.6 20.4658H110.122V23.6724H106.6C105.99 23.6724 105.674 23.9885 105.674 24.5982V43.1602H101.632V24.5982C101.632 23.9885 101.316 23.6724 100.706 23.6724H98.4479V20.4658H100.706C101.316 20.4658 101.632 20.1496 101.632 19.5399V15.0462H105.674V19.5399ZM131.924 10.0331H136.283L126.866 43.1376H120.001L110.359 10.0331H114.898L122.937 38.5987C123.027 38.9148 123.208 39.1858 123.524 39.1858C123.863 39.1858 123.998 38.9148 124.089 38.5987L131.924 10.0331ZM139.658 43.1602V10.0557H143.858L150 16.9431C150.452 17.4399 150.949 17.6657 151.423 17.6657C151.897 17.6657 152.394 17.4173 152.846 16.9431L158.943 10.0557H163.211V43.1602H159.01V18.4786C159.01 17.5979 158.514 17.1011 157.904 17.1011C157.565 17.1011 157.159 17.3044 156.797 17.7334L151.468 23.853H151.4L146.049 17.8238C145.687 17.3947 145.281 17.2141 144.92 17.2141C144.332 17.2141 143.858 17.6883 143.858 18.5689V43.1602H139.658Z" fill="currentColor"/>
-</svg></a>
+</svg><span>native</span></a>
   </div>
   <div class="foot__legal">
     <p>© 2026 Midas Prediction. Prediction markets carry risk; trade only what you can afford to lose. Not available in restricted regions.</p>
@@ -246,10 +252,10 @@
 <div class="toasts" id="toasts" aria-live="polite"></div>
 
 
-<script src="js/markets.js?v=effd8df0"></script>
+<script src="js/markets.js?v=5ed854ca"></script>
 <script src="js/data.js?v=fc3bd747"></script>
-<script src="js/shell.js?v=bce6c689"></script>
-<script src="js/ui.js?v=3d098ccc"></script>
+<script src="js/shell.js?v=a802036b"></script>
+<script src="js/ui.js?v=db8391ee"></script>
 <script src="js/catalyst.js?v=62a7f041"></script>
 <script src="js/pages/create.js?v=e0fa0e11"></script>
 </body>

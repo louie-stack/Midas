@@ -30,7 +30,7 @@
 
   /* ---------- header ---------- */
   $('#crumb').innerHTML = K.kind === 'quick'
-    ? `<a href="markets.html">Markets</a><i>/</i><a href="quick.html">Quick</a><i>/</i><span>${K.a.sym} \u00b7 ${quickQ.frameName}</span>`
+    ? `<a href="markets.html">Markets</a><i>/</i><a href="markets.html?c=Quick">Quick rounds</a><i>/</i><span>${K.a.sym} \u00b7 ${quickQ.frameName}</span>`
     : `<a href="markets.html">Markets</a><i>/</i><span>${K.cat}</span>`;
   const live = K.kind === 'quick' || new Date(m.end) > Date.now();
   const tags = [K.kind === 'quick' ? '<span class="st">Live round</span>' : live ? '' : '<span class="st st--off">Closed</span>', m && m.boosted ? '<span class="boost">2\u00d7 points</span>' : ''].join('');
@@ -247,7 +247,7 @@
  }, 6500);
 
   /* ---------- related ---------- */
-  if (K.kind === 'quick') { $('#relT').textContent = 'More quick markets'; $('#rel .tlink').href = 'quick.html'; $('#rel .tlink').textContent = 'All quick markets';
+  if (K.kind === 'quick') { $('#relT').textContent = 'More quick rounds'; $('#rel .tlink').href = 'markets.html?c=Quick'; $('#rel .tlink').textContent = 'All quick rounds';
     $('#relG').innerHTML = M.open().filter(x => x.cat === 'Crypto').slice(0, 3).map(x => UI.card(x)).join(''); $('#relT').textContent = 'Longer-dated markets'; }
   else { const rel = M.open().filter(x => x.id !== m.id).sort((a, b) => (b.cat === m.cat) - (a.cat === m.cat) || b.vol - a.vol).slice(0, 3); $('#relG').innerHTML = rel.map(x => UI.card(x)).join(''); }
 

@@ -1,1 +1,4 @@
-{ "cleanUrls": true }
+{
+  "cleanUrls": true,
+  "redirects": [{ "source": "/quick", "destination": "/markets?c=Quick", "permanent": false }]
+}
